@@ -1,0 +1,2 @@
+# Pacotes especificos de Windows (instalados separadamente pelo INICIAR.bat)
+pywin32==311

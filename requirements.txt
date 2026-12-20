@@ -1,0 +1,88 @@
+# [CONSOLIDADO 2026-12-20] unico arquivo de requisitos do projeto
+# (requirements_tensorflow/windows, REQUISITOS e REQUISITOS_EXTRAS
+#  foram unificados aqui; os originais estao em docs/requisitos_antigos/)
+# Bibliotecas necessarias para o projeto Mega-Sena ML
+# Versoes testadas e funcionando no ambiente do Doug (Windows + Python 3.12)
+absl-py==2.4.0
+astral==3.2
+astunparse==1.6.3
+beautifulsoup4==4.14.3
+certifi
+charset-normalizer
+colorama
+contourpy
+cycler
+ephem==4.2.1
+et_xmlfile
+flatbuffers
+fonttools
+future==1.0.0
+gast
+google-pasta
+grpcio
+h5py
+hdbscan==0.8.42
+holidays==0.95
+idna
+joblib==1.5.3
+jplephem==2.24
+keras
+kiwisolver
+libclang
+lightgbm==4.6.0
+llvmlite
+markdown-it-py
+matplotlib==3.10.9
+mdurl
+ml_dtypes
+namex
+networkx==3.6.1
+nolds==0.6.3
+numba==0.65.1
+numpy==1.26.4
+openpyxl==3.1.5
+opt_einsum
+optree
+packaging
+pandas==2.3.3
+patsy
+pillow
+protobuf
+psutil
+Pygments
+pyparsing
+python-calamine==0.6.2
+python-dateutil
+pytz
+requests==2.33.1
+rich
+ruptures==1.1.10
+scikit-learn==1.8.0
+scipy==1.17.1
+seaborn==0.13.2
+sgp4
+six
+skyfield==1.54
+soupsieve
+statsmodels==0.14.6
+ta==0.11.0
+termcolor
+threadpoolctl
+tqdm
+typing_extensions
+tzdata
+Unidecode==1.4.0
+urllib3
+wrapt
+xgboost==3.2.0
+# TensorFlow — instalado separadamente (pesado, e sensivel a versao do Python)
+# So funciona em Python 3.9-3.12. Em Python 3.13+ ainda nao ha wheel.
+tensorflow==2.21.0
+# Pacotes especificos de Windows (instalados separadamente pelo INICIAR.bat)
+pywin32==311
+# Machine_Learning_2 — dependências
+pulp
+# telas visuais (Matriz Viva + Mandala Hipnótica)
+# opcionais
+imageio
+imageio-ffmpeg

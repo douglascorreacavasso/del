@@ -1,0 +1,4 @@
+# Dependências extras para os recursos novos (instale com pip):
+pip install pillow imageio imageio-ffmpeg
+# pillow: render da mandala
+# imageio + imageio-ffmpeg: gravar vídeo da mandala em MP4 (cai para GIF se faltar)

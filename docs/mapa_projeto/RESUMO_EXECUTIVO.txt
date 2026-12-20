@@ -1,0 +1,85 @@
+══════════════════════════════════════════════════════════════════════
+  📋 RESUMO EXECUTIVO — MAPA DO PROJETO
+══════════════════════════════════════════════════════════════════════
+  Projeto: D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2
+  Análise em: 2026-05-05 14:11:41
+══════════════════════════════════════════════════════════════════════
+
+📊 NÚMEROS GERAIS
+  • Total de arquivos: 316
+  • Total de pastas: 40
+  • Tamanho total: 243.4MB
+  • Scripts Python: 109
+  • Excel files: 13
+
+📊 ARQUIVOS POR TIPO (top 10)
+  🐍 .py          109 arquivos       3.3MB
+  🖼️ .png         101 arquivos      17.1MB
+  📄 .txt          41 arquivos       2.8MB
+  📊 .xlsx         13 arquivos      12.8MB
+  🥒 .pkl          12 arquivos     161.6MB
+  📋 .csv          10 arquivos       4.6MB
+  📜 .log           3 arquivos       1.0MB
+     .bsp           2 arquivos      32.0MB
+  🔢 .npz           2 arquivos       4.0KB
+     .bak6          2 arquivos     135.9KB
+
+📊 TOP 10 EXCEL MAIORES
+  📊 dados_sena\saida_tratada.xlsx  (4089 KB, 5 abas)
+  📊 Dados_mega_formulas\mega_formulas.xlsx  (3069 KB, 4 abas)
+  📊 Dados_mega_formulas\mega_historico_completo.xlsx  (1682 KB, 6 abas)
+  📊 dados_lua\lua_sp_completa_1996-2030.xlsx  (1622 KB, 1 abas)
+  📊 dados_sena\analise_mega_sena.xlsx  (1548 KB, 8 abas)
+  📊 dados_sena\CHUTES_MEGA_SENA.xlsx  (622 KB, 3 abas)
+  📊 dados_sena\historico_mega_sena.xlsx  (463 KB, 1 abas)
+  📊 Dados_mega_formulas\analise_real\DADOS_AGREGADOS.xlsx  (14 KB, 11 abas)
+  📊 mapa_projeto\EXCEL_INVENTARIO.xlsx  (8 KB, 3 abas)
+  📊 Dados_mega_formulas\Valores_P_Concurso&Datas.xlsx  (7 KB, 2 abas)
+
+📊 TOP 10 SCRIPTS MAIORES (por linhas)
+  🐍 LABORATORIO ESOTERICO\laboratorio_esoterico.py  (5347 linhas)
+  🐍 ml\preprocess\Machine_Learning_SuperCalculos.py  (5308 linhas)
+  🐍 formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py  (4861 linhas)
+  🐍 ml\analise\Machine_Learning_analise_estrutural_superGrid.py  (2570 linhas)
+  🐍 indicadores\Machine_Learning_debug_step2.py  (2452 linhas)
+  🐍 LABORATORIO ESOTERICO\laboratorio_esoterico3.py  (2116 linhas)
+  🐍 LABORATORIO ESOTERICO\analise_padroes_excel.py  (2005 linhas)
+  🐍 ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py  (1877 linhas)
+  🐍 App_mega_sena_AI.py  (1842 linhas)
+  🐍 ml\preprocess\Machine_Learning_SuperCalculos_Extra.py  (1735 linhas)
+
+⚠️  DUPLICATAS DETECTADAS (3 grupos)
+  💾 16.0MB cada — 2 cópias:
+     • de421.bsp
+     • dados_lua\de421.bsp
+  💾 89.2KB cada — 2 cópias:
+     • App_mega_sena_AI.py
+     • App_mega_sena_AI.py.antes_script9
+  💾 45.2KB cada — 2 cópias:
+     • ml\analise\Machine_Learning_analise_entropia.py
+     • ml\analise\Machine_Learning_analise_entropia.py.bak5
+
+⚠️  ARQUIVOS GERADOS MAS NÃO USADOS (4)
+  📦 prediction_preview.csv  (gerado por: formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py)
+  📦 PALPITES_1.xlsx  (gerado por: indicadores\Machine_Learning_debug_step1a.py)
+  📦 PALPITES_1.csv  (gerado por: indicadores\Machine_Learning_debug_step1a.py)
+  📦 Periodo_estatisticos.csv  (gerado por: indicadores\Machine_Learning_debug_step1a.py)
+
+⚠️  ARQUIVOS LIDOS MAS SEM PRODUTOR ÓBVIO (4)
+     (podem vir de fora do projeto, ou produtor não detectado)
+  📦 df_signatures.csv
+  📦 df_states.csv
+  📦 historico_mega.xlsx
+  📦 TESTES_AGRUPAMENTO.xlsx
+
+══════════════════════════════════════════════════════════════════════
+  📂 RELATÓRIOS DETALHADOS GERADOS
+══════════════════════════════════════════════════════════════════════
+  • D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\mapa_projeto\ARVORE_PROJETO.txt
+  • D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\mapa_projeto\EXCEL_INVENTARIO.xlsx
+  • D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\mapa_projeto\SCRIPTS_DEPENDENCIAS.txt
+  • D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\mapa_projeto\SUGESTAO_ORGANIZACAO.txt
+
+  💡 PRÓXIMO PASSO: leia este resumo e os 4 arquivos acima.
+     Depois me diga o que quer reorganizar.
+══════════════════════════════════════════════════════════════════════

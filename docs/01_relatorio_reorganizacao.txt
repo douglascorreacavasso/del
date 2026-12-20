@@ -1,0 +1,135 @@
+RELATÓRIO DE REORGANIZAÇÃO — Mega-Sena Machine_Learning_2
+======================================================================
+Data: 2026-05-03 21:28:45
+Raiz: D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2
+Modo dry-run: False
+
+──────────────────────────────────────────────────────────────────────
+PASTAS CRIADAS / ASSEGURADAS (13)
+──────────────────────────────────────────────────────────────────────
+  📁 chutes/
+  📁 core/
+  📁 formula_mops/
+  📁 indicadores/
+  📁 lab/
+  📁 ml/
+  📁 ml/analise/
+  📁 ml/hipoteses/
+  📁 ml/modelos/
+  📁 ml/preprocess/
+  📁 ml/relatorios/
+  📁 regras/
+  📁 testes/
+
+──────────────────────────────────────────────────────────────────────
+ARQUIVOS MOVIDOS COM SUCESSO (58)
+──────────────────────────────────────────────────────────────────────
+
+  📁 chutes/
+     ✓ Machine_Learning_debate_ai.py
+     ✓ Machine_Learning_gerador_inteligente_jogos.py
+     ✓ Machine_Learning_gerar_auto_hipoteses.py
+     ✓ Machine_Learning_gerar_hipoteses.py
+     ✓ Machine_Learning_hipoteses_geradas.py
+
+  📁 core/
+     ✓ CalculosLunaresCompletosSP20h.py
+     ✓ Corrige_doc_python_AI.py
+
+  📁 formula_mops/
+     ✓ Machine_learning_debug_Mega_formula_0.py
+     ✓ Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py
+     ✓ Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py
+     ✓ Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py
+     ✓ Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py
+     ✓ Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC89.py
+     ✓ Machine_learning_debug_Mega_formula_3_Regra13_Palpites.py
+     ✓ Machine_learning_debug_Mega_formula_ORIGINAL.py
+
+  📁 indicadores/
+     ✓ Machine_Learning_debug_step1.py
+     ✓ Machine_Learning_debug_step1a.py
+     ✓ Machine_Learning_debug_step2.py
+     ✓ mega_indicadores_debugAIAUTO.py
+     ✓ mega_indicadores_pipeline_full.py
+
+  📁 ml\analise/
+     ✓ Machine_Learning_analisa_padroes.py
+     ✓ Machine_Learning_analisar_regimes.py
+     ✓ Machine_Learning_analise_causal.py
+     ✓ Machine_Learning_analise_entropia.py
+     ✓ Machine_Learning_analise_estrutural_avancada_consolidada.py
+     ✓ Machine_Learning_analise_estrutural_avancada_cosmica.py
+     ✓ Machine_Learning_analise_estrutural_avancada_metafisica.py
+     ✓ Machine_Learning_analise_estrutural_superGrid.py
+     ✓ Machine_Learning_analise_posicional_3d.py
+     ✓ Machine_Learning_detectar_periodos.py
+     ✓ Machine_Learning_feedback_loop_simulado.py
+     ✓ Machine_Learning_improbable_predictor.py
+     ✓ Machine_Learning_random_statistical_predictor.py
+     ✓ Machine_Learning_tracking_tendencias.py
+     ✓ Machine_Learning_visualizacao_avancada.py
+
+  📁 ml\hipoteses/
+     ✓ Machine_Learning_avaliar_hipoteses.py
+     ✓ Machine_Learning_avaliar_temporal.py
+     ✓ Machine_Learning_memoria_estrategica_hipoteses.py
+     ✓ Machine_Learning_meta_aprendizado.py
+     ✓ Machine_Learning_meta_ensemble_hipoteses.py
+
+  📁 ml\modelos/
+     ✓ Machine_Learning_aprendizado_sequencial.py
+     ✓ Machine_Learning_modelo_analise_upper_bound copy.py
+     ✓ Machine_Learning_modelo_analise_upper_bound.py
+     ✓ Machine_Learning_modelo_aprendizado.py
+     ✓ Machine_Learning_modelo_padrao.py
+     ✓ Machine_Learning_orquestra_tudo.py
+
+  📁 ml\preprocess/
+     ✓ Machine_Learning_SuperCalculos.py
+     ✓ Machine_Learning_SuperCalculos_Extra.py
+     ✓ Machine_Learning_carrega_dados.py
+     ✓ Machine_Learning_pre_processa_dados.py
+
+  📁 ml\relatorios/
+     ✓ Machine_Learning_gerar_relatorios.py
+
+  📁 regras/
+     ✓ Gera_Arquivo_base_pesos_formula_final_para_Criar_regras.py
+     ✓ aprendiz_de_regras_nivel1.py
+     ✓ bloco_preditic_bloc_1.py
+     ✓ gerar_regras_nivel1.py
+     ✓ gerar_regras_nivel1_autoAjuste.py
+     ✓ gerar_regras_nivel2.py
+     ✓ gerar_regras_nivel3.py
+
+──────────────────────────────────────────────────────────────────────
+FALHAS (0)
+──────────────────────────────────────────────────────────────────────
+  (nenhuma)
+
+──────────────────────────────────────────────────────────────────────
+ARQUIVOS .py NÃO CLASSIFICADOS — DECISÃO MANUAL (0)
+──────────────────────────────────────────────────────────────────────
+  (nenhum — todos foram classificados)
+
+──────────────────────────────────────────────────────────────────────
+ARQUIVOS QUE FICARAM NA RAIZ (7)
+──────────────────────────────────────────────────────────────────────
+Dados, App principal e o próprio script de reorganização.
+
+  - App_mega_sena_AI.py
+  - Dataset3.pkl
+  - dbscan_weights_model.pkl
+  - de421.bsp
+  - mops_model.npz
+  - pca_weights_model.pkl
+  - reorganizar_projeto.py
+
+======================================================================
+PRÓXIMO PASSO
+======================================================================
+1. Revise este relatório (especialmente os NÃO CLASSIFICADOS).
+2. Se algum arquivo foi para o lugar errado, mova manualmente.
+3. NÃO TENTE rodar o App_mega_sena_AI.py ainda — ele está quebrado.
+4. Quando estiver tudo ok, rode o SCRIPT 2 (corrigir_imports.py).

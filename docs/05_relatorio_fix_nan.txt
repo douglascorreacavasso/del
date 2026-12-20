@@ -1,0 +1,22 @@
+RELATÓRIO — Correção de int(NaN) / float(NaN) no SuperCalculos
+======================================================================
+Data: 2026-05-04 00:53:38
+Arquivo: Machine_Learning_SuperCalculos.py
+Backup:  Machine_Learning_SuperCalculos.py.bak3
+
+Substituições int(linha.get(...)):   18
+Substituições float(linha.get(...)): 16
+Total:                                34
+
+ANTES:
+    semana = int(linha.get('Semana_Ano', 0))   # quebra com NaN
+
+DEPOIS:
+    semana = _safe_int(linha.get('Semana_Ano', 0))   # devolve 0 se NaN
+
+MOTIVO:
+    pandas .get() devolve NaN se a chave existe com valor NaN.
+    int(NaN) → ValueError. _safe_int trata None/NaN/string vazia.
+
+REVERTER:
+    copy D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\ml\preprocess\Machine_Learning_SuperCalculos.py.bak3 D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\ml\preprocess\Machine_Learning_SuperCalculos.py

@@ -1,0 +1,64 @@
+RELATÓRIO DE DEPENDÊNCIAS — Script 5
+======================================================================
+Data: 2026-05-03 22:41:33
+Python: D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\venv_mega\Scripts\python.exe
+Versão: 3.12.10
+Venv:   D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\venv_mega
+
+──────────────────────────────────────────────────────────────────────
+INSTALADOS COM SUCESSO (30)
+──────────────────────────────────────────────────────────────────────
+  ✓ [essenciais] numpy>=1.24,<2.0
+  ✓ [essenciais] pandas>=2.0,<3.0
+  ✓ [essenciais] scipy>=1.10
+  ✓ [essenciais] scikit-learn>=1.3
+  ✓ [essenciais] matplotlib>=3.7
+  ✓ [essenciais] seaborn>=0.12
+  ✓ [essenciais] openpyxl>=3.1
+  ✓ [essenciais] requests>=2.31
+  ✓ [essenciais] beautifulsoup4>=4.12
+  ✓ [essenciais] joblib>=1.3
+  ✓ [essenciais] tqdm>=4.66
+  ✓ [essenciais] psutil>=5.9
+  ✓ [essenciais] python-dateutil>=2.8
+  ✓ [essenciais] pytz>=2023.3
+  ✓ [ml] xgboost>=2.0
+  ✓ [ml] lightgbm>=4.0
+  ✓ [ml] statsmodels>=0.14
+  ✓ [ml] hdbscan>=0.8.33
+  ✓ [ml] numba>=0.58
+  ✓ [series] ruptures>=1.1.9
+  ✓ [series] nolds>=0.5.2
+  ✓ [series] ta>=0.10.2
+  ✓ [series] networkx>=3.1
+  ✓ [astronomia] skyfield>=1.46
+  ✓ [astronomia] ephem>=4.1
+  ✓ [astronomia] astral>=3.2
+  ✓ [astronomia] holidays>=0.40
+  ✓ [utils] unidecode>=1.3
+  ✓ [utils] rich>=13.0
+  ✓ [windows] pywin32>=306
+
+──────────────────────────────────────────────────────────────────────
+FALHAS (1)
+──────────────────────────────────────────────────────────────────────
+  ✗ [deep_learning] tensorflow>=2.13,<2.16
+        ERROR: No matching distribution found for tensorflow<2.16,>=2.13
+
+──────────────────────────────────────────────────────────────────────
+AINDA FALTANDO APÓS REVERIFICAÇÃO
+──────────────────────────────────────────────────────────────────────
+  ✗ [deep_learning] tensorflow (tensorflow>=2.13,<2.16) — ERROR: No matching distribution found for tensorflow<2.16,>=2.13
+
+DICAS:
+  - tensorflow: precisa Python 3.10/3.11/3.12 e ~600MB de download.
+  - hdbscan: às vezes precisa MS C++ Build Tools no Windows.
+  - numba: precisa LLVM compatível.
+  - Tente: pip install <pacote> manualmente para ver erro completo.
+
+======================================================================
+PRÓXIMO PASSO
+======================================================================
+1. Resolva os pacotes que faltam (ver dicas acima).
+2. Rode este script de novo até zerar.
+3. Aí rode: python App_mega_sena_AI.py

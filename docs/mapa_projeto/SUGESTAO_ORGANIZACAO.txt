@@ -1,0 +1,60 @@
+══════════════════════════════════════════════════════════════════════
+  💡 SUGESTÕES DE ORGANIZAÇÃO
+══════════════════════════════════════════════════════════════════════
+
+📁 ESTRUTURA SUGERIDA (não aplicada — só sugestão):
+
+    Machine_Learning_2/
+    ├── 📁 dados_brutos/         ← Inputs originais (saida_tratada, histórico)
+    ├── 📁 dados_processados/    ← Arquivos intermediários da pipeline
+    │   ├── 📁 ingest_block_01/  (já existe)
+    │   └── 📁 modelos/          ← .npz, .pkl, .keras
+    ├── 📁 saidas/               ← Arquivos finais (palpites, relatórios)
+    │   ├── 📁 mega_formulas/
+    │   ├── 📁 analise_real/
+    │   └── 📁 validacao/
+    ├── 📁 scripts/
+    │   ├── 📁 pipeline/         (ORIGINAL, BLOC12, 34, 567, 89, Regra13)
+    │   ├── 📁 ml/               (LSTM, hipóteses, debate)
+    │   ├── 📁 utils/             (capturador, mapeador)
+    │   └── 📁 patches/          (patches 1-5)
+    ├── 📁 logs/                 ← mega_run_*.txt
+    ├── 📁 relatorios/           ← TXT/PDF de análises
+    └── 📁 backups/              ← .bak_* gerados pelos patches
+    
+
+🗑️  ARQUIVOS DUPLICADOS QUE PODEM SER REMOVIDOS:
+  (16.0MB de economia ao manter só 1):
+     👍 MANTER: de421.bsp
+     🗑️  duplicata: dados_lua\de421.bsp
+
+  (89.2KB de economia ao manter só 1):
+     👍 MANTER: App_mega_sena_AI.py
+     🗑️  duplicata: App_mega_sena_AI.py.antes_script9
+
+  (45.2KB de economia ao manter só 1):
+     👍 MANTER: ml\analise\Machine_Learning_analise_entropia.py
+     🗑️  duplicata: ml\analise\Machine_Learning_analise_entropia.py.bak5
+
+  💾 Economia total possível: 16.1MB
+
+📜 LOGS DE EXECUÇÃO ENCONTRADOS (2)
+  Tamanho total: 2.0MB
+  ✅ Manter os 3 mais recentes:
+     • mega_run_20260505_085044.txt
+     • mega_run_20260505_093842.txt
+
+📜 BACKUPS DE PATCHES (5)
+  💡 Sugestão: mover para 'backups/' depois de validar a pipeline
+     • script_10_validacao_honesta.py.bak_patch3  (23.3KB)
+     • formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py.bak_patch1  (28.2KB)
+     • formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py.bak_patch2  (48.1KB)
+     • formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py.bak_patch4  (49.2KB)
+     • formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py.bak_patch5  (50.6KB)
+
+⚠️  ABAS COM NOMES GENÉRICOS (4)
+  Possivelmente cópias/lixo — verifique se são necessárias:
+     • Dados_mega_formulas\mega_historico_completo.xlsx → 'Planilha1' (2928 linhas)
+     • Dados_mega_formulas\mega_historico_completo.xlsx → 'Planilha2' (2928 linhas)
+     • Dados_mega_formulas\mega_historico_completo.xlsx → 'Planilha3' (2928 linhas)
+     • Dados_mega_formulas\mega_historico_completo.xlsx → 'Planilha5' (2928 linhas)

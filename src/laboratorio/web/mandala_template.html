@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandala Numérica — Indução & Caleidoscópio v2</title>
+<style>
+  :root{--void:#03030a;--panel:#0a0b16;--panel2:#0d0f1e;--line:#1b1e36;
+    --ink:#e9ecff;--dim:#6f7899;--gold:#ffcf5c;--plasma:#8b5cff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--void);color:var(--ink);
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;overflow:hidden}
+  /* PALCO ocupa 100% da tela — canvases full-bleed */
+  #palco{position:fixed;inset:0;overflow:hidden;background:#03030a}
+  #palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #cFundo{z-index:1} #cMandala{z-index:2} #cNum{z-index:3}
+  #hud{position:absolute;top:14px;left:18px;z-index:9;pointer-events:none;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  #hud b{display:block;font-size:26px;color:var(--ink);text-transform:none;font-weight:600;margin-top:2px}
+  #bpm{position:absolute;bottom:16px;left:18px;z-index:9;pointer-events:none;
+    display:flex;align-items:center;gap:8px;font-size:10px;color:var(--dim);letter-spacing:.16em;text-transform:uppercase}
+  #coracao{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+
+  /* PAINEL POP-UP flutuante — some para focar só na mandala */
+  aside{position:fixed;top:0;right:0;height:100%;width:335px;z-index:50;
+    background:rgba(10,11,22,.94);backdrop-filter:blur(12px);
+    border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;
+    transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1)}
+  aside.aberto{transform:translateX(0)}
+  #abrir{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;
+    border-radius:10px;background:rgba(20,23,45,.8);backdrop-filter:blur(8px);
+    border:1px solid var(--line);color:var(--gold);font-size:17px;cursor:pointer;
+    display:grid;place-items:center;transition:.2s}
+  #abrir:hover{background:rgba(35,40,75,.9);border-color:var(--plasma)}
+  #abrir.aberto{right:349px}
+  #tabs{display:flex;border-bottom:1px solid var(--line)}
+  #tabs button{flex:1;background:none;border:none;color:var(--dim);padding:11px 3px;
+    font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+    border-bottom:2px solid transparent;transition:.15s}
+  #tabs button:hover{color:var(--ink)}
+  #tabs button.on{color:var(--gold);border-bottom-color:var(--gold);background:#10121f}
+  .pane{display:none;padding:14px;overflow-y:auto;flex:1;gap:11px;flex-direction:column}
+  .pane.on{display:flex}
+  .pane::-webkit-scrollbar{width:6px}
+  .pane::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  fieldset{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--panel2)}
+  legend{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:0 6px}
+  label{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:3px 0;color:#bcc3e2;cursor:pointer}
+  .val{margin-left:auto;color:var(--gold);font-size:10.5px;font-variant-numeric:tabular-nums}
+  input[type=checkbox]{accent-color:var(--plasma);width:14px;height:14px;flex:0 0 auto}
+  input[type=range]{width:100%;accent-color:var(--gold);height:18px}
+  select,button.b{background:#151832;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:7px;font:inherit;font-size:11.5px;cursor:pointer;width:100%;transition:.15s}
+  button.b:hover{background:#1f2447;border-color:var(--plasma)}
+  button.b.go{background:var(--gold);color:#241a00;border-color:var(--gold);font-weight:600}
+  button.b.on{background:var(--plasma);border-color:var(--plasma)}
+  .row{display:flex;gap:6px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .nota{font-size:9.5px;color:var(--dim);line-height:1.55;padding-top:5px}
+  .preset{padding:8px 6px;font-size:10.5px;text-align:left;line-height:1.3}
+  .preset small{display:block;color:var(--dim);font-size:9px;margin-top:2px}
+  h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  h2 small{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.05em;margin-top:3px;text-transform:none;line-height:1.5}
+</style>
+</head>
+<body>
+
+<div id="palco">
+  <canvas id="cFundo"></canvas>
+  <canvas id="cMandala"></canvas>
+  <canvas id="cNum"></canvas>
+  <div id="hud"><span>concurso</span><b id="hNum">—</b></div>
+  <div id="bpm"><span id="coracao"></span><span id="hBpm">64 bpm · θ 5.0 Hz</span></div>
+</div>
+
+<button id="abrir" title="Painel (Tab)">☰</button>
+<aside id="painel">
+  <div id="tabs">
+    <button data-p="p0" class="on">✦ Mandala</button>
+    <button data-p="p1">№ Números</button>
+    <button data-p="p2">◍ Fundo</button>
+    <button data-p="p3">☯ Indução</button>
+  </div>
+
+  <!-- ========== PAINEL 0: MANDALA DO CENTRO (o desenho) ========== -->
+  <div class="pane on" id="p0">
+    <h2>Mandala do Centro<small>anéis independentes — cada camada com desenho, giro e distorção próprios</small></h2>
+    <fieldset>
+      <legend>Modo</legend>
+      <label><input type="checkbox" id="m_on" checked> Mostrar mandala central</label>
+      <select id="m_modo">
+        <option value="aneis" selected>Anéis personalizados (original)</option>
+        <option value="pronto">Estilo pronto</option>
+      </select>
+      <select id="m_estilo" style="margin-top:6px"></select>
+      <label style="margin-top:6px">Escala geral <span class="val" id="v_mesc">0.55</span></label>
+      <input type="range" id="m_esc" min="0.15" max="1.2" step="0.01" value="0.55">
+      <label>Opacidade <span class="val" id="v_mopac">0.85</span></label>
+      <input type="range" id="m_opac" min="0.05" max="1" step="0.05" value="0.85">
+      <label>Brilho <span class="val" id="v_mglow">1.0</span></label>
+      <input type="range" id="m_glow" min="0" max="3" step="0.1" value="1">
+      <label>Rastro <span class="val" id="v_mfade">0.15</span></label>
+      <input type="range" id="m_fade" min="0.02" max="0.8" step="0.01" value="0.15">
+      <label><input type="checkbox" id="m_rastro"> Rastro ligado</label>
+      <label><input type="checkbox" id="m_pulsa" checked> Pulsar no theta</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Anéis (camadas)</legend>
+      <label>Quantidade de anéis <span class="val" id="v_nAneis">6</span></label>
+      <input type="range" id="nAneis" min="1" max="14" value="6">
+      <label style="margin-top:6px">Anel a editar</label>
+      <select id="anelSel"></select>
+      <div class="row" style="margin-top:6px">
+        <button class="b" id="an_congela">❄ Congelar</button>
+        <button class="b" id="an_sentido">⟳ Inverter giro</button>
+      </div>
+      <label style="margin-top:6px">Desenho do anel</label>
+      <select id="an_elem">
+        <option value="petala">Pétala</option>
+        <option value="pavao">Pavão (olho)</option>
+        <option value="dentada">Dentada</option>
+        <option value="estrela">Estrela</option>
+        <option value="ponto">Pontos</option>
+        <option value="anelzinho">Círculos</option>
+        <option value="losango">Losangos</option>
+        <option value="traco">Traços radiais</option>
+      </select>
+      <label>Elementos no anel <span class="val" id="v_anQtd">12</span></label>
+      <input type="range" id="an_qtd" min="3" max="48" value="12">
+      <label>Raio (posição) <span class="val" id="v_anRaio">0.50</span></label>
+      <input type="range" id="an_raio" min="0.08" max="1.05" step="0.01" value="0.5">
+      <label>Tamanho do desenho <span class="val" id="v_anTam">1.0</span></label>
+      <input type="range" id="an_tam" min="0.2" max="3" step="0.05" value="1">
+      <label>Velocidade <span class="val" id="v_anVel">0.30</span></label>
+      <input type="range" id="an_vel" min="0" max="2" step="0.02" value="0.3">
+      <label>Distorção (ondula o anel) <span class="val" id="v_anDist">0.0</span></label>
+      <input type="range" id="an_dist" min="0" max="1" step="0.02" value="0">
+      <label>Tom de cor <span class="val" id="v_anCor">0</span></label>
+      <input type="range" id="an_cor" min="0" max="11" value="0">
+      <div class="row" style="margin-top:8px">
+        <button class="b" id="an_variar">🎲 Variar todos</button>
+        <button class="b" id="an_copiar">⧉ Copiar p/ todos</button>
+      </div>
+      <p class="nota">Cada anel gira sozinho: sentido, velocidade, desenho e
+        distorção próprios. ❄ congela o anel na posição atual.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Cor da mandala</legend>
+      <select id="m_paleta">
+        <option value="dourado" selected>Dourado</option>
+        <option value="ambar">Âmbar</option>
+        <option value="verde">Verde</option>
+        <option value="ciano">Ciano</option>
+        <option value="magenta">Magenta</option>
+        <option value="branco">Branco</option>
+        <option value="violeta">Violeta</option>
+      </select>
+      <label style="margin-top:8px">Saturação <span class="val" id="v_msat">80</span>%</label>
+      <input type="range" id="m_sat" min="0" max="100" value="80">
+      <label>Luminosidade <span class="val" id="v_mlum">58</span>%</label>
+      <input type="range" id="m_lum" min="20" max="85" value="58">
+    </fieldset>
+  </div>
+
+  <!-- ========== PAINEL 1: NÚMEROS ========== -->
+  <div class="pane" id="p1">
+    <h2>Números<small>a matriz de dezenas — camada independente da mandala</small></h2>
+    <fieldset>
+      <legend>Ativação & Disposição</legend>
+      <label><input type="checkbox" id="c_on" checked> Mostrar números</label>
+      <select id="c_layout">
+        <option value="grade">Grade 6×10 (cartela)</option>
+        <option value="espiral">Espiral</option>
+        <option value="relogio">Relógio</option>
+        <option value="fibo">Fibonacci (áurea)</option>
+        <option value="aneis">Anéis concêntricos</option>
+        <option value="helice">Hélice dupla</option>
+        <option value="orbital" selected>Orbital</option>
+        <option value="onda">Onda senoidal</option>
+        <option value="rosa">Rosácea</option>
+        <option value="dispersao">Dispersão orgânica</option>
+      </select>
+      <label style="margin-top:8px">Raio <span class="val" id="v_craio">0.62</span></label>
+      <input type="range" id="c_raio" min="0.15" max="1.2" step="0.01" value="0.62">
+      <label>Rotação <span class="val" id="v_crot">0.20</span></label>
+      <input type="range" id="c_rot" min="-2" max="2" step="0.02" value="0.2">
+      <label>Deriva <span class="val" id="v_cderiva">0.30</span></label>
+      <input type="range" id="c_deriva" min="0" max="1" step="0.02" value="0.3">
+      <label><input type="checkbox" id="c_inverte"> Inverter sentido a cada anel</label>
+    </fieldset>
+    <fieldset>
+      <legend>Estilo dos números</legend>
+      <label>Tamanho <span class="val" id="v_ctam">1.0</span></label>
+      <input type="range" id="c_tam" min="0.4" max="3" step="0.05" value="1">
+      <label>Quantidade <span class="val" id="v_cqtd">60</span></label>
+      <input type="range" id="c_qtd" min="6" max="60" value="60">
+      <label><input type="checkbox" id="c_sorteados" checked> Destacar sorteados</label>
+      <label><input type="checkbox" id="c_pulso" checked> Pulsar sorteados (theta)</label>
+      <label><input type="checkbox" id="c_trilha"> Trilha luminosa</label>
+      <label><input type="checkbox" id="c_conexao" checked> Conectar sorteados</label>
+      <label><input type="checkbox" id="c_espessura"> Peso pela frequência</label>
+      <label><input type="checkbox" id="c_sohsort"> Mostrar SÓ os sorteados</label>
+      <select id="c_fonte" style="margin-top:6px">
+        <option value="mono">Monoespaçada</option>
+        <option value="serif">Serifada</option>
+        <option value="sans">Sem serifa</option>
+        <option value="fina">Fina</option>
+      </select>
+    </fieldset>
+    <fieldset>
+      <legend>Cor dos números</legend>
+      <select id="c_paleta">
+        <option value="dourado" selected>Dourado (foco)</option>
+        <option value="verde">Verde (acerto)</option>
+        <option value="branco">Branco puro</option>
+        <option value="ambar">Âmbar</option>
+        <option value="ciano">Ciano</option>
+        <option value="magenta">Magenta</option>
+      </select>
+      <label style="margin-top:8px">Brilho <span class="val" id="v_cglow">1.4</span></label>
+      <input type="range" id="c_glow" min="0" max="3" step="0.1" value="1.4">
+      <label>Opacidade dos não-sorteados <span class="val" id="v_copac">0.45</span></label>
+      <input type="range" id="c_opac" min="0" max="1" step="0.05" value="0.45">
+    </fieldset>
+    <fieldset>
+      <legend>Concurso</legend>
+      <div class="row" style="margin-bottom:6px">
+        <button class="b" id="c_prev">◀</button>
+        <button class="b" id="c_auto">▶ Auto</button>
+        <button class="b" id="c_next">▶</button>
+      </div>
+      <input type="range" id="c_idx" min="0" max="299" value="299">
+      <label>Trocar a cada <span class="val" id="v_cdwell">6.0s</span></label>
+      <input type="range" id="c_dwell" min="1" max="20" step="0.5" value="6">
+    </fieldset>
+  </div>
+
+  <!-- ========== PAINEL 2: FUNDO ========== -->
+  <div class="pane" id="p2">
+    <h2>Fundo Caleidoscópico<small>preenche a tela inteira — sem cantos vazios</small></h2>
+    <fieldset>
+      <legend>Fonte do fundo</legend>
+      <select id="f_fonte">
+        <option value="reflexo" selected>Reflexo da mandala central (anéis)</option>
+        <option value="proprio">Símbolo próprio</option>
+      </select>
+      <p class="nota">Reflexo: o fundo é o caleidoscópio DA mandala do centro —
+        os anéis refletidos pela cunha de espelhos preenchem a tela.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Prisma de espelhos</legend>
+      <label>Espelhos (fatia = 360°/N) <span class="val" id="v_fset">6</span></label>
+      <input type="range" id="f_setores" min="2" max="24" value="6">
+      <div class="grid2" style="margin-top:6px">
+        <button class="b" id="f_p3">3 espelhos</button>
+        <button class="b" id="f_p6">6 fatias (60°)</button>
+      </div>
+      <label style="margin-top:6px"><input type="checkbox" id="f_flip" checked> Rebater (espelho alternado)</label>
+      <label>Giro do tubo <span class="val" id="v_fgiro">0.10</span></label>
+      <input type="range" id="f_giro" min="-1.5" max="1.5" step="0.02" value="0.1">
+      <label>Deslocar do eixo <span class="val" id="v_foff">0.18</span></label>
+      <input type="range" id="f_off" min="0" max="0.6" step="0.01" value="0.18">
+      <label>Cobertura (preenche a tela) <span class="val" id="v_fcob">2.10</span></label>
+      <input type="range" id="f_cob" min="1" max="4" step="0.05" value="2.1">
+      <label style="margin-top:4px"><input type="checkbox" id="f_banho" checked> Banho de cor (elimina cantos pretos)</label>
+      <label>Intensidade do banho <span class="val" id="v_fbanho">1.0</span></label>
+      <input type="range" id="f_banhoI" min="0" max="3" step="0.1" value="1">
+      <p class="nota">A cunha é recortada com raio = diagonal da tela, então o
+        padrão cobre 100% do retângulo. Se ainda ver canto vazio, aumente a
+        Cobertura ou a Escala.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Símbolo do fundo</legend>
+      <select id="f_estilo"></select>
+      <label style="margin-top:8px">Camadas <span class="val" id="v_flay">24</span></label>
+      <input type="range" id="f_lay" min="4" max="65" value="24">
+      <label>Braços <span class="val" id="v_farm">12</span></label>
+      <input type="range" id="f_arm" min="3" max="48" value="12">
+      <label>Escala <span class="val" id="v_fesc">1.30</span></label>
+      <input type="range" id="f_esc" min="0.6" max="3" step="0.05" value="1.3">
+      <label>Velocidade <span class="val" id="v_fvel">0.45</span></label>
+      <input type="range" id="f_vel" min="0.02" max="3" step="0.02" value="0.45">
+    </fieldset>
+    <fieldset>
+      <legend>Indução ao centro</legend>
+      <label><input type="checkbox" id="f_succao" checked> Fluxo para dentro (sucção)</label>
+      <label>Força <span class="val" id="v_fsuc">0.50</span></label>
+      <input type="range" id="f_suc" min="0" max="1" step="0.05" value="0.5">
+      <label><input type="checkbox" id="f_tunel" checked> Túnel (abre vazio no centro)</label>
+      <label>Abertura <span class="val" id="v_ftun">0.30</span></label>
+      <input type="range" id="f_tun" min="0.05" max="0.7" step="0.02" value="0.3">
+    </fieldset>
+    <fieldset>
+      <legend>Cor do fundo (suave)</legend>
+      <select id="f_paleta">
+        <option value="transe" selected>Transe (azul/violeta)</option>
+        <option value="abissal">Abissal</option>
+        <option value="ametista">Ametista</option>
+        <option value="petroleo">Petróleo</option>
+        <option value="cinza">Cinza etéreo</option>
+        <option value="indigo">Índigo</option>
+        <option value="musgo">Musgo</option>
+      </select>
+      <label style="margin-top:8px">Saturação <span class="val" id="v_fsat">45</span>%</label>
+      <input type="range" id="f_sat" min="0" max="100" value="45">
+      <label>Luminosidade <span class="val" id="v_flum">42</span>%</label>
+      <input type="range" id="f_lum" min="10" max="70" value="42">
+      <label>Opacidade <span class="val" id="v_fopac">0.38</span></label>
+      <input type="range" id="f_opac" min="0.05" max="1" step="0.02" value="0.38">
+      <label>Desfoque <span class="val" id="v_fblur">2.0</span></label>
+      <input type="range" id="f_blur" min="0" max="8" step="0.5" value="2">
+      <label>Rastro <span class="val" id="v_ffade">0.10</span></label>
+      <input type="range" id="f_fade" min="0.02" max="0.6" step="0.01" value="0.1">
+      <label><input type="checkbox" id="f_rastro" checked> Rastro ligado</label>
+    </fieldset>
+  </div>
+
+  <!-- ========== PAINEL 3: INDUÇÃO ========== -->
+  <div class="pane" id="p3">
+    <h2>Indução & Ritmo<small>theta, batimento e presets de transe</small></h2>
+    <fieldset>
+      <legend>Presets</legend>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="b preset" data-preset="transe">🌀 Transe Profundo<small>θ 5 Hz · violeta · sucção forte</small></button>
+        <button class="b preset" data-preset="foco">🎯 Foco Agudo<small>θ 7 Hz · dourado · fundo apagado</small></button>
+        <button class="b preset" data-preset="rapida">⚡ Indução Rápida<small>θ 6.5 Hz · giro acelerado</small></button>
+        <button class="b preset" data-preset="sonho">☁️ Sonho Lúcido<small>θ 4 Hz · índigo · respiração longa</small></button>
+        <button class="b preset" data-preset="vortex">🌌 Vórtice Numérico<small>números caindo ao centro</small></button>
+        <button class="b preset" data-preset="calmo">🕊️ Relaxamento<small>60 bpm · movimento mínimo</small></button>
+        <button class="b preset" data-preset="flor">🌸 Flor Dupla<small>mandala central + fundo em contra-rotação</small></button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Ondas cerebrais</legend>
+      <label>Frequência θ <span class="val" id="v_theta">5.0 Hz</span></label>
+      <input type="range" id="theta" min="3" max="8" step="0.1" value="5">
+      <label><input type="checkbox" id="theta_on" checked> Pulsar no theta</label>
+      <p class="nota">4–7 Hz = faixa theta, onde o processamento inconsciente é mais receptivo.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Batimento</legend>
+      <label>BPM <span class="val" id="v_bpm">64</span></label>
+      <input type="range" id="bpmR" min="50" max="90" value="64">
+      <label><input type="checkbox" id="bpm_on" checked> Respirar no BPM</label>
+      <label>Profundidade <span class="val" id="v_bdep">0.08</span></label>
+      <input type="range" id="bpm_dep" min="0" max="0.3" step="0.01" value="0.08">
+    </fieldset>
+    <fieldset>
+      <legend>Camadas de transe</legend>
+      <label><input type="checkbox" id="i_vinheta" checked> Vinheta</label>
+      <label><input type="checkbox" id="i_particulas"> Partículas ao centro</label>
+      <label><input type="checkbox" id="i_flash"> Flash no batimento</label>
+      <label><input type="checkbox" id="i_num_caindo"> Números flutuando ao centro</label>
+      <label>Escurecer bordas <span class="val" id="v_ivin">0.70</span></label>
+      <input type="range" id="i_vin" min="0" max="1" step="0.05" value="0.7">
+    </fieldset>
+    <fieldset>
+      <legend>Sessão</legend>
+      <div class="grid2">
+        <button class="b" id="i_full">⛶ Tela cheia</button>
+        <button class="b" id="i_png">↓ PNG</button>
+      </div>
+      <button class="b" id="i_pausa" style="margin-top:6px">⏸ Pausar tudo</button>
+      <button class="b" id="i_rnd" style="margin-top:6px">🎲 Aleatório</button>
+    </fieldset>
+  </div>
+</aside>
+
+<script>
+const JOGOS = __DADOS__;
+const $=id=>document.getElementById(id), on=id=>$(id).checked, v=id=>+$(id).value;
+
+const ESTILOS=[
+  ['Amarelo Sumidouro',{f:'ring',elem:'star',lay:22,inner:.74}],
+  ['Vortice Ciano',{f:'ring',elem:'star',lay:20,inner:.80}],
+  ['Succao Violeta',{f:'ring',elem:'star',lay:24,inner:.70}],
+  ['Redemoinho Fogo',{f:'ring',elem:'mix',lay:26,inner:.76}],
+  ['Poeira Estelar',{f:'ring',elem:'dot',lay:28,inner:.82}],
+  ['Fitas Douradas',{f:'ring',elem:'star',lay:18,inner:.66}],
+  ['Raios Convergentes',{f:'ring',elem:'star',lay:30,inner:.60}],
+  ['Malha Hipnotica',{f:'ring',elem:'mix',lay:32,inner:.85}],
+  ['Oceano Sugado',{f:'ring',elem:'star',lay:26,inner:.78}],
+  ['Arco-Iris Espiral',{f:'ring',elem:'mix',lay:34,inner:.72}],
+  ['Estrelas Concentricas',{f:'ring',elem:'star',lay:20,inner:.68}],
+  ['Pontilhismo Digital',{f:'ring',elem:'dot',lay:24,inner:.80}],
+  ['Coroa de Espinhos',{f:'ring',elem:'star',lay:16,inner:.52}],
+  ['Aneis de Fogo',{f:'ring',elem:'star',lay:28,inner:.88}],
+  ['Teia Cristalina',{f:'ring',elem:'star',lay:30,inner:.90}],
+  ['Olho Cosmico',{f:'orbit',elem:'estrela',lay:18}],
+  ['Pavao Tribal',{f:'orbit',elem:'pavao',lay:22}],
+  ['Petalas Dentadas',{f:'orbit',elem:'dentada',lay:20}],
+  ['Flor Classica',{f:'orbit',elem:'petala',lay:16}],
+  ['Jardim Mistico',{f:'orbit',elem:'mista',lay:26}],
+  ['Girassol Infinito',{f:'orbit',elem:'pavao',lay:30}],
+  ['Renda Fina',{f:'orbit',elem:'estrela',lay:34}],
+  ['Pavao 65 Camadas',{f:'orbit',elem:'pavao',lay:65}],
+  ['Vortice Hipnotico',{f:'vortex'}],
+  ['Teia de Aranha',{f:'web'}],
+  ['Floco de Neve',{f:'snow'}],
+  ['Yantra Sagrado',{f:'yantra'}],
+  ['Labirinto Circular',{f:'maze'}],
+  ['Ondas Concentricas',{f:'wave'}],
+  ['Colmeia Hexagonal',{f:'hex'}],
+  ['Mandala Lotus',{f:'lotus'}],
+  ['Engrenagem Mistica',{f:'gear'}],
+  ['Portal Dimensional',{f:'portal'}],
+  ['Rosacea',{f:'rose'}],
+  ['Espirografo',{f:'spiro'}],
+  ['Cristal Fractal',{f:'crystal'}],
+  ['Malha de Lissajous',{f:'lissa'}],
+  ['Aneis Iridescentes',{f:'rings'}],
+];
+[$('f_estilo'),$('m_estilo')].forEach(sel=>{
+  ESTILOS.forEach((e,i)=>{const o=document.createElement('option');o.value=i;o.textContent=e[0];sel.appendChild(o);});
+});
+$('f_estilo').value=8;   // Oceano Sugado
+$('m_estilo').value=30;  // Mandala Lotus
+
+const PAL_FUNDO={transe:[265,285,215],abissal:[210,225,240],ametista:[280,300,265],
+  petroleo:[185,200,175],cinza:[220,230,210],indigo:[240,255,225],musgo:[120,140,100]};
+const PAL_QUENTE={dourado:[45,42,50],verde:[140,150,125],branco:[0,0,0],
+  ambar:[35,28,42],ciano:[185,195,175],magenta:[315,330,300],violeta:[270,290,255]};
+const FONTES={mono:'"IBM Plex Mono",monospace',serif:'Georgia,serif',
+  sans:'system-ui,sans-serif',fina:'"Helvetica Neue",Arial,sans-serif'};
+
+const cF=$('cFundo'), gf=cF.getContext('2d');
+const cM=$('cMandala'), gm=cM.getContext('2d');
+const cN=$('cNum'), gn=cN.getContext('2d');
+const buf=document.createElement('canvas'), bx=buf.getContext('2d');
+const bufC=document.createElement('canvas'), bcx=bufC.getContext('2d');   // cena do CENTRO
+/* ---- ANÉIS: cada camada independente ---- */
+const ELEMS=['petala','pavao','dentada','estrela','ponto','anelzinho','losango','traco'];
+let aneis=[];
+function anelPadrao(i){
+  return {elem:ELEMS[i%ELEMS.length], qtd:8+i*3, raio:.16+i*.14, tam:1,
+          vel:.15+ (i%3)*.12, dir:i%2?1:-1, dist:0, cor:i, frozen:false, ang:i*.5};
+}
+function initAneis(n){
+  while(aneis.length<n) aneis.push(anelPadrao(aneis.length));
+  aneis.length=n;
+}
+initAneis(6);
+let anelAtivo=0;
+const bufM=document.createElement('canvas'), bmx=bufM.getContext('2d');
+let W=0,H=0,DIAG=0, t=0, tf=0, tm=0, pausado=false, idx=JOGOS.length-1, auto=false, ultTroca=0;
+let particulas=[], numsCaindo=[];
+
+function resize(){
+  const p=$('palco');
+  W=p.clientWidth; H=p.clientHeight;
+  DIAG=Math.hypot(W,H);
+  [cF,cM,cN,buf,bufM,bufC].forEach(c=>{c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;});
+  [gf,gm,gn,bx,bmx,bcx].forEach(g=>g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0));
+  gf.fillStyle='#03030a'; gf.fillRect(0,0,W,H);
+  gm.clearRect(0,0,W,H);
+  particulas=[]; numsCaindo=[];
+}
+addEventListener('resize',resize);
+
+function corFundo(i,total,a=1){
+  const b=PAL_FUNDO[$('f_paleta').value];
+  const h=(b[i%b.length]+(i/Math.max(1,total))*30)%360;
+  return `hsla(${h},${v('f_sat')}%,${v('f_lum')}%,${a})`;
+}
+function corMandala(i,total,a=1){
+  const p=$('m_paleta').value, b=PAL_QUENTE[p];
+  const h=(b[i%b.length]+(i/Math.max(1,total))*25)%360;
+  const s=p==='branco'?0:v('m_sat');
+  const l=p==='branco'?Math.max(70,v('m_lum')):v('m_lum');
+  return `hsla(${h},${s}%,${l}%,${a})`;
+}
+function corNum(i,a=1){
+  const p=$('c_paleta').value, b=PAL_QUENTE[p];
+  const h=b[i%b.length];
+  return `hsla(${h},${p==='branco'?0:95}%,${p==='branco'?92:62}%,${a})`;
+}
+const pulsoTheta=()=> on('theta_on') ? Math.sin(t*Math.PI*2*v('theta'))*.5+.5 : 1;
+const pulsoBpm=()=> on('bpm_on') ? Math.sin(t*Math.PI*2*(v('bpmR')/60))*.5+.5 : 0;
+
+/* ===== motor de desenho (compartilhado pelo fundo e pela mandala central) ===== */
+function cena(g,cx,cy,R,cfg,lay,arm,tt,corFn,suc){
+  const L=(x1,y1,x2,y2,c,w=2)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();};
+  const A=(x,y,r,c,w=2)=>{if(r<1)return;g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.arc(x,y,r,0,7);g.stroke();};
+  const D=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();};
+  const starRing=(x,y,pts,rO,rI,rot,c,w)=>{if(rO<1)return;
+    g.strokeStyle=c;g.lineWidth=w;g.beginPath();
+    for(let i=0;i<pts*2;i++){const r=i%2?rI:rO,a=rot+i*Math.PI/pts;
+      const px=x+r*Math.cos(a),py=y+r*Math.sin(a);i?g.lineTo(px,py):g.moveTo(px,py);}
+    g.closePath();g.stroke();};
+  const dotRing=(x,y,r,n,rd,rot,c)=>{for(let i=0;i<n;i++){const a=rot+i*2*Math.PI/n;D(x+r*Math.cos(a),y+r*Math.sin(a),rd,c);}};
+  const elem=(x,y,tam,ang,tipo,c)=>{
+    g.save();g.translate(x,y);g.rotate(ang);g.strokeStyle=c;g.fillStyle=c;g.lineWidth=1.4;
+    if(tipo==='petala'){g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(tam*.5,-tam*.42,tam,0);
+      g.quadraticCurveTo(tam*.5,tam*.42,0,0);g.closePath();g.stroke();}
+    else if(tipo==='pavao'){g.beginPath();g.ellipse(tam*.55,0,tam*.55,tam*.32,0,0,7);g.stroke();
+      g.beginPath();g.arc(tam*.75,0,tam*.13,0,7);g.fill();}
+    else if(tipo==='dentada'){g.beginPath();g.moveTo(0,0);
+      for(let k=0;k<5;k++){const fr=(k+1)/5;g.lineTo(tam*fr,(k%2?1:-1)*tam*.2*(1-fr));}
+      g.lineTo(tam,0);g.stroke();}
+    else{starRing(0,0,5,tam*.5,tam*.2,0,c,1.3);}
+    g.restore();};
+  const desl=fr=> suc? ((fr-suc)%1+1)%1 : fr;
+  const fam=cfg.f;
+
+  if(fam==='ring'){
+    const e=cfg.elem||'star', inner=cfg.inner||.78;
+    for(let i=lay;i>0;i--){
+      const fr=desl(i/lay); if(fr<.03) continue;
+      const cur=R*fr+Math.sin(tt*3+i*.4)*(10*(1.2-fr));
+      const rot=(i%2?-tt*.10:tt*.12)*(1+(lay-i)*.04);
+      const c=corFn(i,lay,.18+fr*.6);
+      let sp=12+Math.floor((lay-i)/2)*4; if(i<4) sp=12;
+      let use=e; if(e==='mix') use=(i%4===0)?'dot':'star';
+      if(use==='dot') dotRing(cx,cy,cur,sp*3,1.8+fr*2,rot,c);
+      else starRing(cx,cy,sp,cur,cur*inner,rot,c,fr<.6?1.5:2.5);
+    }
+  } else if(fam==='orbit'){
+    const e=cfg.elem||'estrela';
+    for(let c2=lay;c2>0;c2--){
+      const fr=desl(c2/lay); if(fr<.03) continue;
+      const sent=c2%2?-1:1, gi=(c2%3)?1:2;
+      const a0=tt*.12*gi*sent+c2*.4;
+      const raio=R*fr*.95+Math.sin(tt*2-c2*.3)*R*.02;
+      const tam=(R/lay)*1.9, nel=Math.min(6+c2*2,30);
+      for(let i=0;i<nel;i++){
+        const a=-Math.PI/2+a0+i*2*Math.PI/nel;
+        let use=e; if(e==='mista') use=fr>.72?'pavao':fr>.38?'dentada':'estrela';
+        elem(cx+raio*Math.cos(a),cy+raio*Math.sin(a),tam,a,use,corFn(c2,lay,.2+fr*.55));
+      }
+    }
+  }
+  else if(fam==='vortex'){for(let i=0;i<300;i++){const fr=desl(i/300);
+    const a=fr*Math.PI*11+tt*.9,r=R*fr;D(cx+r*Math.cos(a),cy+r*Math.sin(a),1.2+fr*3.6,corFn(i,300,.15+fr*.55));}}
+  else if(fam==='web'){
+    for(let ring=1;ring<=lay;ring++){const fr=desl(ring/lay);const r=R*fr,pts=[];
+      for(let k=0;k<arm;k++){const a=tt*.12+k*2*Math.PI/arm;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+      for(let k=0;k<arm;k++){const b=pts[(k+1)%arm];L(pts[k][0],pts[k][1],b[0],b[1],corFn(ring,lay,.45));}}
+    for(let k=0;k<arm;k++){const a=tt*.12+k*2*Math.PI/arm;L(cx,cy,cx+R*Math.cos(a),cy+R*Math.sin(a),corFn(k,arm,.25),1);}}
+  else if(fam==='snow'){
+    for(let s6=0;s6<6;s6++){const base=tt*.25+s6*Math.PI/3;
+      for(let i=1;i<=lay;i++){const fr=desl(i/lay);const r=R*fr,x=cx+r*Math.cos(base),y=cy+r*Math.sin(base),br=8*(1-fr)+3;
+        for(const sg of[-1,1]){const ba=base+sg*.42;L(x,y,x+br*3*Math.cos(ba),y+br*3*Math.sin(ba),corFn(i,lay,.5));}
+        A(x,y,br,corFn(i,lay,.32));}}}
+  else if(fam==='yantra'){
+    for(let i=0;i<lay;i++){const fr=desl(1-i/lay);const r=R*fr,rot=tt*.18+i*.3;
+      for(const fl of[0,Math.PI]){g.strokeStyle=corFn(i,lay,.45);g.lineWidth=1.6;
+        g.beginPath();for(let k=0;k<3;k++){const a=rot+fl+k*2*Math.PI/3;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);k?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();g.stroke();}}}
+  else if(fam==='maze'){
+    for(let i=1;i<=lay;i++){const fr=desl(i/lay);const r=R*fr,gg=(tt*.35+i)%(2*Math.PI);
+      g.strokeStyle=corFn(i,lay,.5);g.lineWidth=2.4;g.beginPath();g.arc(cx,cy,r,gg,gg+5.2);g.stroke();}}
+  else if(fam==='wave'){for(let i=1;i<=lay;i++){const fr=desl(i/lay);
+    const r=Math.abs(R*fr+Math.sin(tt*3-i*.5)*12);A(cx,cy,r,corFn(i,lay,.45));}}
+  else if(fam==='hex'){
+    for(let ring=1;ring<=lay;ring++){const fr=desl(ring/lay);const r=R*fr,rot=tt*.12;
+      g.strokeStyle=corFn(ring,lay,.45);g.lineWidth=1.6;
+      g.beginPath();for(let k=0;k<6;k++){const a=rot+k*Math.PI/3;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);k?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();g.stroke();}}
+  else if(fam==='lotus'){
+    for(let ring=lay;ring>0;ring--){const fr=desl(ring/lay);const r=R*fr,n=8+ring;
+      for(let k=0;k<n;k++){const a=tt*.12+k*2*Math.PI/n;
+        g.strokeStyle=corFn(ring,lay,.4);g.lineWidth=1.3;
+        g.beginPath();g.moveTo(cx+r*.55*Math.cos(a),cy+r*.55*Math.sin(a));
+        g.quadraticCurveTo(cx+r*1.1*Math.cos(a-.18),cy+r*1.1*Math.sin(a-.18),cx+r*1.15*Math.cos(a),cy+r*1.15*Math.sin(a));
+        g.quadraticCurveTo(cx+r*1.1*Math.cos(a+.18),cy+r*1.1*Math.sin(a+.18),cx+r*.55*Math.cos(a),cy+r*.55*Math.sin(a));
+        g.stroke();}}}
+  else if(fam==='gear'){
+    for(let i=1;i<=lay;i++){const fr=desl(i/lay);const r=R*fr,dir=i%2?1:-1;
+      for(let k=0;k<arm;k++){const a=tt*.25*dir+k*2*Math.PI/arm,r2=r+(k%2?-8:8);
+        L(cx+r*Math.cos(a),cy+r*Math.sin(a),cx+r2*Math.cos(a+.1),cy+r2*Math.sin(a+.1),corFn(i,lay,.5),2.4);}
+      A(cx,cy,r,corFn(i,lay,.2),1);}}
+  else if(fam==='portal'){
+    for(let i=0;i<lay;i++){const fr=desl(1-i/lay);const r=R*fr,rot=tt*(.6+i*.06);
+      g.strokeStyle=corFn(i,lay,.55);g.lineWidth=2.4;
+      g.beginPath();g.arc(cx,cy,r,rot,rot+3.5);g.stroke();}}
+  else if(fam==='rose'){const k=arm/3;
+    for(let L2=0;L2<Math.min(lay,10);L2++){
+      g.strokeStyle=corFn(L2,lay,.45);g.lineWidth=1.6;g.beginPath();
+      for(let i=0;i<=720;i++){const th=i*Math.PI/180+tt*.2+L2*.05;
+        const r=R*(1-L2/lay*.5)*Math.cos(k*th);
+        const x=cx+r*Math.cos(th),y=cy+r*Math.sin(th);i?g.lineTo(x,y):g.moveTo(x,y);}
+      g.stroke();}}
+  else if(fam==='spiro'){const Rr=R*.6,rr=R*.6/Math.max(3,arm)*3,d=R*.35;
+    for(let L2=0;L2<Math.min(lay,8);L2++){
+      g.strokeStyle=corFn(L2,lay,.48);g.lineWidth=1.3;g.beginPath();
+      for(let i=0;i<=1440;i++){const th=i*Math.PI/180,ph=tt*.3+L2*.4;
+        const x=cx+(Rr-rr)*Math.cos(th+ph)+d*Math.cos((Rr-rr)/rr*th);
+        const y=cy+(Rr-rr)*Math.sin(th+ph)-d*Math.sin((Rr-rr)/rr*th);
+        i?g.lineTo(x,y):g.moveTo(x,y);}
+      g.stroke();}}
+  else if(fam==='crystal'){
+    const rec=(x,y,r,d,a0)=>{if(d===0||r<4)return;
+      for(let k=0;k<5;k++){const a=a0+k*2*Math.PI/5+tt*.1;
+        const x2=x+r*Math.cos(a),y2=y+r*Math.sin(a);
+        L(x,y,x2,y2,corFn(d,5,.45),d*.5);rec(x2,y2,r*.42,d-1,a);}};
+    rec(cx,cy,R*.5,3,tt*.15);}
+  else if(fam==='lissa'){
+    for(let L2=0;L2<Math.min(lay,8);L2++){
+      g.strokeStyle=corFn(L2,lay,.48);g.lineWidth=1.4;g.beginPath();
+      const a1=3+L2,b1=arm/3+L2;
+      for(let i=0;i<=720;i++){const th=i*Math.PI/180;
+        const x=cx+R*.8*Math.sin(a1*th+tt*.5+L2),y=cy+R*.8*Math.sin(b1*th);
+        i?g.lineTo(x,y):g.moveTo(x,y);}
+      g.stroke();}}
+  else if(fam==='rings'){
+    for(let i=0;i<lay;i++){const fr=desl(i/lay);
+      const r=R*(.12+fr*.88)+Math.sin(tt*2+i*.6)*6;
+      A(cx,cy,r,corFn(i,lay,.35+.25*Math.sin(tt*1.5+i)),2+Math.sin(tt+i)*1.5);}}
+}
+
+/* ===== ANÉIS: desenhar cada camada independente ===== */
+function elementoAnel(g,x,y,tam,ang,tipo,c){
+  g.save();g.translate(x,y);g.rotate(ang);
+  g.strokeStyle=c;g.fillStyle=c;g.lineWidth=1.6;g.shadowColor=c;
+  if(tipo==='petala'){g.beginPath();g.moveTo(0,0);
+    g.quadraticCurveTo(tam*.5,-tam*.42,tam,0);
+    g.quadraticCurveTo(tam*.5,tam*.42,0,0);g.closePath();g.stroke();}
+  else if(tipo==='pavao'){g.beginPath();g.ellipse(tam*.55,0,tam*.55,tam*.32,0,0,7);g.stroke();
+    g.beginPath();g.arc(tam*.75,0,tam*.14,0,7);g.fill();}
+  else if(tipo==='dentada'){g.beginPath();g.moveTo(0,0);
+    for(let k=0;k<5;k++){const fr=(k+1)/5;g.lineTo(tam*fr,(k%2?1:-1)*tam*.2*(1-fr));}
+    g.lineTo(tam,0);g.stroke();}
+  else if(tipo==='estrela'){g.beginPath();
+    for(let i=0;i<10;i++){const r=i%2?tam*.2:tam*.5,a=i*Math.PI/5;
+      const px=r*Math.cos(a),py=r*Math.sin(a);i?g.lineTo(px,py):g.moveTo(px,py);}
+    g.closePath();g.stroke();}
+  else if(tipo==='ponto'){g.beginPath();g.arc(tam*.4,0,tam*.22,0,7);g.fill();}
+  else if(tipo==='anelzinho'){g.beginPath();g.arc(tam*.4,0,tam*.32,0,7);g.stroke();}
+  else if(tipo==='losango'){g.beginPath();g.moveTo(0,0);g.lineTo(tam*.5,-tam*.25);
+    g.lineTo(tam,0);g.lineTo(tam*.5,tam*.25);g.closePath();g.stroke();}
+  else{g.beginPath();g.moveTo(tam*.1,0);g.lineTo(tam,0);g.stroke();}
+  g.restore();
+}
+function desenharAneis(g,cx,cy,R){
+  aneis.forEach((r,ri)=>{
+    const rad=r.raio*R;
+    const tamel=(R/9)*r.tam;
+    for(let i=0;i<r.qtd;i++){
+      const a=r.ang + i*2*Math.PI/r.qtd;
+      const wob=1 + Math.sin(i*3 + r.ang*2)*r.dist*.18;
+      const rr=rad*wob;
+      elementoAnel(g, cx+rr*Math.cos(a), cy+rr*Math.sin(a), tamel, a,
+                   r.elem, corMandala(r.cor, 12, .35+ (ri/Math.max(1,aneis.length))*.6));
+    }
+  });
+}
+/* cena do centro -> bufC (fonte tanto da camada central quanto do reflexo do fundo) */
+function renderCentroBuffer(){
+  const cx=W/2, cy=H/2;
+  const th=on('m_pulsa')?(1+pulsoTheta()*.10):1;
+  const resp=1+(on('bpm_on')?pulsoBpm()*v('bpm_dep'):0);
+  const R=Math.min(W,H)*.5*v('m_esc')*th*resp;
+  bcx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  bcx.clearRect(0,0,W,H);
+  bcx.globalCompositeOperation='lighter';
+  const glow=v('m_glow');
+  if(glow>0){bcx.shadowBlur=12*glow;bcx.shadowColor=corMandala(0,1,1);}
+  if($('m_modo').value==='aneis'){
+    desenharAneis(bcx,cx,cy,R);
+  } else {
+    const [,cfg]=ESTILOS[+$('m_estilo').value];
+    cena(bcx,cx,cy,R,cfg,cfg.lay||18,12,tm,corMandala,0);
+  }
+  bcx.shadowBlur=0;
+  return R;
+}
+
+/* ===== FUNDO: caleidoscópio FULL-SCREEN (sem cantos pretos) ===== */
+function desenharFundo(){
+  const cx=W/2, cy=H/2;
+  const [,cfg]=ESTILOS[+$('f_estilo').value];
+  const lay=v('f_lay'), arm=v('f_arm');
+  const resp=1+(on('bpm_on')?pulsoBpm()*v('bpm_dep'):0);
+  // R baseado na DIAGONAL * cobertura => o padrão passa das bordas
+  const R=DIAG*.5*v('f_esc')*v('f_cob')*resp;
+
+  gf.globalCompositeOperation='source-over';
+  gf.fillStyle = on('f_rastro') ? `rgba(3,3,10,${v('f_fade')})` : '#03030a';
+  gf.fillRect(0,0,W,H);
+
+  // BANHO DE FUNDO: garante que NENHUM canto fique preto (100% preenchido)
+  if(on('f_banho')){
+    const gb=gf.createRadialGradient(cx,cy,0,cx,cy,DIAG*.62);
+    gb.addColorStop(0, corFundo(0,1,.10*v('f_banhoI')));
+    gb.addColorStop(.55, corFundo(1,3,.16*v('f_banhoI')));
+    gb.addColorStop(1, corFundo(2,3,.22*v('f_banhoI')));
+    gf.fillStyle=gb; gf.fillRect(0,0,W,H);
+  }
+
+  const N=v('f_setores'), ang=2*Math.PI/N;
+  const giro=v('f_giro')*tf, off=v('f_off')*R;
+  const suc = on('f_succao') ? (tf*v('f_suc')*.35)%1 : 0;
+
+  bx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  bx.clearRect(0,0,W,H);
+  bx.globalCompositeOperation='lighter';
+  bx.globalAlpha=v('f_opac');
+  if($('f_fonte').value==='reflexo'){
+    // o fundo REFLETE a mandala do centro: amplia o bufC e desloca do eixo
+    const s2=v('f_esc')*v('f_cob');
+    bx.save();
+    bx.translate(cx+off, cy+off*.55);
+    bx.scale(s2,s2);
+    bx.translate(-cx,-cy);
+    bx.drawImage(bufC,0,0,W,H);
+    bx.restore();
+  } else {
+    cena(bx, cx+off, cy+off*.55, R, cfg, lay, arm, tf, corFundo, suc);
+  }
+  bx.globalAlpha=1;
+
+  gf.globalCompositeOperation='lighter';
+  gf.filter = v('f_blur')>0 ? `blur(${v('f_blur')}px)` : 'none';
+  for(let i=0;i<N;i++){
+    gf.save();
+    gf.translate(cx,cy);
+    gf.rotate(giro + i*ang);
+    if(on('f_flip') && i%2===1) gf.scale(1,-1);
+    // RAIO = DIAGONAL => a cunha cobre até os cantos do retângulo
+    gf.beginPath(); gf.moveTo(0,0); gf.arc(0,0,DIAG,-ang/2,ang/2); gf.closePath(); gf.clip();
+    gf.translate(-cx,-cy);
+    gf.drawImage(buf,0,0,W,H);
+    gf.restore();
+  }
+  gf.filter='none';
+
+  if(on('f_tunel')){
+    gf.globalCompositeOperation='destination-out';
+    const tr=Math.min(W,H)*v('f_tun')*.6;
+    const g2=gf.createRadialGradient(cx,cy,0,cx,cy,tr);
+    g2.addColorStop(0,'rgba(0,0,0,1)');
+    g2.addColorStop(.6,'rgba(0,0,0,.75)');
+    g2.addColorStop(1,'rgba(0,0,0,0)');
+    gf.fillStyle=g2; gf.beginPath(); gf.arc(cx,cy,tr,0,7); gf.fill();
+  }
+  gf.globalCompositeOperation='source-over';
+}
+
+/* ===== MANDALA DO CENTRO (camada própria) ===== */
+function desenharMandala(){
+  if(!on('m_on')){ gm.clearRect(0,0,W,H); return; }
+  gm.globalCompositeOperation='source-over';
+  if(on('m_rastro')){ gm.fillStyle=`rgba(3,3,10,${v('m_fade')})`; gm.fillRect(0,0,W,H); }
+  else gm.clearRect(0,0,W,H);
+  gm.globalCompositeOperation='lighter';
+  gm.globalAlpha=v('m_opac');
+  gm.drawImage(bufC,0,0,W,H);
+  gm.globalAlpha=1;
+  gm.globalCompositeOperation='source-over';
+}
+
+/* ===== NÚMEROS ===== */
+function posNum(n,total){
+  const cx=W/2, cy=H/2, R=Math.min(W,H)*.5*v('c_raio');
+  const rot=t*v('c_rot');
+  const der=Math.sin(t*.6)*v('c_deriva')*.1;
+  const lay=$('c_layout').value;
+  const i=n-1, fr=i/Math.max(1,total-1);
+  if(lay==='grade'){const col=i%10,lin=Math.floor(i/10);
+    const w=R*1.7,h=R*1.1;
+    return {x:cx-w/2+w*(col+.5)/10, y:cy-h/2+h*(lin+.5)/6, r:R*.09};}
+  if(lay==='espiral'){const a=fr*Math.PI*6+rot,r=R*(.12+fr*.9+der);
+    return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),r:R*.08*(.5+fr*.6)};}
+  if(lay==='relogio'){const a=-Math.PI/2+fr*Math.PI*2+rot,r=R*(.85+der);
+    return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),r:R*.09};}
+  if(lay==='fibo'){const phi=Math.PI*(3-Math.sqrt(5)),a=i*phi+rot,r=R*Math.sqrt(fr)*(1+der);
+    return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),r:R*.075};}
+  if(lay==='aneis'){const an=Math.floor(i/10),po=i%10;
+    const s=on('c_inverte')&&an%2?-1:1;
+    const a=po/10*Math.PI*2+rot*s*(1+an*.2), r=R*(.22+an*.16)*(1+der);
+    return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),r:R*.075};}
+  if(lay==='helice'){const l=i%2?1:-1,a=fr*Math.PI*4+rot;
+    return {x:cx+Math.cos(a)*R*.5*l, y:cy-R*.9+fr*R*1.8, r:R*.07};}
+  if(lay==='orbital'){const an=i%5,a=rot*(1.6/(an+1))+(i/12)*Math.PI*2,r=R*(.25+an*.17)*(1+der);
+    return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),r:R*.07};}
+  if(lay==='onda'){return {x:cx-R+fr*R*2, y:cy+Math.sin(fr*Math.PI*4+rot*3)*R*.5, r:R*.07};}
+  if(lay==='rosa'){const th=fr*Math.PI*2+rot*.5, r=R*Math.abs(Math.cos(4*th))*(.9+der);
+    return {x:cx+r*Math.cos(th),y:cy+r*Math.sin(th),r:R*.07};}
+  const sd=Math.sin(i*127.1)*43758.5;
+  const a=(sd-Math.floor(sd))*Math.PI*2+rot*.3;
+  const r=R*(.2+(Math.sin(i*311.7)*.5+.5)*.8)*(1+der);
+  return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),r:R*.075};
+}
+function freqAte(i){const f=new Array(61).fill(0);
+  for(let k=Math.max(0,i-100);k<=i;k++) JOGOS[k].n.forEach(n=>f[n]++);return f;}
+
+function desenharNums(){
+  gn.clearRect(0,0,W,H);
+  if(on('c_on')){
+    const jogo=JOGOS[idx], sort=new Set(jogo.n);
+    const qtd=v('c_qtd'), tam=v('c_tam'), glow=v('c_glow'), opac=v('c_opac');
+    const th=pulsoTheta();
+    const f=on('c_espessura')?freqAte(idx):null;
+    const fmax=f?Math.max(...f.slice(1)):1;
+    const fonte=FONTES[$('c_fonte').value];
+    const soh=on('c_sohsort');
+
+    if(on('c_trilha')&&!soh){
+      gn.strokeStyle=corNum(0,.10); gn.lineWidth=1; gn.beginPath();
+      for(let n=1;n<=qtd;n++){const p=posNum(n,qtd);n===1?gn.moveTo(p.x,p.y):gn.lineTo(p.x,p.y);}
+      gn.stroke();
+    }
+    if(on('c_conexao')){
+      const ps=jogo.n.filter(n=>n<=qtd).map(n=>posNum(n,qtd));
+      gn.strokeStyle=corNum(1,.3); gn.lineWidth=1.3;
+      for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
+        gn.beginPath();gn.moveTo(ps[i].x,ps[i].y);gn.lineTo(ps[j].x,ps[j].y);gn.stroke();}
+    }
+    gn.textAlign='center'; gn.textBaseline='middle';
+    for(let n=1;n<=qtd;n++){
+      const eh = on('c_sorteados')&&sort.has(n);
+      if(soh && !eh) continue;
+      const p=posNum(n,qtd);
+      let sz=p.r*1.5*tam, a=opac;
+      if(f) a=opac*(.35+(f[n]/fmax)*.65);
+      if(eh){
+        const pul=on('c_pulso')?(1+th*.22):1;
+        sz*=pul*1.35; a=1;
+        if(glow>0){gn.shadowBlur=26*glow*(.6+th*.5);gn.shadowColor=corNum(0,1);}
+        gn.fillStyle=corNum(0,1);
+      } else {
+        if(a<=0.02) continue;
+        gn.shadowBlur=glow>0?5*glow:0; gn.shadowColor=corNum(2,.4);
+        gn.fillStyle=corNum(2,a);
+      }
+      gn.font=`${eh?600:400} ${Math.max(8,sz)}px ${fonte}`;
+      gn.fillText(String(n).padStart(2,'0'),p.x,p.y);
+    }
+    gn.shadowBlur=0;
+  }
+  // camadas de indução (por cima de tudo)
+  const cx=W/2, cy=H/2;
+  if(on('i_particulas')){
+    if(!particulas.length) for(let i=0;i<70;i++){
+      particulas.push({a:Math.random()*7, r:Math.min(W,H)*.15+Math.random()*DIAG*.4,
+        v:.15+Math.random()*.5, sz:Math.random()*1.8+.4});}
+    particulas.forEach(p=>{
+      p.r-=p.v; if(p.r<Math.min(W,H)*.05){p.r=DIAG*.5;p.a=Math.random()*7;}
+      gn.fillStyle=corNum(0,.35);
+      gn.beginPath();gn.arc(cx+p.r*Math.cos(p.a),cy+p.r*Math.sin(p.a),p.sz,0,7);gn.fill();});
+  }
+  if(on('i_num_caindo')){
+    if(!numsCaindo.length) for(let i=0;i<18;i++)
+      numsCaindo.push({n:1+Math.floor(Math.random()*60),a:Math.random()*7,
+        r:Math.min(W,H)*.2+Math.random()*DIAG*.3, v:.3+Math.random()*.7});
+    gn.textAlign='center';gn.textBaseline='middle';
+    numsCaindo.forEach(p=>{
+      p.r-=p.v;
+      if(p.r<Math.min(W,H)*.05){p.r=DIAG*.5;p.a=Math.random()*7;p.n=1+Math.floor(Math.random()*60);}
+      const fade=Math.min(1,p.r/(DIAG*.4));
+      gn.fillStyle=corNum(1,.15+fade*.3);
+      gn.font=`300 ${11+(1-fade)*8}px ${FONTES[$('c_fonte').value]}`;
+      gn.fillText(String(p.n).padStart(2,'0'),cx+p.r*Math.cos(p.a),cy+p.r*Math.sin(p.a));});
+  }
+  if(on('i_flash')){const b=pulsoBpm();
+    if(b>.94){gn.fillStyle=corNum(0,(b-.94)*1.1);gn.fillRect(0,0,W,H);}}
+  if(on('i_vinheta')){
+    const g=gn.createRadialGradient(cx,cy,Math.min(W,H)*.2,cx,cy,DIAG*.55);
+    g.addColorStop(0,'transparent');
+    g.addColorStop(1,`rgba(3,3,10,${v('i_vin')})`);
+    gn.fillStyle=g; gn.fillRect(0,0,W,H);
+  }
+}
+
+function loop(){
+  if(!pausado){
+    t+=0.016;
+    tf+=0.016*v('f_vel');
+    tm+=0.016*.7;
+    // cada anel gira sozinho (a menos que congelado)
+    aneis.forEach(r=>{ if(!r.frozen) r.ang += 0.016*r.vel*r.dir; });
+    if(auto && t-ultTroca>v('c_dwell')){idx=(idx+1)%JOGOS.length;ultTroca=t;$('c_idx').value=idx;}
+  }
+  renderCentroBuffer();
+  desenharFundo(); desenharMandala(); desenharNums();
+  $('hNum').textContent=JOGOS[idx].c;
+  $('hBpm').textContent=`${v('bpmR')} bpm · θ ${v('theta').toFixed(1)} Hz`;
+  const b=pulsoBpm();
+  $('coracao').style.transform=`scale(${1+b*.7})`;
+  $('coracao').style.opacity=.5+b*.5;
+  requestAnimationFrame(loop);
+}
+
+const PRESETS={
+  transe:{c_layout:'espiral',c_paleta:'dourado',c_rot:.12,c_deriva:.4,c_glow:1.8,c_opac:.35,
+    m_on:1,m_estilo:30,m_paleta:'violeta',m_esc:.5,m_opac:.5,m_vel:.4,
+    f_estilo:8,f_paleta:'transe',f_setores:6,f_off:.22,f_giro:.08,f_vel:.35,
+    f_suc:.65,f_tun:.32,f_opac:.32,f_blur:3,f_sat:40,f_lum:38,f_esc:1.4,f_cob:1.7,
+    theta:5,bpmR:60,bpm_dep:.10,i_vin:.8},
+  foco:{c_layout:'relogio',c_paleta:'verde',c_rot:.05,c_deriva:.1,c_glow:2.2,c_opac:.6,
+    m_on:1,m_estilo:26,m_paleta:'verde',m_esc:.4,m_opac:.4,m_vel:.2,
+    f_estilo:14,f_paleta:'petroleo',f_setores:8,f_off:.1,f_giro:.03,f_vel:.2,
+    f_suc:.3,f_tun:.42,f_opac:.18,f_blur:4,f_sat:25,f_lum:30,f_esc:1.3,f_cob:1.6,
+    theta:7,bpmR:70,bpm_dep:.05,i_vin:.85},
+  rapida:{c_layout:'orbital',c_paleta:'ciano',c_rot:.6,c_deriva:.5,c_glow:1.6,c_opac:.45,
+    m_on:1,m_estilo:23,m_paleta:'ciano',m_esc:.45,m_opac:.55,m_vel:1.4,
+    f_estilo:23,f_paleta:'ametista',f_setores:5,f_off:.3,f_giro:.4,f_vel:1.2,
+    f_suc:.85,f_tun:.26,f_opac:.5,f_blur:1.5,f_sat:60,f_lum:48,f_esc:1.5,f_cob:1.8,
+    theta:6.5,bpmR:76,bpm_dep:.12,i_vin:.7},
+  sonho:{c_layout:'fibo',c_paleta:'branco',c_rot:.07,c_deriva:.6,c_glow:1.2,c_opac:.3,
+    m_on:1,m_estilo:33,m_paleta:'violeta',m_esc:.55,m_opac:.42,m_vel:.25,
+    f_estilo:30,f_paleta:'indigo',f_setores:6,f_off:.15,f_giro:-.06,f_vel:.25,
+    f_suc:.4,f_tun:.38,f_opac:.3,f_blur:5,f_sat:35,f_lum:35,f_esc:1.4,f_cob:1.7,
+    theta:4,bpmR:56,bpm_dep:.14,i_vin:.82},
+  vortex:{c_layout:'espiral',c_paleta:'ambar',c_rot:.4,c_deriva:.7,c_glow:2,c_opac:.4,
+    m_on:1,m_estilo:23,m_paleta:'ambar',m_esc:.35,m_opac:.5,m_vel:1.8,
+    f_estilo:23,f_paleta:'transe',f_setores:3,f_off:.35,f_giro:.5,f_vel:1.5,
+    f_suc:1,f_tun:.2,f_opac:.55,f_blur:1,f_sat:55,f_lum:45,f_esc:1.6,f_cob:1.9,
+    theta:6,bpmR:72,bpm_dep:.1,i_vin:.68},
+  calmo:{c_layout:'aneis',c_paleta:'branco',c_rot:.04,c_deriva:.2,c_glow:.8,c_opac:.4,
+    m_on:1,m_estilo:18,m_paleta:'branco',m_esc:.5,m_opac:.3,m_vel:.12,
+    f_estilo:28,f_paleta:'cinza',f_setores:12,f_off:.08,f_giro:.02,f_vel:.12,
+    f_suc:.2,f_tun:.36,f_opac:.22,f_blur:4,f_sat:15,f_lum:32,f_esc:1.3,f_cob:1.6,
+    theta:4.5,bpmR:60,bpm_dep:.06,i_vin:.78},
+  flor:{c_layout:'relogio',c_paleta:'dourado',c_rot:.08,c_deriva:.15,c_glow:1.6,c_opac:.35,
+    m_on:1,m_estilo:18,m_paleta:'dourado',m_esc:.6,m_opac:.7,m_vel:.5,m_contra:1,m_kal:1,m_set:8,m_off:.15,
+    f_estilo:20,f_paleta:'ametista',f_setores:6,f_off:.2,f_giro:-.12,f_vel:.5,
+    f_suc:.45,f_tun:.34,f_opac:.35,f_blur:2.5,f_sat:42,f_lum:40,f_esc:1.4,f_cob:1.7,
+    theta:5.5,bpmR:64,bpm_dep:.09,i_vin:.75},
+};
+function aplicar(p){
+  const P=PRESETS[p]; if(!P) return;
+  for(const k in P){
+    const el=$(k); if(!el) continue;
+    if(el.type==='checkbox') el.checked=!!P[k];
+    else el.value=P[k];
+    el.dispatchEvent(new Event('input'));
+    el.dispatchEvent(new Event('change'));
+  }
+  if(p==='vortex'){$('i_num_caindo').checked=true;$('i_particulas').checked=true;}
+}
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>aplicar(b.dataset.preset));
+
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); $(b.dataset.p).classList.add('on');
+});
+const liga=(id,out,dec=2)=>{const e=$(id);if(!e)return;
+  const up=()=>{const o=$(out);if(o)o.textContent=(+e.value).toFixed(dec);};
+  e.addEventListener('input',up);up();};
+liga('m_esc','v_mesc');liga('m_vel','v_mvel');liga('m_off','v_moff');
+liga('m_opac','v_mopac');liga('m_glow','v_mglow',1);liga('m_fade','v_mfade');
+liga('c_raio','v_craio');liga('c_rot','v_crot');liga('c_deriva','v_cderiva');
+liga('c_tam','v_ctam',1);liga('c_glow','v_cglow',1);liga('c_opac','v_copac');
+liga('f_giro','v_fgiro');liga('f_off','v_foff');liga('f_esc','v_fesc');
+liga('f_vel','v_fvel');liga('f_suc','v_fsuc');liga('f_tun','v_ftun');
+liga('f_opac','v_fopac');liga('f_blur','v_fblur',1);liga('f_fade','v_ffade');
+liga('f_cob','v_fcob');liga('f_banhoI','v_fbanho',1);liga('bpm_dep','v_bdep');liga('i_vin','v_ivin');
+const ligaInt=(id,out)=>$(id).addEventListener('input',e=>$(out).textContent=e.target.value);
+ligaInt('m_lay','v_mlay');ligaInt('m_arm','v_marm');ligaInt('m_set','v_mset');
+ligaInt('m_sat','v_msat');ligaInt('m_lum','v_mlum');
+ligaInt('c_qtd','v_cqtd');ligaInt('f_setores','v_fset');ligaInt('f_lay','v_flay');
+ligaInt('f_arm','v_farm');ligaInt('f_sat','v_fsat');ligaInt('f_lum','v_flum');
+ligaInt('bpmR','v_bpm');
+$('theta').addEventListener('input',e=>$('v_theta').textContent=(+e.target.value).toFixed(1)+' Hz');
+$('c_dwell').addEventListener('input',e=>$('v_cdwell').textContent=(+e.target.value).toFixed(1)+'s');
+$('c_idx').addEventListener('input',e=>{idx=+e.target.value;});
+$('c_idx').max=JOGOS.length-1; $('c_idx').value=idx;
+$('c_next').onclick=()=>{idx=Math.min(JOGOS.length-1,idx+1);$('c_idx').value=idx;};
+$('c_prev').onclick=()=>{idx=Math.max(0,idx-1);$('c_idx').value=idx;};
+$('c_auto').onclick=()=>{auto=!auto;$('c_auto').classList.toggle('on',auto);ultTroca=t;};
+$('f_p3').onclick=()=>{$('f_setores').value=3;$('v_fset').textContent='3';};
+$('f_p6').onclick=()=>{$('f_setores').value=6;$('v_fset').textContent='6';};
+$('f_estilo').onchange=()=>{const c=ESTILOS[+$('f_estilo').value][1];
+  if(c.lay){$('f_lay').value=c.lay;$('v_flay').textContent=c.lay;}};
+
+$('f_rastro').onchange=()=>{gf.fillStyle='#03030a';gf.fillRect(0,0,W,H);};
+$('m_rastro').onchange=()=>{gm.clearRect(0,0,W,H);};
+$('i_pausa').onclick=()=>{pausado=!pausado;$('i_pausa').textContent=pausado?'▶ Retomar':'⏸ Pausar tudo';};
+$('i_full').onclick=()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+  setTimeout(resize,150);
+};
+addEventListener('fullscreenchange',()=>setTimeout(resize,80));
+$('i_png').onclick=()=>{
+  const o=document.createElement('canvas');o.width=cF.width;o.height=cF.height;
+  const g=o.getContext('2d');g.fillStyle='#03030a';g.fillRect(0,0,o.width,o.height);
+  g.drawImage(cF,0,0);g.drawImage(cM,0,0);g.drawImage(cN,0,0);
+  const a=document.createElement('a');a.download=`mandala_${JOGOS[idx].c}.png`;
+  a.href=o.toDataURL('image/png');a.click();
+};
+$('i_rnd').onclick=()=>{
+  const R=(id,mn,mx,d=2)=>{const e=$(id);e.value=(mn+Math.random()*(mx-mn)).toFixed(d);e.dispatchEvent(new Event('input'));};
+  const L=[...$('c_layout').options].map(o=>o.value);
+  $('c_layout').value=L[Math.floor(Math.random()*L.length)];
+  const pk=Object.keys(PAL_QUENTE), pf=Object.keys(PAL_FUNDO);
+  $('c_paleta').value=pk[Math.floor(Math.random()*6)];
+  $('m_paleta').value=pk[Math.floor(Math.random()*pk.length)];
+  $('f_paleta').value=pf[Math.floor(Math.random()*pf.length)];
+  $('f_estilo').value=Math.floor(Math.random()*ESTILOS.length);$('f_estilo').dispatchEvent(new Event('change'));
+  $('m_estilo').value=Math.floor(Math.random()*ESTILOS.length);$('m_estilo').dispatchEvent(new Event('change'));
+  $('f_setores').value=3+Math.floor(Math.random()*9);$('v_fset').textContent=$('f_setores').value;
+  R('c_rot',-.5,.6);R('c_deriva',0,.7);R('f_off',.05,.4);R('f_giro',-.3,.4);
+  R('f_vel',.1,1.2);R('f_suc',.2,1);R('m_vel',.1,1.5);R('m_esc',.3,.8);
+  if(on('f_rastro')) R('f_fade',.04,.25);
+};
+
+/* painel pop-up */
+const painel=$('painel'), btn=$('abrir');
+function togglePainel(f){
+  const abrir = (f===undefined) ? !painel.classList.contains('aberto') : f;
+  painel.classList.toggle('aberto',abrir);
+  btn.classList.toggle('aberto',abrir);
+  btn.textContent = abrir ? '✕' : '☰';
+}
+btn.onclick=()=>togglePainel();
+addEventListener('keydown',e=>{
+  if(e.key==='Tab'){e.preventDefault();togglePainel();}
+  if(e.key==='Escape') togglePainel(false);
+});
+togglePainel(true);   // começa aberto
+
+/* ---- UI dos ANÉIS ---- */
+function refazSelAneis(){
+  const sel=$('anelSel'); sel.innerHTML='';
+  aneis.forEach((r,i)=>{const o=document.createElement('option');o.value=i;
+    o.textContent=`Anel ${i+1} — ${r.elem}${r.frozen?' ❄':''}${r.dir<0?' ⟲':' ⟳'}`;
+    sel.appendChild(o);});
+  sel.value=Math.min(anelAtivo,aneis.length-1);
+}
+function carregaAnel(){
+  const r=aneis[anelAtivo]; if(!r) return;
+  $('an_elem').value=r.elem;
+  $('an_qtd').value=r.qtd; $('v_anQtd').textContent=r.qtd;
+  $('an_raio').value=r.raio; $('v_anRaio').textContent=r.raio.toFixed(2);
+  $('an_tam').value=r.tam; $('v_anTam').textContent=r.tam.toFixed(1);
+  $('an_vel').value=r.vel; $('v_anVel').textContent=r.vel.toFixed(2);
+  $('an_dist').value=r.dist; $('v_anDist').textContent=r.dist.toFixed(1);
+  $('an_cor').value=r.cor; $('v_anCor').textContent=r.cor;
+  $('an_congela').classList.toggle('on',r.frozen);
+  $('an_congela').textContent=r.frozen?'❄ Congelado':'❄ Congelar';
+}
+$('nAneis').addEventListener('input',e=>{
+  $('v_nAneis').textContent=e.target.value;
+  initAneis(+e.target.value); refazSelAneis(); carregaAnel();
+});
+$('anelSel').addEventListener('change',e=>{anelAtivo=+e.target.value;carregaAnel();});
+$('an_elem').addEventListener('change',e=>{aneis[anelAtivo].elem=e.target.value;refazSelAneis();});
+$('an_qtd').addEventListener('input',e=>{aneis[anelAtivo].qtd=+e.target.value;$('v_anQtd').textContent=e.target.value;});
+$('an_raio').addEventListener('input',e=>{aneis[anelAtivo].raio=+e.target.value;$('v_anRaio').textContent=(+e.target.value).toFixed(2);});
+$('an_tam').addEventListener('input',e=>{aneis[anelAtivo].tam=+e.target.value;$('v_anTam').textContent=(+e.target.value).toFixed(1);});
+$('an_vel').addEventListener('input',e=>{aneis[anelAtivo].vel=+e.target.value;$('v_anVel').textContent=(+e.target.value).toFixed(2);});
+$('an_dist').addEventListener('input',e=>{aneis[anelAtivo].dist=+e.target.value;$('v_anDist').textContent=(+e.target.value).toFixed(1);});
+$('an_cor').addEventListener('input',e=>{aneis[anelAtivo].cor=+e.target.value;$('v_anCor').textContent=e.target.value;});
+$('an_congela').onclick=()=>{const r=aneis[anelAtivo];r.frozen=!r.frozen;carregaAnel();refazSelAneis();};
+$('an_sentido').onclick=()=>{aneis[anelAtivo].dir*=-1;refazSelAneis();};
+$('an_variar').onclick=()=>{
+  aneis.forEach((r,i)=>{
+    r.elem=ELEMS[Math.floor(Math.random()*ELEMS.length)];
+    r.qtd=4+Math.floor(Math.random()*30);
+    r.tam=.4+Math.random()*1.6;
+    r.vel=.05+Math.random()*.8;
+    r.dir=Math.random()<.5?1:-1;
+    r.dist=Math.random()<.4?Math.random()*.7:0;
+    r.cor=Math.floor(Math.random()*12);
+  });
+  refazSelAneis(); carregaAnel();
+};
+$('an_copiar').onclick=()=>{
+  const m=aneis[anelAtivo];
+  aneis.forEach((r,i)=>{if(i!==anelAtivo){
+    r.elem=m.elem;r.qtd=m.qtd;r.tam=m.tam;r.vel=m.vel;r.dist=m.dist;}});
+  refazSelAneis();
+};
+refazSelAneis(); carregaAnel();
+
+resize(); loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+Para importar um arquivo de macro salvo no formato 
+.bas para dentro do seu Excel, você deve usar o
+ Editor do VBA. Você precisará acessar o editor, 
+inserir um novo módulo e importar o arquivo baixado.
+Siga este passo a passo detalhado:Habilite a Guia 
+Desenvolvedor: Se ela já não estiver visível na parte 
+superior, vá em Arquivo > Opções. Clique em Personalizar
+ Faixa de Opções, marque a caixa Desenvolvedor na 
+coluna da direita e dê OK.Abra o Editor VBA: Pressione
+ as teclas Alt + F11 juntas ou clique em Visual 
+Basic na guia Desenvolvedor.Importe o arquivo: No 
+menu lateral esquerdo (onde aparecem as planilhas),
+ clique com o botão direito em qualquer área em 
+branco ou sobre o nome do seu projeto atual. Selecione
+ Importar Arquivo....Localize o arquivo: Uma 
+janela se abrirá. Procure onde salvou o seu arquivo 
+.bas, selecione-o e clique em Abrir.Verifique o código:
+ Uma nova pasta chamada "Módulos" aparecerá no menu 
+lateral. Clique duas vezes nela para ver o código de 
+programação que foi importado.Salve como Habilitado para
+ Macro: Feche o Editor VBA e volte ao Excel. Vá em 
+Arquivo > Salvar Como e certifique-se de escolher o
+ tipo Pasta de Trabalho Habilitada para Macro do Excel 
+(*.xlsm). Se você salvar como .xlsx, o código será apagado.

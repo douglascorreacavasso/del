@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandala Chronicles: Endless Pulse & Spiral Flow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #010103;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ui-overlay {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(4, 4, 12, 0.7);
+            padding: 12px 24px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            pointer-events: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ui-overlay span {
+            color: #ffd700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="artCanvas"></canvas>
+    
+    <div class="ui-overlay">
+        MANDALA CHRONICLES: PULSE & SPIRAL FLOW <span>● V3</span>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('artCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        let t = 0;
+
+        // Função auxiliar para desenhar estrelas com pontas e dentes internos geométricos
+        function drawStarLayer(cx, cy, spikes, outerRadius, innerRadius, width, color, rotation, opac = 1) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rotation);
+            ctx.beginPath();
+            
+            let rot = Math.PI / 2 * 3;
+            let step = Math.PI / spikes;
+
+            ctx.moveTo(0, -outerRadius);
+            for (let i = 0; i < spikes; i++) {
+                let x = Math.cos(rot) * outerRadius;
+                let y = Math.sin(rot) * outerRadius;
+                ctx.lineTo(x, y);
+                rot += step;
+
+                x = Math.cos(rot) * innerRadius;
+                let y2 = Math.sin(rot) * innerRadius;
+                ctx.lineTo(x, y2);
+                rot += step;
+            }
+            ctx.closePath();
+            ctx.lineWidth = width;
+            ctx.strokeStyle = color;
+            ctx.shadowBlur = 18;
+            ctx.shadowColor = color;
+            ctx.globalAlpha = opac;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Desenha os pontos luminosos concêntricos (pontilhismo digital brilhante)
+        function drawDottedRing(cx, cy, radius, count, dotSize, color, rotation) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(rotation);
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = color;
+            
+            for (let i = 0; i < count; i++) {
+                let angle = (i * Math.PI * 2) / count;
+                let x = Math.cos(angle) * radius;
+                let y = Math.sin(angle) * radius;
+                ctx.beginPath();
+                ctx.arc(x, y, dotSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        // NOVO FUNDO: Fluxo líquido em espiral denso puxando as laterais diretamente para o centro (Sumidouro)
+        function drawLiquidSpiralBackground(cx, cy, w, h, time) {
+            ctx.save();
+            ctx.translate(cx, cy);
+
+            const totalArms = 36;
+            const maxRadius = Math.max(w, h) * 0.9;
+            ctx.lineWidth = 3.5;
+            ctx.shadowBlur = 0;
+
+            for (let j = 0; j < totalArms; j++) {
+                let baseAngle = (Math.PI * 2 / totalArms) * j;
+                ctx.beginPath();
+
+                // Varre de fora para dentro para criar o movimento de sucção helicoidal
+                for (let r = maxRadius; r > 20; r -= 10) {
+                    // Torção em espiral acumulada e deslocada continuamente pelo tempo (- time) rumo ao centro
+                    let spiralTwist = (maxRadius - r) * 0.0045 - (time * 1.6);
+                    let currentAngle = baseAngle + spiralTwist;
+                    
+                    // Ondulações e distorções líquidas psicodélicas ao longo do percurso
+                    let waveNoise = Math.sin(r * 0.02 + time * 3.5 + j * 0.3) * 15;
+                    
+                    let x = Math.cos(currentAngle) * (r + waveNoise);
+                    let y = Math.sin(currentAngle) * (r + waveNoise);
+
+                    if (r === maxRadius) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+
+                // Paleta líquida variando dinamicamente entre azul escuro, ciano, magenta e toques laranjas quentes
+                let hue = (210 + Math.sin(j * 0.4 + time) * 50) % 360;
+                if (j % 4 === 0) hue = (15 + Math.sin(time * 0.8) * 15) % 360; // Ondas quentes intercaladas
+
+                ctx.strokeStyle = `hsla(${hue}, 95%, 45%, 0.075)`;
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function animate() {
+            // Rastro para persistência de luz e efeito fantasma do fluxo líquido
+            ctx.fillStyle = "rgba(1, 1, 3, 0.14)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            
+            // O raio máximo da mandala
+            const maxMandalaRadius = Math.min(canvas.width, canvas.height) * 0.43;
+
+            t += 0.005;
+
+            // 1. Renderiza o NOVO fundo com fluxo de espiral líquida direcionada ao centro
+            drawLiquidSpiralBackground(cx, cy, canvas.width, canvas.height, t);
+
+            // 2. Renderiza a Mandala Central com EFEITO DE PULSO CRESCENTE EXPANSIVO
+            let layers = 20;
+            for (let i = layers; i > 0; i--) {
+                let ratio = i / layers;
+                let radius = maxMandalaRadius * ratio;
+                
+                // NOVO EFEITO: Pulsação elástica "crescente" (as ondas viajam de dentro para fora agressivamente)
+                // Usando "+ i * 0.4" fazemos o pulso se propagar sequencialmente como uma onda de choque central
+                let wavePulse = Math.sin(t * 4.5 + i * 0.4) * (15 * (1.2 - ratio));
+                let currentRadius = radius + wavePulse;
+
+                // Rotações mecânicas opostas alternadas por nível
+                let rot = (i % 2 === 0 ? t * 0.12 : -t * 0.10) * (1 + (layers - i) * 0.04);
+
+                // Definição fiel de cores da foto original: Ciano/Azul dominante com anéis de Fogo (Laranja/Ouro)
+                let color = `hsla(195, 100%, 60%, ${0.25 + ratio * 0.75})`; // Azul Ciano Base
+                if (i === 17 || i === 13 || i === 9 || i === 5) {
+                    color = `hsla(${23 + Math.sin(t * 2) * 5}, 100%, 55%, 0.95)`; // Laranja Flamejante
+                } else if (i === 16 || i === 12 || i === 8) {
+                    color = `hsla(45, 100%, 60%, 0.95)`; // Amarelo Dourado Ouro
+                } else if (i === layers) {
+                    color = `hsla(210, 100%, 65%, 0.4)`; // Coroa externa
+                }
+
+                // Contagem de dentes escalonada
+                let spikes = 12 + (Math.floor((layers - i) / 2) * 4);
+                if (i < 4) spikes = 12;
+
+                // Alternância de estilos geométricos idênticos aos da foto
+                if (i % 4 === 0) {
+                    // Anéis de pontos luminosos (Pontilhismo digital)
+                    drawDottedRing(cx, cy, currentRadius, spikes * 3, 2.5 + ratio * 2, color, rot);
+                } else if (i % 3 === 0) {
+                    // Estrelas de dentes agudos e linhas finas
+                    drawStarLayer(cx, cy, spikes, currentRadius, currentRadius * 0.84, 2.5, color, rot);
+                } else {
+                    // Camadas estruturais com profundidade de preenchimento
+                    drawStarLayer(cx, cy, spikes, currentRadius, currentRadius * 0.72, 1.8, color, rot, 0.85);
+                }
+
+                // Zigue-zagues extras de acoplamento entre os anéis principais
+                if (i === layers - 2 || i === 11 || i === 6) {
+                    drawStarLayer(cx, cy, spikes * 2, currentRadius * 0.96, currentRadius * 0.91, 1.2, `rgba(0, 240, 255, 0.45)`, -rot * 0.5);
+                }
+            }
+
+            // Núcleo central de energia dourada (Portal de sucção)
+            ctx.save();
+            ctx.translate(cx, cy);
+            let corePulse = Math.sin(t * 6) * 5;
+            let grad = ctx.createRadialGradient(0, 0, 2, 0, 0, 36 + corePulse);
+            grad.addColorStop(0, '#ffffff');
+            grad.addColorStop(0.3, '#ffcc00');
+            grad.addColorStop(0.7, 'rgba(255, 68, 0, 0.5)');
+            grad.addColorStop(1, 'transparent');
+            ctx.fillStyle = grad;
+            ctx.shadowBlur = 35;
+            ctx.shadowColor = "#ffaa00";
+            ctx.beginPath();
+            ctx.arc(0, 0, 36 + corePulse, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

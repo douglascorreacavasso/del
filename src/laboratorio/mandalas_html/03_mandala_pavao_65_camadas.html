@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo Mandala Pavão: 65 Camadas & Espiral Fluida</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #030300;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvasFundoEspiral"></canvas>
+    <canvas id="canvasMandalaCamadas"></canvas>
+
+    <script>
+        const canvasFundo = document.getElementById('canvasFundoEspiral');
+        const ctxFundo = canvasFundo.getContext('2d');
+        const canvasMandala = document.getElementById('canvasMandalaCamadas');
+        const ctxMandala = canvasMandala.getContext('2d');
+
+        function redimensionar() {
+            canvasFundo.width = window.innerWidth;
+            canvasFundo.height = window.innerHeight;
+            canvasMandala.width = window.innerWidth;
+            canvasMandala.height = window.innerHeight;
+        }
+        window.addEventListener('resize', redimensionar);
+        redimensionar();
+
+        let t = 0; 
+
+        // --- 1. NOVO FUNDO: FLUXO LÍQUIDO EM ESPIRAL AMARELA DIRECIONADO AO CENTRO ---
+        function desenharFundoEspiralLiquido() {
+            // Efeito persistente de rastro (Motion Blur) para dar peso e corpo físico ao líquido
+            ctxFundo.fillStyle = 'rgba(10, 8, 0, 0.06)';
+            ctxFundo.fillRect(0, 0, canvasFundo.width, canvasFundo.height);
+
+            const cx = canvasFundo.width / 2;
+            const cy = canvasFundo.height / 2;
+            const raioMaximoFundo = Math.max(canvasFundo.width, canvasFundo.height) * 0.9;
+            
+            ctxFundo.save();
+            ctxFundo.translate(cx, cy);
+
+            // Desenha braços densos de espiral líquida que fluem para dentro
+            const totalLinhasEspiral = 40; 
+            for (let j = 0; j < totalLinhasEspiral; j++) {
+                let anguloInicial = (Math.PI * 2 / totalLinhasEspiral) * j;
+                
+                ctxFundo.beginPath();
+                
+                // Reconstrói a curva de Arquimedes invertida com distorção matemática de onda
+                for (let r = raioMaximoFundo; r > 5; r -= 8) {
+                    // O termo "+ (raioMaximoFundo - r) * 0.005" cria a torção da espiral
+                    // O termo "- t * 1.5" força o deslocamento visual contínuo engolindo em direção ao centro
+                    let anguloCorrente = anguloInicial + (raioMaximoFundo - r) * 0.006 - (t * 1.8);
+                    
+                    // Adiciona distorção de espessura fluida/ondulada ao longo do braço
+                    let distorcaoOnda = Math.sin(r * 0.03 + t * 4) * 12;
+                    
+                    let x = Math.cos(anguloCorrente) * (r + distorcaoOnda);
+                    let y = Math.sin(anguloCorrente) * (r + distorcaoOnda);
+
+                    if (r === raioMaximoFundo) {
+                        ctxFundo.moveTo(x, y);
+                    } else {
+                        ctxFundo.lineTo(x, y);
+                    }
+                }
+
+                // Paleta psicodélica amarela e dourada pura, baseada no gradiente orgânico das fotos
+                let hueAmarelo = (40 + Math.sin(j * 0.5 + t) * 15) % 360;
+                
+                // A espessura da linha diminui conforme chega perto do núcleo, aumentando o foco induzido
+                ctxFundo.lineWidth = Math.max(2, (raioMaximoFundo / 70)); 
+                ctxFundo.strokeStyle = `hsla(${hueAmarelo}, 100%, 50%, 0.12)`;
+                ctxFundo.stroke();
+            }
+            
+            ctxFundo.restore();
+        }
+
+        // --- AUXILIAR: DESENHAR DETALHE DO OLHO DE PAVÃO TRIBAL ---
+        function desenharOlhoPavao(ctx, raio, tamanho, matiz) {
+            ctx.save();
+            ctx.translate(0, -raio);
+
+            ctx.beginPath();
+            ctx.moveTo(0, -tamanho);
+            ctx.bezierCurveTo(-tamanho*0.8, -tamanho*0.3, -tamanho*0.6, tamanho*0.5, 0, tamanho);
+            ctx.bezierCurveTo(tamanho*0.6, tamanho*0.5, tamanho*0.8, -tamanho*0.3, 0, -tamanho);
+            ctx.fillStyle = `hsla(${matiz}, 95%, 45%, 0.55)`;
+            ctx.fill();
+            ctx.strokeStyle = `hsla(${(matiz+30)%360}, 100%, 70%, 0.8)`;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(0, tamanho*0.1, tamanho*0.38, 0, Math.PI * 2);
+            ctx.fillStyle = `hsla(185, 100%, 50%, 0.85)`;
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(0, tamanho*0.1, tamanho*0.18, 0, Math.PI * 2);
+            ctx.fillStyle = '#01020f';
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // --- AUXILIAR: DESENHAR PÉTALA DENTADA COM REBORDOS ---
+        function desenharPetalaDentada(ctx, raio, comp, larg, matiz) {
+            ctx.save();
+            ctx.translate(0, -raio);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+
+            ctx.lineTo(-larg*0.5, -comp*0.2);
+            ctx.lineTo(-larg*0.3, -comp*0.3); 
+            ctx.lineTo(-larg*0.7, -comp*0.6);
+            ctx.lineTo(-larg*0.2, -comp*0.7); 
+            ctx.lineTo(0, -comp); 
+            ctx.lineTo(larg*0.2, -comp*0.7);
+            ctx.lineTo(larg*0.7, -comp*0.6);
+            ctx.lineTo(larg*0.3, -comp*0.3);
+            ctx.lineTo(larg*0.5, -comp*0.2);
+            
+            ctx.closePath();
+            ctx.fillStyle = `hsla(${matiz}, 95%, 48%, 0.4)`;
+            ctx.fill();
+            ctx.strokeStyle = `hsla(${(matiz+60)%360}, 100%, 65%, 0.85)`;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // --- 2. CORE: MANDALA RECONFIGURADA PARA 65 CAMADAS CONCÊNTRICAS TOTAIS ---
+        function desenharMandala65Camadas() {
+            ctxMandala.clearRect(0, 0, canvasMandala.width, canvasMandala.height);
+
+            const cx = canvasMandala.width / 2;
+            const cy = canvasMandala.height / 2;
+            
+            // Raio expandido para extrapolar as dimensões e preencher de dentro para fora completamente
+            const raioMaximo = Math.max(canvasMandala.width, canvasMandala.height) * 0.65;
+            const totalCamadas = 65; 
+
+            for (let c = totalCamadas; c >= 1; c--) {
+                ctxMandala.save();
+                ctxMandala.translate(cx, cy);
+
+                let sentido = (c % 2 === 0) ? 1 : -1;
+                // Velocidade harmônica balanceada para não quebrar a ilusão de ótica induzida do fundo
+                let velCamada = 0.02 + (c * 0.005);
+                ctxMandala.rotate(t * velCamada * sentido);
+
+                // Efeito pulso de onda elástica (vai para trás e retorna)
+                let efeitoOnda = Math.sin(t * 3.0 - c * 0.22) * 22; 
+                
+                let raioBase = ((raioMaximo / totalCamadas) * c) + efeitoOnda;
+                let tamanhoItem = (raioMaximo / totalCamadas) * 2.6;
+                
+                let numeroElementos = 6 + (c * 2); 
+                let matizCamada = (t * 25 + c * 18) % 360;
+
+                ctxMandala.shadowBlur = c < 20 ? 14 : 4;
+                ctxMandala.shadowColor = `hsla(${matizCamada}, 100%, 55%, 0.55)`;
+
+                for (let i = 0; i < numeroElementos; i++) {
+                    ctxMandala.save();
+                    ctxMandala.rotate((Math.PI * 2 / numeroElementos) * i);
+
+                    // Distribuição adaptativa dos estilos nas 65 camadas expandidas
+                    if (c >= 40) {
+                        // Camadas Periféricas Estendidas (40 a 65): Olhos de pavão tribais gigantes sumindo nas bordas
+                        desenharOlhoPavao(ctxMandala, raioBase, tamanhoItem * 0.85, matizCamada);
+                    } else if (c >= 18 && c < 40) {
+                        // Camadas Intermediárias (18 a 39): Transição complexa de flores com pétalas recortadas
+                        desenharPetalaDentada(ctxMandala, raioBase, tamanhoItem * 1.6, tamanhoItem * 0.9, matizCamada);
+                    } else {
+                        // Núcleo Central (1 a 17): Dentes de geometria afiada contraindo em direção ao sumidouro
+                        ctxMandala.beginPath();
+                        ctxMandala.strokeStyle = `hsla(${(matizCamada + 60)%360}, 100%, 65%, 0.9)`;
+                        ctxMandala.lineWidth = 1.5;
+                        ctxMandala.moveTo(0, -raioBase);
+                        ctxMandala.lineTo(-tamanhoItem * 0.35, -raioBase - tamanhoItem * 0.6);
+                        ctxMandala.lineTo(0, -raioBase - tamanhoItem * 1.1);
+                        ctxMandala.lineTo(tamanhoItem * 0.35, -raioBase - tamanhoItem * 0.6);
+                        ctxMandala.closePath();
+                        ctxMandala.stroke();
+                    }
+
+                    ctxMandala.restore();
+                }
+
+                ctxMandala.restore();
+            }
+        }
+
+        // --- LOOP CRONOMÉTRICO ---
+        function loopGeral() {
+            t += 0.009; 
+
+            desenharFundoEspiralLiquido(); // Executa o fluxo de sucção amarelo para o centro
+            desenharMandala65Camadas();     // Executa os 65 anéis pulsantes
+
+            requestAnimationFrame(loopGeral);
+        }
+
+        loopGeral();
+    </script>
+</body>
+</html>

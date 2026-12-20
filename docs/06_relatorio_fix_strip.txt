@@ -1,0 +1,40 @@
+RELATÓRIO — Correção de 'float has no strip()' no SuperCalculos
+======================================================================
+Data: 2026-05-04 01:12:28
+Arquivo: Machine_Learning_SuperCalculos.py
+Backup:  Machine_Learning_SuperCalculos.py.bak4
+Total de correções: 6
+
+LINHAS CORRIGIDAS:
+  L3519
+    ANTES:  numeros = linha.get('Números Sorteados', '')
+    DEPOIS: numeros = str(linha.get('Números Sorteados', ''))
+
+  L3525
+    ANTES:  numeros = linha.get('Números Sorteados', '')
+    DEPOIS: numeros = str(linha.get('Números Sorteados', ''))
+
+  L3533
+    ANTES:  numeros = linha.get('Números Sorteados', '')
+    DEPOIS: numeros = str(linha.get('Números Sorteados', ''))
+
+  L3571
+    ANTES:  nums = linha.get('Números Sorteados', '')
+    DEPOIS: nums = str(linha.get('Números Sorteados', ''))
+
+  L3584
+    ANTES:  fase_nome = linha.get('Fase Nome', 'Indefinido')
+    DEPOIS: fase_nome = str(linha.get('Fase Nome', 'Indefinido'))
+
+  L3585
+    ANTES:  signo_nome = linha.get('Signo Lua', 'Indefinido')
+    DEPOIS: signo_nome = str(linha.get('Signo Lua', 'Indefinido'))
+
+PADRÃO:
+  ANTES:  fase_nome = linha.get('Fase Nome', 'Indefinido')
+          (vem NaN se coluna tem nan, e NaN não tem .strip())
+  DEPOIS: fase_nome = str(linha.get('Fase Nome', 'Indefinido'))
+          (str(NaN) → 'nan', que tem .strip())
+
+REVERTER:
+  copy D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\ml\preprocess\Machine_Learning_SuperCalculos.py.bak4 D:\PROGRAMAS\MY_AI\MEGA SENA\Machine_Learning_MEGA\Machine_Learning_2\ml\preprocess\Machine_Learning_SuperCalculos.py

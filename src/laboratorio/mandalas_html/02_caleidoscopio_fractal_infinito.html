@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caleidoscópio Fractal Infinito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #030200;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvasFundoLiquido"></canvas>
+    <canvas id="canvasCaleidoscopio"></canvas>
+
+    <script>
+        const canvasFundo = document.getElementById('canvasFundoLiquido');
+        const ctxFundo = canvasFundo.getContext('2d');
+        const canvasCaleid = document.getElementById('canvasCaleidoscopio');
+        const ctxCaleid = canvasCaleid.getContext('2d');
+
+        function redimensionar() {
+            canvasFundo.width = window.innerWidth;
+            canvasFundo.height = window.innerHeight;
+            canvasCaleid.width = window.innerWidth;
+            canvasCaleid.height = window.innerHeight;
+        }
+        window.addEventListener('resize', redimensionar);
+        redimensionar();
+
+        let t = 0; // Linha do tempo global da animação
+
+        // --- 1. FUNDO PSICODÉLICO LÍQUIDO (FLUXO DE SUCÇÃO AMARELO) ---
+        function desenharFundoLiquido() {
+            ctxFundo.fillStyle = 'rgba(12, 9, 0, 0.07)';
+            ctxFundo.fillRect(0, 0, canvasFundo.width, canvasFundo.height);
+
+            const cx = canvasFundo.width / 2;
+            const cy = canvasFundo.height / 2;
+            const maxR = Math.max(canvasFundo.width, canvasFundo.height) * 0.8;
+
+            ctxFundo.save();
+            ctxFundo.translate(cx, cy);
+
+            const nBraços = 36;
+            for (let i = 0; i < nBraços; i++) {
+                let anguloBase = (Math.PI * 2 / nBraços) * i;
+                ctxFundo.beginPath();
+
+                for (let r = maxR; r > 10; r -= 6) {
+                    // Torção helicoidal contínua sugando os olhos para o centro
+                    let anguloCorrente = anguloBase + (maxR - r) * 0.005 - (t * 1.4);
+                    let ondulacao = Math.sin(r * 0.04 + t * 3) * 10;
+
+                    let x = Math.cos(anguloCorrente) * (r + ondulacao);
+                    let y = Math.sin(anguloCorrente) * (r + ondulacao);
+
+                    if (r === maxR) ctxFundo.moveTo(x, y);
+                    else ctxFundo.lineTo(x, y);
+                }
+
+                let hue = (42 + Math.sin(i * 0.3 + t) * 12) % 360;
+                ctxFundo.lineWidth = Math.max(1.5, r => r / 60);
+                ctxFundo.strokeStyle = `hsla(${hue}, 100%, 50%, 0.15)`;
+                ctxFundo.stroke();
+            }
+            ctxFundo.restore();
+        }
+
+        // --- 2. FUNÇÃO RECURSIVA: GERA OS RAMOS DOS FRACTAIS GEOMÉTRICOS ---
+        // Desenha sub-estruturas matemáticas que se multiplicam por níveis (profundidade)
+        function desenharArvoreFractal(ctx, comprimento, profundidade, matiz) {
+            if (profundidade === 0) return;
+
+            ctx.save();
+            
+            // Define a cor e o estilo neon de cada dente do fractal
+            ctx.strokeStyle = `hsla(${matiz}, 100%, 60%, ${0.3 + (profundidade * 0.15)})`;
+            ctx.lineWidth = profundidade * 1.2;
+
+            // Efeito pulso de onda alterando os ângulos e tamanhos dinamicamente
+            let pulsoAngulo = Math.sin(t * 2 + profundidade * 0.4) * 0.45;
+            let pulsoTamanho = 0.65 + Math.cos(t * 1.5 - profundidade * 0.2) * 0.05;
+
+            // Desenha a linha/haste principal do fractal atual
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -comprimento);
+            ctx.stroke();
+
+            // Adiciona dentes ou círculos (olhos) nas juntas das ramificações
+            if (profundidade > 2) {
+                ctx.beginPath();
+                ctx.arc(0, -comprimento * 0.5, comprimento * 0.12, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${(matiz + 180) % 360}, 100%, 50%, 0.25)`;
+                ctx.fill();
+            }
+
+            // Desloca para a ponta do ramo para criar as próximas duas subdivisões
+            ctx.translate(0, -comprimento);
+
+            // Ramo Esquerdo
+            ctx.save();
+            ctx.rotate(-0.35 - pulsoAngulo);
+            desenharArvoreFractal(ctx, comprimento * pulsoTamanho, profundidade - 1, (matiz + 20) % 360);
+            ctx.restore();
+
+            // Ramo Direito
+            ctx.save();
+            ctx.rotate(0.35 + pulsoAngulo);
+            desenharArvoreFractal(ctx, comprimento * pulsoTamanho, profundidade - 1, (matiz + 20) % 360);
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        // --- 3. CORE: MOTOR DO CALEIDOSCÓPIO ESPELHADO ---
+        function desenharCaleidoscopioFractal() {
+            ctxCaleid.clearRect(0, 0, canvasCaleid.width, canvasCaleid.height);
+
+            const cx = canvasCaleid.width / 2;
+            const cy = canvasCaleid.height / 2;
+            
+            // Fatias do Caleidoscópio (Simetria perfeita de espelhos)
+            const fatias = 16; 
+            const anguloFatia = (Math.PI * 2) / fatias;
+
+            const tamanhoFractalBase = Math.min(canvasCaleid.width, canvasCaleid.height) * 0.24;
+
+            // Efeito de pulso de recuo (onda que vai para trás e volta) na escala inteira
+            let pulsoEscalaGlobal = 1.0 + Math.sin(t * 2.5) * 0.12;
+
+            ctxCaleid.shadowBlur = 12;
+
+            for (let i = 0; i < fatias; i++) {
+                ctxCaleid.save();
+                ctxCaleid.translate(cx, cy);
+                
+                // Rotação geral do espelho combinada com o pulso
+                ctxCaleid.rotate(i * anguloFatia + t * 0.15);
+                ctxCaleid.scale(pulsoEscalaGlobal, pulsoEscalaGlobal);
+
+                // Se for uma fatia ímpar, espelha o desenho para criar simetria perfeita de reflexo
+                if (i % 2 === 1) {
+                    ctxCaleid.scale(1, -1);
+                }
+
+                // Determina as cores psicodélicas rotativas sincronizadas com o tempo
+                let matizBase = (t * 35 + i * (360 / fatias)) % 360;
+                ctxCaleid.shadowColor = `hsla(${matizBase}, 100%, 50%, 0.6)`;
+
+                // Desenha a árvore fractal geométrica complexa dentro desta fatia do caleidoscópio
+                // Profundidade 6 = Gera milhares de sub-linhas calculadas em tempo real
+                desenharArvoreFractal(ctxCaleid, tamanhoFractalBase, 6, matizBase);
+
+                ctxCaleid.restore();
+            }
+        }
+
+        // --- LOOP CONTÍNUO DE RENDERIZAÇÃO ---
+        function frame() {
+            t += 0.008; // Ajusta a velocidade de mutação de todo o sistema
+
+            desenharFundoLiquido();          // Executa o fundo amarelo fluido
+            desenharCaleidoscopioFractal();  // Executa os espelhos fractais caleidoscópicos
+
+            requestAnimationFrame(frame);
+        }
+
+        frame();
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Machine_Learning_2 — dependências
+
+pandas
+numpy
+openpyxl
+pulp
+scipy
+
+# telas visuais (Matriz Viva + Mandala Hipnótica)
+pillow
+
+# opcionais
+imageio
+imageio-ffmpeg
+matplotlib

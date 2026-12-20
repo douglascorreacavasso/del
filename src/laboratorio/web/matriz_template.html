@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matriz Viva — Ondulações & Padrões</title>
+<style>
+  :root{--void:#04050c;--panel:#0a0c18;--panel2:#0e1120;--line:#1c2039;
+    --ink:#e9ecff;--dim:#6f7899;--gold:#ffcf5c;--plasma:#8b5cff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--void);color:var(--ink);
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;display:flex;overflow:hidden}
+  #palco{flex:1;position:relative;overflow:hidden}
+  #palco canvas{position:absolute;inset:0;width:100%;height:100%}
+  #cOnda{z-index:1} #cNum{z-index:2}
+  #hud{position:absolute;top:14px;left:18px;z-index:9;pointer-events:none;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  #hud b{display:block;font-size:28px;color:var(--ink);text-transform:none;font-weight:600;margin-top:2px}
+  #legenda{position:absolute;bottom:16px;left:18px;z-index:9;display:flex;gap:14px;
+    font-size:10px;color:var(--dim);letter-spacing:.1em}
+  #legenda i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  aside{width:330px;flex:0 0 330px;background:var(--panel);border-left:1px solid var(--line);
+    display:flex;flex-direction:column;overflow:hidden}
+  #tabs{display:flex;border-bottom:1px solid var(--line)}
+  #tabs button{flex:1;background:none;border:none;color:var(--dim);padding:11px 3px;font:inherit;
+    font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+    border-bottom:2px solid transparent}
+  #tabs button.on{color:var(--gold);border-bottom-color:var(--gold);background:#11131f}
+  .pane{display:none;padding:14px;overflow-y:auto;flex:1;gap:11px;flex-direction:column}
+  .pane.on{display:flex}
+  .pane::-webkit-scrollbar{width:6px}
+  .pane::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  fieldset{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--panel2)}
+  legend{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:0 6px}
+  label{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:3px 0;color:#bcc3e2;cursor:pointer}
+  .val{margin-left:auto;color:var(--gold);font-size:10.5px;font-variant-numeric:tabular-nums}
+  input[type=checkbox]{accent-color:var(--plasma);width:14px;height:14px;flex:0 0 auto}
+  input[type=range]{width:100%;accent-color:var(--gold);height:18px}
+  select,button.b{background:#151832;color:var(--ink);border:1px solid var(--line);
+    border-radius:6px;padding:7px;font:inherit;font-size:11.5px;cursor:pointer;width:100%}
+  button.b:hover{background:#1f2447;border-color:var(--plasma)}
+  button.b.on{background:var(--plasma);border-color:var(--plasma)}
+  button.b.go{background:var(--gold);color:#241a00;border-color:var(--gold);font-weight:600}
+  .row{display:flex;gap:6px}
+  .nota{font-size:9.5px;color:var(--dim);line-height:1.5;padding-top:5px}
+  h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  h2 small{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.04em;margin-top:3px;
+    text-transform:none;line-height:1.5}
+</style>
+</head>
+<body>
+<div id="palco">
+  <canvas id="cOnda"></canvas>
+  <canvas id="cNum"></canvas>
+  <div id="hud"><span>concurso</span><b id="hNum">—</b></div>
+  <div id="legenda"></div>
+</div>
+
+<aside>
+  <div id="tabs">
+    <button data-p="pA" class="on">▦ Matriz</button>
+    <button data-p="pB">◎ Ondas</button>
+    <button data-p="pC">⧉ Jogos</button>
+  </div>
+
+  <!-- ===== MATRIZ ===== -->
+  <div class="pane on" id="pA">
+    <h2>Formato da Matriz<small>como as 60 dezenas se organizam no espaço</small></h2>
+    <fieldset>
+      <legend>Formato</legend>
+      <select id="layout">
+        <option value="grade">Grade 6×10 (cartela)</option>
+        <option value="hexagonal" selected>Colmeia hexagonal</option>
+        <option value="piramide">Pirâmide</option>
+        <option value="piramide_inv">Pirâmide invertida</option>
+        <option value="diamante">Diamante (losango)</option>
+        <option value="triangulo">Triângulo</option>
+        <option value="circulo">Círculo (relógio)</option>
+        <option value="aneis">Anéis concêntricos</option>
+        <option value="espiral">Espiral</option>
+        <option value="fibo">Fibonacci (áurea)</option>
+        <option value="cruz">Cruz</option>
+        <option value="onda">Onda senoidal</option>
+        <option value="ampulheta">Ampulheta</option>
+        <option value="dispersao">Dispersão orgânica</option>
+      </select>
+      <label style="margin-top:8px">Escala <span class="val" id="v_esc">0.80</span></label>
+      <input type="range" id="esc" min="0.3" max="1.6" step="0.02" value="0.8">
+      <label>Rotação <span class="val" id="v_rot">0.00</span></label>
+      <input type="range" id="rot" min="-1" max="1" step="0.02" value="0">
+      <label>Respiração <span class="val" id="v_resp">0.15</span></label>
+      <input type="range" id="resp" min="0" max="1" step="0.02" value="0.15">
+      <label>Espaçamento <span class="val" id="v_gap">1.00</span></label>
+      <input type="range" id="gap" min="0.5" max="2" step="0.05" value="1">
+    </fieldset>
+
+    <fieldset>
+      <legend>Ordem das dezenas</legend>
+      <select id="ordem">
+        <option value="natural" selected>Natural (1→60)</option>
+        <option value="reversa">Reversa (60→1)</option>
+        <option value="par_impar">Pares primeiro, ímpares depois</option>
+        <option value="freq">Por frequência (quentes primeiro)</option>
+        <option value="atraso">Por atraso (frios primeiro)</option>
+        <option value="zigzag">Zigue-zague</option>
+        <option value="espelho">Espelhada (do meio pra fora)</option>
+        <option value="primos">Primos primeiro</option>
+        <option value="fibonacci">Fibonacci primeiro</option>
+        <option value="terminacao">Agrupada por terminação</option>
+        <option value="aleatoria">Aleatória (embaralhada)</option>
+      </select>
+      <p class="nota">Mudar a ordem reposiciona as dezenas no formato — revela
+        agrupamentos que a ordem natural esconde.</p>
+      <button class="b" id="reshuffle" style="margin-top:6px">🔀 Re-embaralhar</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Números</legend>
+      <label>Tamanho <span class="val" id="v_tam">1.0</span></label>
+      <input type="range" id="tam" min="0.4" max="2.5" step="0.05" value="1">
+      <label>Opacidade dos não-sorteados <span class="val" id="v_opac">0.30</span></label>
+      <input type="range" id="opac" min="0" max="1" step="0.05" value="0.3">
+      <label>Brilho <span class="val" id="v_glow">1.4</span></label>
+      <input type="range" id="glow" min="0" max="3" step="0.1" value="1.4">
+      <label><input type="checkbox" id="o_grade"> Mostrar células da grade</label>
+      <label><input type="checkbox" id="o_conexao"> Conectar sorteados</label>
+      <label><input type="checkbox" id="o_calor"> Mapa de calor (frequência)</label>
+      <label><input type="checkbox" id="o_sohsort"> Só os sorteados</label>
+      <select id="fonte" style="margin-top:6px">
+        <option value="mono">Monoespaçada</option>
+        <option value="serif">Serifada</option>
+        <option value="sans">Sem serifa</option>
+      </select>
+    </fieldset>
+  </div>
+
+  <!-- ===== ONDAS ===== -->
+  <div class="pane" id="pB">
+    <h2>Ondulações<small>cada dezena sorteada emite ondas — onde elas se tocam, revela padrão</small></h2>
+    <fieldset>
+      <legend>Emissão</legend>
+      <label><input type="checkbox" id="w_on" checked> Ondulações ligadas</label>
+      <label>Velocidade da onda <span class="val" id="v_wvel">1.00</span></label>
+      <input type="range" id="w_vel" min="0.1" max="4" step="0.05" value="1">
+      <label>Alcance <span class="val" id="v_walc">0.55</span></label>
+      <input type="range" id="w_alc" min="0.1" max="1.5" step="0.05" value="0.55">
+      <label>Espessura <span class="val" id="v_wesp">2.0</span></label>
+      <input type="range" id="w_esp" min="0.5" max="8" step="0.5" value="2">
+      <label>Ecos por dezena <span class="val" id="v_weco">3</span></label>
+      <input type="range" id="w_eco" min="1" max="8" value="3">
+      <label>Intervalo do eco <span class="val" id="v_wint">0.60</span></label>
+      <input type="range" id="w_int" min="0.1" max="2" step="0.05" value="0.6">
+    </fieldset>
+
+    <fieldset>
+      <legend>Persistência (memória)</legend>
+      <label>Jogos que ecoam <span class="val" id="v_wmem">10</span></label>
+      <input type="range" id="w_mem" min="1" max="30" value="10">
+      <label>Desvanecer por jogo <span class="val" id="v_wdec">0.75</span></label>
+      <input type="range" id="w_dec" min="0.3" max="1" step="0.05" value="0.75">
+      <p class="nota">As ondas de até 30 jogos atrás continuam ecoando, cada vez
+        mais fracas — dá pra ver a frequência acumulada visualmente.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Interferência (onde se tocam)</legend>
+      <label><input type="checkbox" id="w_inter" checked> Realçar cruzamentos</label>
+      <label>Força do cruzamento <span class="val" id="v_wint2">1.0</span></label>
+      <input type="range" id="w_int2" min="0" max="3" step="0.1" value="1">
+      <label><input type="checkbox" id="w_nos"> Marcar nós (pontos de encontro)</label>
+      <label><input type="checkbox" id="w_preencher"> Onda preenchida (disco)</label>
+      <label>Rastro das ondas <span class="val" id="v_wfade">0.18</span></label>
+      <input type="range" id="w_fade" min="0.02" max="0.8" step="0.02" value="0.18">
+      <p class="nota">Modo "lighter": onde duas ondas se cruzam, a luz soma —
+        os pontos brilhantes são os encontros.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Forma da onda</legend>
+      <select id="w_forma">
+        <option value="circulo" selected>Círculo</option>
+        <option value="hexagono">Hexágono</option>
+        <option value="quadrado">Quadrado</option>
+        <option value="estrela">Estrela</option>
+        <option value="triangulo">Triângulo</option>
+      </select>
+    </fieldset>
+  </div>
+
+  <!-- ===== JOGOS ===== -->
+  <div class="pane" id="pC">
+    <h2>Jogos Simultâneos<small>sobrepõe vários concursos, cada um numa cor</small></h2>
+    <fieldset>
+      <legend>Sobreposição</legend>
+      <label>Jogos ao mesmo tempo <span class="val" id="v_njogos">3</span></label>
+      <input type="range" id="njogos" min="1" max="6" value="3">
+      <label><input type="checkbox" id="j_kal" checked> Modo caleidoscópio</label>
+      <label>Espelhos <span class="val" id="v_jset">6</span></label>
+      <input type="range" id="j_set" min="2" max="16" value="6">
+      <label>Giro <span class="val" id="v_jgiro">0.10</span></label>
+      <input type="range" id="j_giro" min="-1" max="1" step="0.02" value="0.1">
+      <p class="nota">Cada concurso ganha uma cor. Sobrepostos, as ondas de
+        cores diferentes se cruzam e mostram as coincidências.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Paleta dos jogos</legend>
+      <select id="j_paleta">
+        <option value="quente" selected>Quente (ouro/laranja/rosa)</option>
+        <option value="frio">Frio (ciano/azul/violeta)</option>
+        <option value="neon">Neon (verde/magenta/amarelo)</option>
+        <option value="espectro">Espectro completo</option>
+        <option value="mono">Monocromático (só ouro)</option>
+      </select>
+      <label style="margin-top:6px"><input type="checkbox" id="j_num_cor" checked> Colorir os números também</label>
+      <label><input type="checkbox" id="j_offset"> Deslocar cada jogo levemente</label>
+    </fieldset>
+    <fieldset>
+      <legend>Reprodução</legend>
+      <div class="row" style="margin-bottom:6px">
+        <button class="b" id="prev">◀</button>
+        <button class="b go" id="play">▶ Auto</button>
+        <button class="b" id="next">▶</button>
+      </div>
+      <input type="range" id="idxR" min="0" max="299" value="299">
+      <label>Trocar a cada <span class="val" id="v_dwell">3.0s</span></label>
+      <input type="range" id="dwell" min="0.5" max="15" step="0.5" value="3">
+      <label><input type="checkbox" id="pausa"> Pausar animação</label>
+    </fieldset>
+    <fieldset>
+      <legend>Sessão</legend>
+      <div class="row">
+        <button class="b" id="full">⛶ Cheia</button>
+        <button class="b" id="png">↓ PNG</button>
+      </div>
+      <button class="b" id="limpar" style="margin-top:6px">🧹 Limpar ondas</button>
+    </fieldset>
+  </div>
+</aside>
+
+<script>
+const JOGOS=__DADOS__;
+const $=id=>document.getElementById(id), on=id=>$(id).checked, v=id=>+$(id).value;
+const PRIMOS=new Set([2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59]);
+const FIBO=[1,2,3,5,8,13,21,34,55];
+const FONTES={mono:'"IBM Plex Mono",monospace',serif:'Georgia,serif',sans:'system-ui,sans-serif'};
+const PALETAS={
+  quente:[45,25,340,15,60,300], frio:[190,215,265,175,235,290],
+  neon:[140,310,55,180,275,95], espectro:[0,60,120,180,240,300], mono:[45,45,45,45,45,45]
+};
+
+const cO=$('cOnda'), go=cO.getContext('2d');
+const cN=$('cNum'), gn=cN.getContext('2d');
+let W,H,DIAG,t=0,idx=JOGOS.length-1,auto=false,ultTroca=0,seed=1;
+let ondas=[];   // {n, jogo, nasce, cor}
+
+function resize(){
+  const p=$('palco'); W=p.clientWidth; H=p.clientHeight; DIAG=Math.hypot(W,H);
+  [cO,cN].forEach(c=>{c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;});
+  [go,gn].forEach(g=>g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0));
+  go.fillStyle='#04050c'; go.fillRect(0,0,W,H);
+}
+addEventListener('resize',resize);
+
+/* ---------- ORDEM das dezenas ---------- */
+function freqAcum(i){const f=new Array(61).fill(0);
+  for(let k=Math.max(0,i-120);k<=i;k++) JOGOS[k].n.forEach(n=>f[n]++); return f;}
+function atrasoDe(i){const a=new Array(61).fill(999);
+  for(let n=1;n<=60;n++){for(let k=i;k>=0;k--){if(JOGOS[k].n.includes(n)){a[n]=i-k;break;}}}
+  return a;}
+let ordemCache=null, ordemKey='';
+function ordemDezenas(){
+  const key=$('ordem').value+'|'+idx+'|'+seed;
+  if(ordemKey===key && ordemCache) return ordemCache;
+  const o=$('ordem').value;
+  let arr=Array.from({length:60},(_,i)=>i+1);
+  if(o==='reversa') arr.reverse();
+  else if(o==='par_impar') arr=[...arr.filter(n=>n%2===0),...arr.filter(n=>n%2)];
+  else if(o==='freq'){const f=freqAcum(idx); arr.sort((a,b)=>f[b]-f[a]);}
+  else if(o==='atraso'){const a=atrasoDe(idx); arr.sort((x,y)=>a[y]-a[x]);}
+  else if(o==='zigzag'){const z=[];for(let l=0;l<6;l++){const lin=arr.slice(l*10,l*10+10);
+    z.push(...(l%2?lin.reverse():lin));} arr=z;}
+  else if(o==='espelho'){const m=[];const mid=30;
+    for(let k=0;k<30;k++){m.push(mid-k); m.push(mid+1+k);} arr=m;}
+  else if(o==='primos') arr=[...arr.filter(n=>PRIMOS.has(n)),...arr.filter(n=>!PRIMOS.has(n))];
+  else if(o==='fibonacci') arr=[...FIBO,...arr.filter(n=>!FIBO.includes(n))];
+  else if(o==='terminacao'){const g=[];for(let d=0;d<10;d++)
+    for(let n=1;n<=60;n++) if(n%10===d) g.push(n); arr=g;}
+  else if(o==='aleatoria'){let s=seed;
+    for(let i=arr.length-1;i>0;i--){s=(s*9301+49297)%233280;
+      const j=Math.floor(s/233280*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}}
+  ordemCache=arr; ordemKey=key; return arr;
+}
+function slotDe(n){ // posição do número na ordem escolhida
+  const arr=ordemDezenas(); return arr.indexOf(n);
+}
+
+/* ---------- FORMATOS ---------- */
+function posSlot(i){   // i = 0..59 (slot na ordem)
+  const cx=W/2, cy=H/2;
+  const R=Math.min(W,H)*.5*v('esc');
+  const gap=v('gap');
+  const rot=t*v('rot');
+  const resp=1+Math.sin(t*.8)*v('resp')*.12;
+  const L=$('layout').value;
+  const fr=i/59;
+  const RR=R*resp;
+
+  const pol=(a,r)=>({x:cx+r*Math.cos(a+rot), y:cy+r*Math.sin(a+rot), r:RR*.075});
+
+  if(L==='grade'){
+    const col=i%10, lin=Math.floor(i/10);
+    const w=RR*1.75*gap, h=RR*1.15*gap;
+    return {x:cx-w/2+w*(col+.5)/10, y:cy-h/2+h*(lin+.5)/6, r:RR*.085};
+  }
+  if(L==='hexagonal'){
+    // colmeia: linhas alternadas deslocadas
+    const porLinha=[7,8,9,10,9,8,9]; // soma>=60
+    let acc=0, lin=0, col=0;
+    for(let k=0;k<porLinha.length;k++){
+      if(i<acc+porLinha[k]){ lin=k; col=i-acc; break; }
+      acc+=porLinha[k];
+    }
+    const nLin=porLinha.length;
+    const cw=RR*.30*gap, ch=RR*.27*gap;
+    const largura=(porLinha[lin]-1)*cw;
+    const x=cx-largura/2+col*cw;
+    const y=cy-(nLin-1)*ch/2+lin*ch;
+    return {x,y,r:RR*.082};
+  }
+  if(L==='piramide'||L==='piramide_inv'){
+    // linhas 1,2,3,...,10 (soma 55) + resto na base
+    let lin=0, acc=0, col=0;
+    for(let k=1;k<=11;k++){
+      if(i<acc+k){ lin=k-1; col=i-acc; break; }
+      acc+=k;
+    }
+    const nLin=11;
+    const cw=RR*.20*gap, ch=RR*.19*gap;
+    const larg=lin*cw;
+    let y=cy-(nLin-1)*ch/2+lin*ch;
+    if(L==='piramide_inv') y=cy+(nLin-1)*ch/2-lin*ch;
+    return {x:cx-larg/2+col*cw, y, r:RR*.07};
+  }
+  if(L==='diamante'){
+    const porLinha=[3,5,7,9,10,9,7,5,3,2];
+    let acc=0,lin=0,col=0;
+    for(let k=0;k<porLinha.length;k++){
+      if(i<acc+porLinha[k]){lin=k;col=i-acc;break;} acc+=porLinha[k];}
+    const cw=RR*.20*gap, ch=RR*.19*gap;
+    const larg=(porLinha[lin]-1)*cw;
+    return {x:cx-larg/2+col*cw, y:cy-(porLinha.length-1)*ch/2+lin*ch, r:RR*.07};
+  }
+  if(L==='triangulo'){
+    const lados=3, perLado=20;
+    const lado=Math.floor(i/perLado), p=(i%perLado)/perLado;
+    const a1=-Math.PI/2+lado*2*Math.PI/3+rot;
+    const a2=-Math.PI/2+(lado+1)*2*Math.PI/3+rot;
+    const x1=cx+RR*Math.cos(a1),y1=cy+RR*Math.sin(a1);
+    const x2=cx+RR*Math.cos(a2),y2=cy+RR*Math.sin(a2);
+    return {x:x1+(x2-x1)*p, y:y1+(y2-y1)*p, r:RR*.07};
+  }
+  if(L==='circulo') return pol(-Math.PI/2+fr*Math.PI*2, RR*.88);
+  if(L==='aneis'){
+    const an=Math.floor(i/12), po=i%12;
+    return pol(po/12*Math.PI*2 + an*.26, RR*(.26+an*.17));
+  }
+  if(L==='espiral'){
+    const a=fr*Math.PI*6, r=RR*(.12+fr*.88);
+    return {x:cx+r*Math.cos(a+rot), y:cy+r*Math.sin(a+rot), r:RR*.075};
+  }
+  if(L==='fibo'){
+    const phi=Math.PI*(3-Math.sqrt(5));
+    const a=i*phi+rot, r=RR*Math.sqrt(fr)*.95;
+    return {x:cx+r*Math.cos(a), y:cy+r*Math.sin(a), r:RR*.07};
+  }
+  if(L==='cruz'){
+    const braco=Math.floor(i/15), p=(i%15)/15;
+    const a=braco*Math.PI/2+rot;
+    const r=RR*(.15+p*.85);
+    return {x:cx+r*Math.cos(a), y:cy+r*Math.sin(a), r:RR*.07};
+  }
+  if(L==='onda'){
+    return {x:cx-RR+fr*RR*2, y:cy+Math.sin(fr*Math.PI*4+rot*3)*RR*.45, r:RR*.07};
+  }
+  if(L==='ampulheta'){
+    const cima=i<30;
+    const k=cima?i:i-30, n=30;
+    const fr2=k/(n-1);
+    const larg=RR*(cima? (1-fr2*.85) : (.15+fr2*.85));
+    const col=k%6, lin=Math.floor(k/6);
+    const y=cima? cy-RR*.8+lin*RR*.14 : cy+RR*.15+lin*RR*.14;
+    return {x:cx-larg/2+ (col/5)*larg, y, r:RR*.06};
+  }
+  // dispersao
+  const sd=Math.sin(i*127.1+seed)*43758.5;
+  const a=(sd-Math.floor(sd))*Math.PI*2+rot*.3;
+  const r=RR*(.15+(Math.sin(i*311.7+seed)*.5+.5)*.85);
+  return {x:cx+r*Math.cos(a), y:cy+r*Math.sin(a), r:RR*.07};
+}
+const posN=n=>posSlot(slotDe(n));
+
+/* ---------- cores dos jogos ---------- */
+function corJogo(k,a=1,l=60){
+  const p=PALETAS[$('j_paleta').value];
+  return `hsla(${p[k%p.length]},92%,${l}%,${a})`;
+}
+
+/* ---------- emitir ondas ao trocar de concurso ---------- */
+function emitir(){
+  const nj=v('njogos');
+  ondas=ondas.filter(o=>o.jogo>idx-v('w_mem')-nj); // limpa antigas
+  for(let k=0;k<nj;k++){
+    const j=idx-k; if(j<0) continue;
+    JOGOS[j].n.forEach(n=>{
+      for(let e=0;e<v('w_eco');e++){
+        ondas.push({n, jogo:j, cor:k, nasce:t+e*v('w_int'), idade:k});
+      }
+    });
+  }
+}
+
+/* ---------- desenhar ondas ---------- */
+function formaOnda(g,x,y,r,forma){
+  g.beginPath();
+  if(forma==='circulo'){ g.arc(x,y,r,0,7); return; }
+  const n = forma==='hexagono'?6 : forma==='quadrado'?4 : forma==='triangulo'?3 : 5;
+  const ang0 = forma==='quadrado'?Math.PI/4:-Math.PI/2;
+  if(forma==='estrela'){
+    for(let i=0;i<10;i++){const rr=i%2?r*.5:r; const a=ang0+i*Math.PI/5;
+      const px=x+rr*Math.cos(a),py=y+rr*Math.sin(a); i?g.lineTo(px,py):g.moveTo(px,py);}
+  } else {
+    for(let i=0;i<n;i++){const a=ang0+i*2*Math.PI/n;
+      const px=x+r*Math.cos(a),py=y+r*Math.sin(a); i?g.lineTo(px,py):g.moveTo(px,py);}
+  }
+  g.closePath();
+}
+
+function desenharOndas(){
+  go.globalCompositeOperation='source-over';
+  go.fillStyle=`rgba(4,5,12,${v('w_fade')})`;
+  go.fillRect(0,0,W,H);
+  if(!on('w_on')) return;
+
+  const alc=Math.min(W,H)*v('w_alc');
+  const vel=v('w_vel')*Math.min(W,H)*0.10;
+  const forma=$('w_forma').value;
+  const nos=[];
+
+  // "lighter" faz as ondas SOMAREM luz onde se cruzam
+  go.globalCompositeOperation='lighter';
+  const forca=v('w_int2');
+
+  ondas.forEach(o=>{
+    const dt=t-o.nasce;
+    if(dt<0) return;
+    const r=dt*vel;
+    if(r>alc) return;
+    const p=posN(o.n);
+    const fr=r/alc;                       // 0..1
+    const decJogo=Math.pow(v('w_dec'), (idx-o.jogo));
+    const a=(1-fr)*(1-fr)*decJogo*(on('w_inter')?forca:1);
+    if(a<0.008) return;
+
+    if(on('w_preencher')){
+      const g2=go.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+      g2.addColorStop(0,'transparent');
+      g2.addColorStop(.82,corJogo(o.cor,a*.25,55));
+      g2.addColorStop(1,'transparent');
+      go.fillStyle=g2; formaOnda(go,p.x,p.y,r,forma); go.fill();
+    }
+    go.strokeStyle=corJogo(o.cor,a,62);
+    go.lineWidth=v('w_esp')*(1-fr*.5);
+    formaOnda(go,p.x,p.y,r,forma); go.stroke();
+
+    if(on('w_nos')) nos.push({x:p.x,y:p.y,r,cor:o.cor,a});
+  });
+
+  // nós: marcar onde duas ondas se cruzam (interseção de círculos)
+  if(on('w_nos')){
+    for(let i=0;i<nos.length;i++){
+      for(let j=i+1;j<nos.length;j++){
+        const A=nos[i],B=nos[j];
+        const d=Math.hypot(B.x-A.x,B.y-A.y);
+        if(d<1e-3) continue;
+        if(d < A.r+B.r && d > Math.abs(A.r-B.r)){
+          const aa=(A.r*A.r-B.r*B.r+d*d)/(2*d);
+          const hh=Math.sqrt(Math.max(0,A.r*A.r-aa*aa));
+          const xm=A.x+aa*(B.x-A.x)/d, ym=A.y+aa*(B.y-A.y)/d;
+          const rx=-(B.y-A.y)*(hh/d), ry=(B.x-A.x)*(hh/d);
+          const al=Math.min(A.a,B.a)*.9;
+          go.fillStyle=`hsla(50,100%,75%,${al})`;
+          [[xm+rx,ym+ry],[xm-rx,ym-ry]].forEach(([x,y])=>{
+            go.beginPath(); go.arc(x,y,2.2,0,7); go.fill();
+          });
+        }
+      }
+    }
+  }
+  go.globalCompositeOperation='source-over';
+}
+
+/* ---------- números ---------- */
+function desenharNums(){
+  gn.clearRect(0,0,W,H);
+  const nj=v('njogos');
+  const glow=v('glow'), tam=v('tam'), opac=v('opac');
+  const fonte=FONTES[$('fonte').value];
+  const f=on('o_calor')?freqAcum(idx):null;
+  const fmax=f?Math.max(...f.slice(1)):1;
+
+  // conjunto de sorteados por jogo (cada um com sua cor)
+  const porJogo=[];
+  for(let k=0;k<nj;k++){const j=idx-k; if(j>=0) porJogo.push({j,set:new Set(JOGOS[j].n),cor:k});}
+
+  // células da grade
+  if(on('o_grade')){
+    gn.strokeStyle='rgba(130,150,255,.10)'; gn.lineWidth=1;
+    for(let n=1;n<=60;n++){const p=posN(n);
+      gn.beginPath(); gn.arc(p.x,p.y,p.r*tam,0,7); gn.stroke();}
+  }
+  // mapa de calor
+  if(f){
+    for(let n=1;n<=60;n++){const p=posN(n);
+      gn.fillStyle=`hsla(45,90%,60%,${(f[n]/fmax)*.22})`;
+      gn.beginPath(); gn.arc(p.x,p.y,p.r*1.7*tam,0,7); gn.fill();}
+  }
+  // conexões por jogo
+  if(on('o_conexao')){
+    porJogo.forEach(pj=>{
+      const ps=[...pj.set].map(posN);
+      gn.strokeStyle=corJogo(pj.cor,.30); gn.lineWidth=1.2;
+      for(let i=0;i<ps.length;i++)for(let j2=i+1;j2<ps.length;j2++){
+        gn.beginPath();gn.moveTo(ps[i].x,ps[i].y);gn.lineTo(ps[j2].x,ps[j2].y);gn.stroke();}
+    });
+  }
+
+  gn.textAlign='center'; gn.textBaseline='middle';
+  for(let n=1;n<=60;n++){
+    const p=posN(n);
+    // em qual(is) jogo(s) essa dezena saiu?
+    const hits=porJogo.filter(pj=>pj.set.has(n));
+    const eh=hits.length>0;
+    if(on('o_sohsort') && !eh) continue;
+
+    let sz=p.r*1.55*tam, a=opac;
+    if(eh){
+      const pul=1+Math.sin(t*4+n)*.08;
+      sz*=1.4*pul;
+      const c=on('j_num_cor')?corJogo(hits[0].cor,1,66):'hsl(45,95%,62%)';
+      if(glow>0){gn.shadowBlur=24*glow;gn.shadowColor=c;}
+      gn.fillStyle=c;
+      // se saiu em mais de um jogo, anel extra por jogo
+      if(hits.length>1){
+        hits.forEach((h,k)=>{
+          gn.strokeStyle=corJogo(h.cor,.8,64); gn.lineWidth=1.6;
+          gn.beginPath(); gn.arc(p.x,p.y,sz*(.72+k*.22),0,7); gn.stroke();
+        });
+      }
+    } else {
+      if(a<=.02) continue;
+      gn.shadowBlur=glow>0?4*glow:0; gn.shadowColor='rgba(160,175,255,.4)';
+      gn.fillStyle=`rgba(170,182,220,${a})`;
+    }
+    gn.font=`${eh?600:400} ${Math.max(8,sz)}px ${fonte}`;
+    gn.fillText(String(n).padStart(2,'0'),p.x,p.y);
+  }
+  gn.shadowBlur=0;
+}
+
+/* ---------- caleidoscópio (aplica sobre a camada de ondas) ---------- */
+const bufK=document.createElement('canvas'), bk=bufK.getContext('2d');
+function aplicarKaleido(){
+  if(!on('j_kal')) return;
+  const N=v('j_set'), ang=2*Math.PI/N, cx=W/2, cy=H/2;
+  bufK.width=cO.width; bufK.height=cO.height;
+  bk.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  bk.clearRect(0,0,W,H);
+  bk.drawImage(cO,0,0,W,H);
+  go.clearRect(0,0,W,H);
+  go.globalCompositeOperation='lighter';
+  const giro=t*v('j_giro');
+  for(let i=0;i<N;i++){
+    go.save();
+    go.translate(cx,cy); go.rotate(giro+i*ang);
+    if(i%2===1) go.scale(1,-1);
+    go.beginPath(); go.moveTo(0,0); go.arc(0,0,DIAG,-ang/2,ang/2); go.closePath(); go.clip();
+    go.translate(-cx,-cy);
+    go.drawImage(bufK,0,0,W,H);
+    go.restore();
+  }
+  go.globalCompositeOperation='source-over';
+}
+
+/* ---------- legenda ---------- */
+function legenda(){
+  const nj=v('njogos'); const el=$('legenda'); el.innerHTML='';
+  for(let k=0;k<nj;k++){const j=idx-k; if(j<0) continue;
+    const s=document.createElement('span');
+    s.innerHTML=`<i style="background:${corJogo(k,1,62)}"></i>${JOGOS[j].c}`;
+    el.appendChild(s);}
+}
+
+let ultIdx=-1;
+function loop(){
+  if(!on('pausa')){
+    t+=0.016;
+    if(auto && t-ultTroca>v('dwell')){idx=(idx+1)%JOGOS.length;ultTroca=t;$('idxR').value=idx;}
+  }
+  if(idx!==ultIdx){ emitir(); legenda(); ultIdx=idx; }
+  desenharOndas();
+  aplicarKaleido();
+  desenharNums();
+  $('hNum').textContent=JOGOS[idx].c;
+  requestAnimationFrame(loop);
+}
+
+/* ---------- UI ---------- */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); $(b.dataset.p).classList.add('on');
+});
+const lg=(id,out,d=2)=>{const e=$(id);const u=()=>$(out).textContent=(+e.value).toFixed(d);
+  e.addEventListener('input',u);u();};
+lg('esc','v_esc');lg('rot','v_rot');lg('resp','v_resp');lg('gap','v_gap');
+lg('tam','v_tam',1);lg('opac','v_opac');lg('glow','v_glow',1);
+lg('w_vel','v_wvel');lg('w_alc','v_walc');lg('w_esp','v_wesp',1);lg('w_int','v_wint');
+lg('w_dec','v_wdec');lg('w_int2','v_wint2',1);lg('w_fade','v_wfade');
+lg('j_giro','v_jgiro');lg('dwell','v_dwell',1);
+const lgi=(id,out)=>$(id).addEventListener('input',e=>$(out).textContent=e.target.value);
+lgi('w_eco','v_weco');lgi('w_mem','v_wmem');lgi('njogos','v_njogos');lgi('j_set','v_jset');
+$('njogos').addEventListener('input',()=>{emitir();legenda();});
+$('idxR').max=JOGOS.length-1; $('idxR').value=idx;
+$('idxR').addEventListener('input',e=>{idx=+e.target.value;});
+$('next').onclick=()=>{idx=Math.min(JOGOS.length-1,idx+1);$('idxR').value=idx;};
+$('prev').onclick=()=>{idx=Math.max(0,idx-1);$('idxR').value=idx;};
+$('play').onclick=()=>{auto=!auto;$('play').classList.toggle('on',auto);
+  $('play').textContent=auto?'⏸ Parar':'▶ Auto';ultTroca=t;};
+$('reshuffle').onclick=()=>{seed=Math.floor(Math.random()*9999);ordemCache=null;};
+$('ordem').onchange=()=>{ordemCache=null;};
+$('limpar').onclick=()=>{ondas=[];go.fillStyle='#04050c';go.fillRect(0,0,W,H);};
+$('full').onclick=()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+  setTimeout(resize,150);
+};
+addEventListener('fullscreenchange',()=>setTimeout(resize,80));
+$('png').onclick=()=>{
+  const o=document.createElement('canvas');o.width=cO.width;o.height=cO.height;
+  const g=o.getContext('2d');g.fillStyle='#04050c';g.fillRect(0,0,o.width,o.height);
+  g.drawImage(cO,0,0);g.drawImage(cN,0,0);
+  const a=document.createElement('a');a.download=`matriz_${JOGOS[idx].c}.png`;
+  a.href=o.toDataURL('image/png');a.click();
+};
+
+resize(); emitir(); legenda(); loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+
+
+═══════════════════════════════════════════════════════════
+MODULO 15 — FEATURES AVANCADAS + IA (territorio novo)
+═══════════════════════════════════════════════════════════
+Ataca as 84+ features exoticas (X_Gravidade, X_EspiralDourada,
+TDA) que nunca foram cruzadas, + autoencoder + Random Forest.
+
+[CF] cruzar features   - elas preveem o proximo sorteio?
+[DM] dimensoes         - 84 features viram quantos fatores reais?
+[AE] autoencoder       - ha estrutura NAO-linear escondida?
+[MA] mapa hipoteses    - UMAP das ilhas de hipoteses
+[PO] PODER PREDITIVO   - Random Forest: as features prevem? (AUC)
+[T15] tudo
+
+RESULTADO DA PRE-ANALISE (sujeito a confirmar no seu PC):
+- As 84 features exoticas = apenas 3 dimensoes reais (PCA).
+  Gravidade, Espiral, Fibonacci medem a mesma coisa.
+- Autoencoder: ganho negativo = NAO ha estrutura nao-linear.
+  O PCA linear ja captura tudo.
+- Random Forest com 123 mil exemplos: AUC=0.494 (acaso=0.5).
+  X_EspiralDourada, X_Salto_Fibo: importancia 0.000.
+  As features NAO preveem quais dezenas saem.
+
+Precisa no PC: pip install scikit-learn umap-learn
+(o modulo tem fallback para PCA se nao tiver umap)

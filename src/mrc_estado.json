@@ -1,0 +1,2240 @@
+{
+  "pesos": {
+    "mesmo": 1.0,
+    "lateral": 0.8,
+    "diagonal": 0.65,
+    "bloco": 0.55,
+    "quadrante": 0.4,
+    "outros": 0.35,
+    "w_repeticao": 0.3,
+    "w_calor": 0.25,
+    "w_regras": 0.2,
+    "w_fluxo": 0.15,
+    "w_convergencia": 0.1,
+    "bonus_rep_vizinho": 0.15,
+    "penalidade_vizinhos_mortos": -0.1,
+    "bonus_sem_rep_muita_influencia": 0.19,
+    "max_iteracoes": 5,
+    "limiar_troca": 0.05500000000000001
+  },
+  "ultimo_concurso_backtest": 2927,
+  "historico_backtest": [
+    {
+      "concurso": 2001,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2002,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2003,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2010,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2011,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2012,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2013,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2019,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2020,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2021,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2028,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2029,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2030,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2036,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2037,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2038,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2039,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2040,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2046,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2047,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2048,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2055,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2056,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2057,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2058,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2064,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2065,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2066,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2067,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2074,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2075,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2076,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2077,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2084,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2085,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2086,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2094,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2095,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2096,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2102,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2103,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2104,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2105,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2106,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2111,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2112,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2113,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2114,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2121,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2122,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2123,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2130,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2131,
+      "acertos_antes": 0,
+      "acertos_depois": 0,
+      "delta": 0
+    },
+    {
+      "concurso": 2132,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2139,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2140,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2141,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2147,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2148,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2149,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2150,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2156,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2157,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2158,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2159,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2165,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2166,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2167,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2168,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2175,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2176,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2177,
+      "acertos_antes": 1,
+      "acertos_depois": 2,
+      "delta": 1
+    },
+    {
+      "concurso": 2178,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2185,
+      "acertos_antes": 3,
+      "acertos_depois": 0,
+      "delta": -3
+    },
+    {
+      "concurso": 2186,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2187,
+      "acertos_antes": 2,
+      "acertos_depois": 3,
+      "delta": 1
+    },
+    {
+      "concurso": 2194,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2195,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2196,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2204,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2205,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2206,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2213,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2214,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2215,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2221,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2222,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2223,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2230,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2231,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2232,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2233,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2239,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2240,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2241,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2242,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2248,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2249,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2250,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2251,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2257,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2258,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2259,
+      "acertos_antes": 3,
+      "acertos_depois": 0,
+      "delta": -3
+    },
+    {
+      "concurso": 2260,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2267,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2268,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2269,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2275,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2276,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2277,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2278,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2285,
+      "acertos_antes": 3,
+      "acertos_depois": 3,
+      "delta": 0
+    },
+    {
+      "concurso": 2286,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2287,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2288,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2295,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2296,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2297,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2298,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2305,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2306,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2307,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2315,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2316,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2317,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2323,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2324,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2325,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2326,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2327,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2331,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2332,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2333,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2341,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2342,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2343,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2349,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2350,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2351,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2358,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2359,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2360,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2361,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2368,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2369,
+      "acertos_antes": 4,
+      "acertos_depois": 2,
+      "delta": -2
+    },
+    {
+      "concurso": 2370,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2371,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2377,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2378,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2379,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2380,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2386,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2387,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2388,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2389,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2396,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2397,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2398,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2399,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2405,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2406,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2407,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2408,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2415,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2416,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2417,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2425,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2426,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2427,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2433,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2434,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2435,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2436,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2437,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2441,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2442,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2443,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2450,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2451,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2452,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2453,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2459,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2460,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2461,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2462,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2468,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2469,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2470,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2478,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2479,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2480,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2487,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2488,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2489,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2490,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2497,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2498,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2499,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2506,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2507,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2508,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2509,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2516,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2517,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2518,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2525,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2526,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2527,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2535,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2536,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2537,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2538,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2545,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2546,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2547,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2551,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2552,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2553,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2554,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2560,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2561,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2562,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2563,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2569,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2570,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2571,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2572,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2579,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2580,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2581,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2582,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2588,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2589,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2590,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2591,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2598,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2599,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2600,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2607,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2608,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2609,
+      "acertos_antes": 0,
+      "acertos_depois": 0,
+      "delta": 0
+    },
+    {
+      "concurso": 2610,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2617,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2618,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2619,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2620,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2628,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2629,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2630,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2631,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2640,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2641,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2642,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2643,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2651,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2652,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2653,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2654,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2655,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2663,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2664,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2665,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2666,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2667,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2671,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2672,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2673,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2674,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2683,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2684,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2685,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2686,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2687,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2695,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2696,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2697,
+      "acertos_antes": 4,
+      "acertos_depois": 2,
+      "delta": -2
+    },
+    {
+      "concurso": 2698,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2699,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2707,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2708,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2709,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2710,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2711,
+      "acertos_antes": 3,
+      "acertos_depois": 0,
+      "delta": -3
+    },
+    {
+      "concurso": 2720,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2721,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2722,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2723,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2731,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2732,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2733,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2734,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2735,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2744,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2745,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2746,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2747,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2756,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2757,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2758,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2759,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2760,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2770,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2771,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2772,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2773,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2781,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2782,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2783,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2784,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2785,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2792,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2793,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2794,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2795,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2803,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2804,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2805,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2806,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2807,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2811,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2812,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2813,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2814,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2823,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2824,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2825,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2826,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2827,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2835,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2836,
+      "acertos_antes": 3,
+      "acertos_depois": 2,
+      "delta": -1
+    },
+    {
+      "concurso": 2837,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2838,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2847,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2848,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2849,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2850,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2851,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    },
+    {
+      "concurso": 2852,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2858,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2859,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2860,
+      "acertos_antes": 3,
+      "acertos_depois": 0,
+      "delta": -3
+    },
+    {
+      "concurso": 2861,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2871,
+      "acertos_antes": 0,
+      "acertos_depois": 0,
+      "delta": 0
+    },
+    {
+      "concurso": 2872,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2873,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2874,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2875,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2882,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2883,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2884,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2885,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2886,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2887,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2896,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2897,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2898,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2899,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2900,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2909,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2910,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2911,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2912,
+      "acertos_antes": 1,
+      "acertos_depois": 1,
+      "delta": 0
+    },
+    {
+      "concurso": 2913,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2922,
+      "acertos_antes": 2,
+      "acertos_depois": 0,
+      "delta": -2
+    },
+    {
+      "concurso": 2923,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2924,
+      "acertos_antes": 2,
+      "acertos_depois": 1,
+      "delta": -1
+    },
+    {
+      "concurso": 2925,
+      "acertos_antes": 2,
+      "acertos_depois": 2,
+      "delta": 0
+    },
+    {
+      "concurso": 2926,
+      "acertos_antes": 1,
+      "acertos_depois": 0,
+      "delta": -1
+    },
+    {
+      "concurso": 2927,
+      "acertos_antes": 3,
+      "acertos_depois": 1,
+      "delta": -2
+    }
+  ],
+  "versao": 1,
+  "criado_em": "2026-07-01T11:58:30.114627",
+  "atualizado_em": "2026-07-01T11:58:39.323469"
+}

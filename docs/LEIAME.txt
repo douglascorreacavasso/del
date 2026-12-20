@@ -1,0 +1,47 @@
+ARCH-HYPOTHESIS — Laboratorio Cientifico Automatico (7 modulos)
+================================================================
+INSTALACAO: copie esta pasta para a raiz do projeto. Rode ARCH.bat.
+
+MODULOS
+-------
+M1 nucleo (12 provas)   M2 evolutivo   M3 debate+blindagem
+M4 acerto real + combinacao + premio
+M5 verificacao cruzada + rastreio de vazamentos
+M6 combinacao real + cruzamento com tecnicas + complementaridade
+M7 cobertura e estrategia de aposta                        <-- NOVO
+
+O QUE O MODULO 7 FAZ (seus 2 objetivos, com numeros honestos)
+-------------------------------------------------------------
+[J] MENOR POOL POR COBERTURA
+    Voce escolhe a cobertura (ex 0.5 = os 6 em 50% dos sorteios) e
+    ele diz o menor pool que atinge isso, validado no futuro.
+    A verdade: pool de 30 cobre so 1.2%, pool de 50 cobre 30%,
+    pool de 55 cobre 60%. Frequencia = aleatorio = teorico.
+    Nao existe pool de 30 com os 6 sempre - e limite matematico.
+
+[O] COMBINAR POOLS GRANDES
+    Combina grupos ate o tamanho que voce escolher (20/30/40) e
+    mede a cobertura real vs aleatorio. Mostra que o tamanho manda,
+    nao a estrategia.
+
+[B] FOCO 2-3 + BRECHA DE GANHADORES
+    A unica vantagem REAL do projeto: jogos com consecutivos tem
+    ~20% menos ganhadores. Mesma chance de ganhar, mais dinheiro se
+    ganhar. Lista os pares consecutivos mais frequentes.
+
+[F] EXPLORADOR 5-DE-6
+    Em vez dos 6 exatos (raro), procura conter 5 dos 6 (frequente).
+    Pool de 40 contem 5-de-6 em 35% dos sorteios. Com desdobramento
+    vira quina barata.
+
+[Y] roda os 4 e gera ARCH_MODULO7_RELATORIO.xlsx
+
+RESUMO HONESTO DE TODA A ANALISE
+--------------------------------
+- Objetivo 1 (grupos que formam os 6): funciona so com pools
+  grandes; o tamanho da uniao e que determina a cobertura.
+- Objetivo 2 (pool <=30 com os 6 sempre): NAO EXISTE. Pool de 30
+  cobre 1.2%, igual ao acaso. E limite matematico, nao falta de
+  metodo. Para os 6 em 90%+ precisa de ~59 numeros.
+- A unica brecha real e a de MENOS GANHADORES (consecutivos):
+  nao aumenta a chance de ganhar, mas aumenta quanto voce embolsa.

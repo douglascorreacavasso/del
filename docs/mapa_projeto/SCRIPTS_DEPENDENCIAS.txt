@@ -1,0 +1,55 @@
+══════════════════════════════════════════════════════════════════════
+  ANÁLISE DE DEPENDÊNCIAS DE SCRIPTS
+══════════════════════════════════════════════════════════════════════
+  Total de scripts analisados: 109
+
+📜 formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py  (4861 linhas)
+   📖 Lê CSV: Dados_mega_formulas/ingest_block_01/df_signatures.csv, Dados_mega_formulas/ingest_block_01/df_states.csv
+   📖 Lê PKL: Dados_mega_formulas/ingest_block_01/dbscan_model.pkl
+   📝 Escreve CSV: Dados_mega_formulas/ingest_block_01/prediction_preview.csv
+
+📜 indicadores\Machine_Learning_debug_step1a.py  (1207 linhas)
+   📝 Escreve Excel: saida/PALPITES/PALPITES_1.xlsx
+   📝 Escreve CSV: saida/PALPITES/PALPITES_1.csv, saida/Periodo_estatisticos.csv
+
+📜 indicadores\mega_indicadores_debugAIAUTO.py  (527 linhas)
+   📖 Lê Excel: historico_mega.xlsx
+
+📜 regras\Gera_Arquivo_base_pesos_formula_final_para_Criar_regras.py  (1164 linhas)
+   📖 Lê Excel: Dados_mega_formulas/TESTES_AGRUPAMENTO.xlsx
+
+══════════════════════════════════════════════════════════════════════
+  FLUXO DE DADOS (quem produz e quem consome cada arquivo)
+══════════════════════════════════════════════════════════════════════
+
+📦 PALPITES_1.csv
+   ⬆️  Produzido por: indicadores\Machine_Learning_debug_step1a.py
+   ⚠️  NÃO USADO: ninguém lê este arquivo
+
+📦 PALPITES_1.xlsx
+   ⬆️  Produzido por: indicadores\Machine_Learning_debug_step1a.py
+   ⚠️  NÃO USADO: ninguém lê este arquivo
+
+📦 Periodo_estatisticos.csv
+   ⬆️  Produzido por: indicadores\Machine_Learning_debug_step1a.py
+   ⚠️  NÃO USADO: ninguém lê este arquivo
+
+📦 TESTES_AGRUPAMENTO.xlsx
+   ⚠️  ÓRFÃO: ninguém produz (vem de fora?)
+   ⬇️  Consumido por: regras\Gera_Arquivo_base_pesos_formula_final_para_Criar_regras.py
+
+📦 df_signatures.csv
+   ⚠️  ÓRFÃO: ninguém produz (vem de fora?)
+   ⬇️  Consumido por: formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py
+
+📦 df_states.csv
+   ⚠️  ÓRFÃO: ninguém produz (vem de fora?)
+   ⬇️  Consumido por: formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py
+
+📦 historico_mega.xlsx
+   ⚠️  ÓRFÃO: ninguém produz (vem de fora?)
+   ⬇️  Consumido por: indicadores\mega_indicadores_debugAIAUTO.py
+
+📦 prediction_preview.csv
+   ⬆️  Produzido por: formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py
+   ⚠️  NÃO USADO: ninguém lê este arquivo

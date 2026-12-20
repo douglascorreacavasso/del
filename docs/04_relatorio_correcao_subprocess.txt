@@ -1,0 +1,20 @@
+RELATÓRIO — Correção de subprocess.run(['python', ...])
+======================================================================
+Data: 2026-05-04 00:01:24
+Arquivo modificado: App_mega_sena_AI.py
+Backup criado em:   App_mega_sena_AI.py.bak2
+Substituições:      1
+
+LINHAS CORRIGIDAS:
+  L1384: subprocess.run(["python", script_path], check=True)
+
+ANTES:  subprocess.run(["python", script_path], ...)
+DEPOIS: subprocess.run([sys.executable, script_path], ...)
+
+MOTIVO:
+  'python' é resolvido pelo PATH do sistema, que pode apontar
+  pro Python 3.14 fora do venv_mega. sys.executable é o path
+  COMPLETO do Python que está rodando o App — sempre o do venv.
+
+PARA REVERTER (se algo der errado):
+  copy App_mega_sena_AI.py.bak2 App_mega_sena_AI.py

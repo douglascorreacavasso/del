@@ -1,0 +1,754 @@
+Gravadores detectados em 2026-12-20 15:20
+======================================================================
+analise_periodo.py:266: with open(cam, "w", newline="", encoding="utf-8") as f:
+aplicar_ajustes.py:15: def save(p, s):
+aplicar_ajustes.py:16: io.open(p, "w", encoding="utf-8").write(s)
+aplicar_ajustes.py:203: save(APP, s)
+aplicar_ajustes.py:225: io.open(alvo_ctx, "w", encoding="utf-8").write(cab + c)
+arch_hypothesis.py:606: wb.save(os.path.join(RAIZ, "ARCH_HYPOTHESIS_RELATORIO.xlsx"))
+arch_modulo10.py:291: wb.save(os.path.join(RAIZ, "ARCH_MODULO10_RELATORIO.xlsx"))
+arch_modulo11.py:294: wb.save(os.path.join(RAIZ, "ARCH_MODULO11_RELATORIO.xlsx"))
+arch_modulo12.py:255: wb.save(os.path.join(RAIZ, "ARCH_MODULO12_RELATORIO.xlsx"))
+arch_modulo13.py:282: wb.save(os.path.join(RAIZ, "ARCH_MODULO13_RELATORIO.xlsx"))
+arch_modulo15.py:282: wbo.save(os.path.join(RAIZ, "ARCH_MODULO15_MAPA.xlsx"))
+arch_modulo16.py:159: with open(MEM_VITORIAS, "w", encoding="utf-8") as f:
+arch_modulo16.py:310: wb.save(os.path.join(RAIZ, "ARCH_MODULO16_RELATORIO.xlsx"))
+arch_modulo18.py:265: wb.save(os.path.join(RAIZ, "ARCH_MODULO18_CAMPEOES.xlsx"))
+arch_modulo18.py:311: wb.save(os.path.join(RAIZ, "ARCH_MODULO18_CHUTE.xlsx"))
+arch_modulo2.py:604: wb.save(os.path.join(RAIZ, "ARCH_MODULO2_RELATORIO.xlsx"))
+arch_modulo20.py:334: wb.save(os.path.join(RAIZ, "ARCH_MODULO20_RELATORIO.xlsx"))
+arch_modulo21.py:299: wb.save(os.path.join(RAIZ, "ARCH_MODULO21_RELATORIO.xlsx"))
+arch_modulo22.py:312: wb.save(os.path.join(RAIZ, "ARCH_MODULO22_RELATORIO.xlsx"))
+arch_modulo23.py:278: wb.save(os.path.join(RAIZ, "ARCH_MODULO23_RELATORIO.xlsx"))
+arch_modulo24.py:282: wb.save(os.path.join(RAIZ, "ARCH_MODULO24_RELATORIO.xlsx"))
+arch_modulo25_rastreio.py:393: wb.save(cam)
+arch_modulo3.py:274: json.dump({"quando": datetime.now().isoformat(),
+arch_modulo3.py:278: open(aud, "w", encoding="utf-8"), ensure_ascii=False, indent=2, default=_js)
+arch_modulo37_dossie.py:151: wb.save(cam)
+arch_modulo39_pipeline_triplo.py:214: wb.save(cam_x)
+arch_modulo39_pipeline_triplo.py:264: with open(cam_d, "w", encoding="utf-8") as f:
+arch_modulo4.py:227: with open(MEM_CHUTES, "w", encoding="utf-8") as f:
+arch_modulo4.py:311: with open(MEM_GRUPOS, "w", encoding="utf-8") as f:
+arch_modulo4.py:451: wb.save(os.path.join(RAIZ, "ARCH_MODULO4_RELATORIO.xlsx"))
+arch_modulo41_quantico.py:160: wb.save(os.path.join(RAIZ, "QUANTICO_HISTORICO.xlsx"))
+arch_modulo5.py:372: wb.save(os.path.join(RAIZ, "ARCH_MODULO5_RELATORIO.xlsx"))
+arch_modulo6.py:194: with open(MEM_COMBI, "w", encoding="utf-8") as f:
+arch_modulo6.py:363: wb.save(os.path.join(RAIZ, "ARCH_MODULO6_RELATORIO.xlsx"))
+arch_modulo7.py:231: wb.save(os.path.join(RAIZ, "ARCH_MODULO7_RELATORIO.xlsx"))
+arch_modulo8.py:400: wb.save(os.path.join(RAIZ, "ARCH_MODULO8_RELATORIO.xlsx"))
+arch_modulo9.py:308: wb.save(os.path.join(RAIZ, "ARCH_MODULO9_RELATORIO.xlsx"))
+consolidar_chutes.py:692: wbo.save(SAIDA)
+gerar_mapa_gravacao.py:31: with open(saida, "w", encoding="utf-8") as out:
+mega_lab.py:371: json.dump(reg, open(REGISTRO, "w", encoding="utf-8"),
+mega_lab.py:532: _d = os.path.join(RAIZ, "Resultado", "laboratorio"); os.makedirs(_d, exist_ok=True); wb.save(os.path.join(_d, "MEGA_LAB_
+mega_otimizador_pool.py:381: json.dump(estado, open(out, "w", encoding="utf-8"),
+mega_otimizador_pool.py:453: _d = os.path.join(RAIZ, "Resultado", "funis_compressao"); os.makedirs(_d, exist_ok=True); wb.save(os.path.join(_d, "MEGA
+mega_representacoes.py:427: json.dump(estado, open(out, "w", encoding="utf-8"),
+mega_representacoes.py:511: _d = os.path.join(RAIZ, "Resultado", "representacoes"); os.makedirs(_d, exist_ok=True); wb.save(os.path.join(_d, "MEGA_R
+mega_tecnicas_foco_montante.py:411: wb.save(SAIDA)
+mega_v1.py:754: wb.save(SAIDA)
+mega_v1.py:809: with open(estado_path, "w", encoding="utf-8") as f:
+mega_v1.py:810: json.dump(estado, f, ensure_ascii=False, indent=2, default=_json_safe)
+mega_v2.py:768: wb.save(SAIDA)
+mega_v2.py:848: with open(out_json, "w", encoding="utf-8") as f:
+mega_v2.py:849: json.dump(estado, f, ensure_ascii=False, indent=2, default=_json_safe)
+mega_v2.py:870: with open(cam_cadeia, "w", encoding="utf-8") as f:
+mega_v2.py:871: json.dump(estado_cadeia, f, ensure_ascii=False, indent=2, default=_json_safe)
+mega_v3.py:887: wb.save(SAIDA)
+mega_v3.py:981: with open(out_j,"w",encoding="utf-8") as f:
+mega_v3.py:982: json.dump(estado,f,ensure_ascii=False,default=_json_safe,indent=2)
+mega_v4.py:651: wb.save(SAIDA)
+mega_v4.py:739: with open(out_j,"w",encoding="utf-8") as f:
+mega_v4.py:740: json.dump(estado,f,ensure_ascii=False,indent=2, default=_json_safe)
+mega_v5.py:347: wb.save(SAIDA)
+mega_v5.py:407: with open(out,"w",encoding="utf-8") as f:
+mega_v5.py:408: json.dump(estado,f,ensure_ascii=False,indent=2, default=_json_safe)
+mega_v6.py:397: json.dump(estado, open(out,"w",encoding="utf-8"), ensure_ascii=False, indent=2, default=_json_safe)
+mega_v6.py:463: wb.save(out)
+mega_v8.py:217: json.dump(estado, open(os.path.join(RAIZ,"Resultado","pool_v8_output.json"),"w",encoding="utf-8"),
+mega_v8.py:285: _d = os.path.join(RAIZ, "Resultado", "funis_compressao"); os.makedirs(_d, exist_ok=True); wb.save(os.path.join(_d, "MEGA
+mega_v9.py:178: json.dump(estado, open(os.path.join(RAIZ,"Resultado","pool_v9_output.json"),"w",encoding="utf-8"),
+mega_v9.py:228: _d = os.path.join(RAIZ, "Resultado", "funis_compressao"); os.makedirs(_d, exist_ok=True); wb.save(os.path.join(_d, "MEGA
+rodar_tudo.py:120: with open(log_arq, "w", encoding="utf-8") as f:   # SEMPRE grava, mesmo se o módulo falhou
+rodar_tudo.py:132: with open(log_arq, "w", encoding="utf-8") as f:
+unificar_todos_dados.py:179: wb.save(SAIDA)
+docs\ajustar_paths_para_reorganizado.py:146: with open(APP, "w", encoding="utf-8") as f:
+docs\ajustar_paths_para_reorganizado.py:227: with open(path, "w", encoding="utf-8") as f:
+docs\ajustar_paths_para_reorganizado.py:277: with open(path, "w", encoding="utf-8") as f:
+megav8\mega_v8.py:217: json.dump(estado, open(os.path.join(RAIZ,"Resultado","pool_v8_output.json"),"w",encoding="utf-8"),
+megav8\mega_v8.py:285: wb.save(os.path.join(RAIZ,"MEGA_V8_FILTROS.xlsx"))
+megav9\mega_v9.py:178: json.dump(estado, open(os.path.join(RAIZ,"Resultado","pool_v9_output.json"),"w",encoding="utf-8"),
+megav9\mega_v9.py:228: wb.save(os.path.join(RAIZ,"MEGA_V9_PERIODOS.xlsx"))
+src\analise_real_mega.py:675: df_out.to_excel(out, index=False)
+src\analise_real_mega.py:696: wb.save(out)
+src\analise_real_mega.py:710: df1.to_excel(writer, sheet_name='1_Frequencia', index=False)
+src\analise_real_mega.py:719: df2.to_excel(writer, sheet_name='2_Pares_Impares', index=False)
+src\analise_real_mega.py:730: df3.to_excel(writer, sheet_name='3_Soma', index=False)
+src\analise_real_mega.py:740: df4.to_excel(writer, sheet_name='4_Zonas', index=False)
+src\analise_real_mega.py:745: df5.to_excel(writer, sheet_name='5_Top30_Pares', index=False)
+src\analise_real_mega.py:753: df6.to_excel(writer, sheet_name='6_Gaps_Atual', index=False)
+src\analise_real_mega.py:760: df7a.to_excel(writer, sheet_name='7a_Dia_Semana', index=False)
+src\analise_real_mega.py:763: df7b.to_excel(writer, sheet_name='7b_Mes', index=False)
+src\analise_real_mega.py:771: df8.to_excel(writer, sheet_name='8_Repeticao', index=False)
+src\analise_real_mega.py:779: df9.to_excel(writer, sheet_name='9_Consecutivos', index=False)
+src\analise_real_mega.py:788: df10.to_excel(writer, sheet_name='10_Ultimo_Digito', index=False)
+src\App_mega_sena_AI.py:35: _LOG_FH = open(_LOG_FILE, "w", encoding="utf-8", buffering=1)  # line-buffered
+src\App_mega_sena_AI.py:708: df.to_excel(EXCEL_HISTORICO_FILE, index=False)
+src\App_mega_sena_AI.py:1563: df_erros.to_excel(erros_file, index=False)
+src\App_mega_sena_AI.py:1611: with open(done, "w", encoding="utf-8") as _f:
+src\capturar_mega_v1.py:560: f_out = open(out_path, "w", encoding="utf-8", buffering=1)
+src\corrigir_app_logs_status_cache.py:204: with open(APP, "w", encoding="utf-8") as f:
+src\corrigir_bloco567_ingest.py:179: with open(BLOCO567, "w", encoding="utf-8") as f:
+src\corrigir_bugs_botoes_revisao.py:85: with open(path, "w", encoding="utf-8") as f:
+src\corrigir_bugs_botoes_revisao.py:143: with open(path, "w", encoding="utf-8") as f:
+src\corrigir_bugs_botoes_revisao.py:186: with open(path, "w", encoding="utf-8") as f:
+src\corrigir_bugs_botoes_revisao.py:208: with open(path, "w", encoding="utf-8") as f:
+src\corrigir_bugs_botoes_revisao.py:290: with open(path, "w", encoding="utf-8") as f:
+src\corrigir_bugs_botoes_revisao.py:307: with open(path, "w", encoding="utf-8") as f:
+src\corrigir_bugs_botoes_revisao.py:363: with open(path, "w", encoding="utf-8") as f:
+src\corrigir_bugs_botoes_revisao.py:474: with open(path, "w", encoding="utf-8") as f:
+src\corrigir_cache_todos_botoes.py:96: with open(done, "w", encoding="utf-8") as _f:
+src\corrigir_cache_todos_botoes.py:164: with open(APP, "w", encoding="utf-8") as f:
+src\corrigir_executores_geometricos.py:104: open(path, "w", encoding="utf-8").write(novo)
+src\corrigir_ordem_historico_e_alvo.py:83: df.to_excel(w, sheet_name=nome[:31], index=False)
+src\executar_mega_formula_direto.py:231: with open(log_path, "w", encoding="utf-8") as log_file:
+src\experimento_geometria_m1.py:370: fig.savefig(caminho_png, facecolor="white")
+src\experimento_geometria_m1.py:688: wb.save(CHUTES_PATH)
+src\familias_geometricas_vetor2.py:425: wb.save(CHUTES_PATH)
+src\gerar_mega_historico_completo.py:453: info["df"].to_excel(writer, sheet_name=nome_aba, index=False)
+src\gerar_mega_historico_completo.py:457: with open(RELATORIO_DELETADAS, "w", encoding="utf-8") as f:
+src\gerar_mega_historico_completo.py:479: with open(RELATORIO_REFS, "w", encoding="utf-8") as f:
+src\mapa_projeto.py:30: • Quais arquivos ESCREVE (to_excel, to_csv, np.save, joblib.dump)
+src\mapa_projeto.py:315: pd.DataFrame(rows_principal).to_excel(writer, sheet_name='1_Arquivos', index=False)
+src\mapa_projeto.py:316: pd.DataFrame(rows_abas).to_excel(writer, sheet_name='2_Abas', index=False)
+src\mapa_projeto.py:317: pd.DataFrame(rows_colunas).to_excel(writer, sheet_name='3_Colunas', index=False)
+src\mega_analise_backtest_historico.py:225: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_analise_backtest_historico.py:228: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_analise_caos.py:385: json.dump(led, open(OUT_LEDGER, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+src\mega_analise_caos.py:409: open(OUT_PROMPT, "w", encoding="utf-8").write(txt)
+src\mega_analise_caos.py:423: df.to_excel(w, sheet_name="CAOS_Hipoteses", index=False)
+src\mega_analise_caos.py:475: json.dump(dados, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False)
+src\mega_analise_caos.py:517: open(REL_MD, "w", encoding="utf-8").write(md)
+src\mega_analise_dinamica_massas.py:345: dframe.to_csv(p, index=False, encoding="utf-8-sig")
+src\mega_analise_dinamica_massas.py:357: dframe.to_excel(w, sheet_name=nome[:31], index=False)
+src\mega_analise_dinamica_massas.py:475: with open(REL_MD, "w", encoding="utf-8") as f:
+src\mega_analise_etl_externo.py:256: saida.to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
+src\mega_analise_etl_externo.py:287: with open(OUT_RESUMO, "w", encoding="utf-8") as f:
+src\mega_analise_planetaria.py:187: df.to_csv(CACHE_MAPA, index=False)
+src\mega_analise_planetaria.py:392: wb.save(CHUTES_XLSX)
+src\mega_analise_planetaria.py:444: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_atualizar_dados.py:245: df.to_csv(path, mode="a", header=not os.path.isfile(path), index=False)
+src\mega_atualizar_dados.py:281: wb.save(HISTORICO)
+src\mega_benchmark_estrategias.py:245: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_benchmark_estrategias.py:248: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_benchmark_estrategias.py:279: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_caca_padroes_hipoteses.py:324: open(REL, "w", encoding="utf-8").write("\n\n".join(md))
+src\mega_caca_padroes_hipoteses.py:325: json.dump(resultados, open(OUT_JSON, "w", encoding="utf-8"),
+src\mega_chutes_historicos_universal.py:447: df.to_excel(w, sheet_name="MATRIZ_CHUTES_HISTORICA", index=False)
+src\mega_chutes_historicos_universal.py:448: resumo.to_excel(w, sheet_name="MATRIZ_RESUMO", index=False)
+src\mega_chutes_por_tecnica.py:141: d.to_excel(w, sheet_name=aba, index=False)
+src\mega_chutes_por_tecnica.py:164: d.to_excel(w, sheet_name=nome[:31], index=False)
+src\mega_chutes_por_tecnica.py:173: ).to_excel(w, sheet_name="RESUMO", index=False)
+src\mega_coletor_financeiro.py:96: pd.DataFrame(novas).to_csv(CSV, mode="a", header=not os.path.isfile(CSV), index=False)
+src\mega_coletor_financeiro.py:155: df.tail(200).to_excel(w, sheet_name="FLUXO_FINANCEIRO", index=False)
+src\mega_corretor_vies_soma.py:107: df_out.to_excel(w, sheet_name="DATASET1_CORRIGIDO", index=False)
+src\mega_desenhos_historicos.py:93: plt.savefig(path, dpi=110)
+src\mega_exploracao_avancada.py:196: df_sc.to_excel(w, sheet_name="SET_COVER_CHUTES", index=False)
+src\mega_exploracao_avancada.py:197: df_res.to_excel(w, sheet_name="EXPLORACAO_RESUMO", index=False)
+src\mega_filtro_antipar.py:106: df_out.to_excel(w, sheet_name="MATRIZ_ANTIPAR", index=False)
+src\mega_fonte_por_periodo.py:126: df.to_excel(w, sheet_name="FONTE_57_PERIODOS", index=False)
+src\mega_fonte_por_periodo.py:129: "veredito": veredito}]).to_excel(
+src\mega_formula_5_polos_set_cover.py:683: wb.save(CHUTES_XLSX)
+src\mega_formula_5_polos_set_cover.py:751: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_5_quase_planetas.py:593: wb.save(CHUTES_XLSX)
+src\mega_formula_5_quase_planetas.py:694: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_6_ondulacoes.py:343: wb.save(CHUTES_XLSX)
+src\mega_formula_6_ondulacoes.py:469: wb.save(CHUTES_XLSX)
+src\mega_formula_6_ondulacoes.py:552: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_7_dezenas_oscilantes.py:486: wb.save(CHUTES_XLSX)
+src\mega_formula_7_dezenas_oscilantes.py:642: wb.save(CHUTES_XLSX)
+src\mega_formula_7_dezenas_oscilantes.py:736: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_8_linguagem_geometrica.py:494: wb.save(CHUTES_XLSX)
+src\mega_formula_8_linguagem_geometrica.py:639: wb.save(CHUTES_XLSX)
+src\mega_formula_8_linguagem_geometrica.py:733: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_ancora_astronomica.py:492: wb.save(CHUTES_XLSX)
+src\mega_formula_ancora_astronomica.py:529: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_backtest_incremental.py:452: df.to_excel(w, sheet_name=aba, index=False)
+src\mega_formula_backtest_incremental.py:455: df.to_excel(w, sheet_name=aba, index=False)
+src\mega_formula_backtest_incremental.py:520: wb.save(CHUTES_XLSX)
+src\mega_formula_backtest_incremental.py:673: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_extras_combinador.py:861: wb.save(CHUTES_XLSX)
+src\mega_formula_particula_direcional9.py:554: wb.save(CHUTES_XLSX)
+src\mega_formula_particula_direcional9.py:612: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_vetores_movimento10.py:1098: wb.save(CHUTES_XLSX)
+src\mega_formula_vetores_movimento10.py:1144: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_formula_vizinhanca_escolta.py:507: wb.save(CHUTES_XLSX)
+src\mega_formula_vizinhanca_escolta.py:571: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_lab_dinamica_complexa.py:411: json.dump(led, open(LEDGER, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+src\mega_lab_dinamica_complexa.py:447: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_lab_dinamica_complexa.py:450: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_lab_dinamica_complexa.py:484: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_lab_modulos_extras.py:601: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_lab_modulos_extras.py:604: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_lab_modulos_extras.py:620: json.dump(led, open(LEDGER, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+src\mega_lab_modulos_extras.py:648: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_meta_3ias.py:298: dfr.to_csv(os.path.join(ROOT, "Resultado", f"{nome}.csv"), index=False)
+src\mega_meta_3ias.py:308: dfr.to_excel(w, sheet_name=nome[:31], index=False)
+src\mega_meta_3ias.py:455: open(REL_MD, "w", encoding="utf-8").write(md)
+src\mega_meta_3ias.py:473: json.dump(dados, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+src\mega_meta_3ias_v2.py:340: dfr.to_csv(os.path.join(ROOT, "Resultado", f"{nome}.csv"), index=False)
+src\mega_meta_3ias_v2.py:350: dfr.to_excel(w, sheet_name=nome[:31], index=False)
+src\mega_meta_3ias_v2.py:505: open(REL_MD, "w", encoding="utf-8").write(md)
+src\mega_meta_3ias_v2.py:517: json.dump(dados, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+src\mega_meta_analise_fontes.py:137: wb.save(ALVO)
+src\mega_meta_analise_fontes.py:139: df_a.to_excel(w, sheet_name="META_ANALISE", index=False)
+src\mega_meta_analise_fontes.py:140: with open(MD, "w", encoding="utf-8") as f2:
+src\mega_meta_matriz_historica.py:362: mat.to_csv(OUT_MATRIZ_CSV, index=False)
+src\mega_meta_matriz_historica.py:401: open(OUT_RESUMO, "w", encoding="utf-8").write(txt)
+src\mega_meta_matriz_historica_v2.py:254: mat.to_csv(OUT_CSV, index=False)
+src\mega_meta_matriz_historica_v2.py:288: open(OUT_RES, "w", encoding="utf-8").write(txt)
+src\mega_meta_resultados.py:445: wb.save(RESULTADOS_X)
+src\mega_meta_resultados.py:456: **{f"n{i+1}": L3[i] for i in range(6)}}]).to_excel(
+src\mega_meta_resultados.py:459: df_bt.to_excel(w, sheet_name="META_3IAS_Backtest", index=False)
+src\mega_par_final.py:142: wb.save(SAIDA)
+src\mega_pendulo_triplo.py:304: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_pendulo_triplo.py:307: df.to_excel(w, sheet_name=aba[:31], index=False)
+src\mega_pendulo_triplo.py:348: with open(md_path, "w", encoding="utf-8") as f:
+src\mega_pendulo_triplo.py:364: json.dump(dados, open(os.path.join(LAB_DIR, "pendulo_triplo_dados.json"), "w",
+src\mega_pintar_acertos.py:131: wb.save(path)
+src\mega_reordenador_fluxo_duplo.py:360: open(REL, "w", encoding="utf-8").write(md)
+src\mega_reordenador_fluxo_duplo.py:361: json.dump({"bt_resumo": {"uniao": m_uni, "zona": m_zona, "base_uniao": b_uni,
+src\mega_reordenador_fluxo_duplo.py:365: open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+src\mega_residuo_engenharia_reversa.py:421: open(REL_MD, "w", encoding="utf-8").write(md)
+src\mega_residuo_engenharia_reversa.py:422: json.dump({
+src\mega_residuo_engenharia_reversa.py:429: }, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+src\mega_resultado_nata.py:174: wb.save(SAIDA)
+src\mega_resultado_nata.py:186: pd.DataFrame(rows).to_excel(w, sheet_name="RESULTADO_NATA", index=False)
+src\mega_seletor_fino.py:379: open(REL, "w", encoding="utf-8").write(md)
+src\mega_seletor_fino.py:380: json.dump({"resumo": {"F1": m_f1, "top6": m_t6, "alea_zona": m_alea,
+src\mega_seletor_fino.py:383: open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+src\mega_series_temporais.py:416: resposta.to_excel(w, sheet_name="RESPOSTA_FINAL", index=False)
+src\mega_series_temporais.py:417: df_aud.to_excel(w, sheet_name="AUDITORIA_CONCURSO", index=False)
+src\mega_series_temporais.py:418: df_dist.to_excel(w, sheet_name="DISTRIBUICAO", index=False)
+src\mega_series_temporais.py:419: provas.to_excel(w, sheet_name="PROVAS_ESTATISTICAS", index=False)
+src\mega_series_temporais.py:420: pd.DataFrame(escolhas).to_excel(w, sheet_name="HISTORICO_ESCOLHAS", index=False)
+src\mega_series_temporais.py:421: df_curva.to_excel(w, sheet_name="JANELAS_CURVA", index=False)
+src\mega_series_temporais.py:422: df_mj.to_excel(w, sheet_name="MELHOR_JANELA", index=False)
+src\mega_series_temporais.py:423: df_espd.to_excel(w, sheet_name="ESPEC_DEZENA", index=False)
+src\mega_series_temporais.py:424: pd.DataFrame(txr).to_excel(w, sheet_name="TECNICA_x_REGIME", index=False)
+src\mega_series_temporais.py:425: df_pos.to_excel(w, sheet_name="POSICOES", index=False)
+src\mega_series_temporais.py:426: df_fx.to_excel(w, sheet_name="FAIXAS", index=False)
+src\mega_series_temporais.py:427: df_perf.to_excel(w, sheet_name="PERFIL", index=False)
+src\mega_series_temporais.py:428: df_gaps.to_excel(w, sheet_name="GAPS_STREAKS", index=False)
+src\mega_series_temporais.py:429: df_times.to_excel(w, sheet_name="TIMES", index=False)
+src\mega_series_temporais.py:430: df_trans.to_excel(w, sheet_name="TRANSICOES", index=False)
+src\mega_series_temporais.py:431: df_cic.to_excel(w, sheet_name="CICLOS", index=False)
+src\mega_series_temporais.py:432: df_ass.to_excel(w, sheet_name="ASSINATURA", index=False)
+src\mega_series_temporais.py:433: metodologia.to_excel(w, sheet_name="METODOLOGIA", index=False)
+src\mega_super_ia.py:376: df_out.to_excel(w, sheet_name="SUPER_IA", index=False)
+src\mega_super_ia.py:377: df_pesos.to_excel(w, sheet_name="SUPER_IA_PESOS", index=False)
+src\mega_super_ia.py:378: df_painel.to_excel(w, sheet_name="PAINEL_CONFIANCA", index=False)
+src\mega_super_ia.py:379: df_prob.to_excel(w, sheet_name="PROB_POR_DEZENA", index=False)
+src\mega_tecnica_fable.py:232: df_out.to_excel(w, sheet_name="TECNICA_FABLE", index=False)
+src\mega_testes_agrupamento.py:93: base.to_excel(w, sheet_name="Dados_Completos", index=False)
+src\mega_testes_agrupamento.py:95: ).to_excel(w, sheet_name="Analise_Agrupamento", index=False)
+src\mega_testes_agrupamento.py:102: sub.to_excel(w, sheet_name=f"A1_RH{k}", index=False)
+src\mega_vetores_matriz20.py:152: wb.save(SAIDA)
+src\motor_refinamento_camadas12.py:188: with open(ESTADO_JSON, "w", encoding="utf-8") as f:
+src\motor_refinamento_camadas12.py:189: json.dump(estado, f, ensure_ascii=False, indent=2, default=_json_serial)
+src\motor_refinamento_camadas12.py:886: wb.save(xlsx_alvo)
+src\padroes_automaticos_4_niveis4.py:782: wb.save(CHUTES_PATH)
+src\patch_lab_e_atualizador.py:159: open(APP, "w", encoding="utf-8").write(src)
+src\patch_mega_analise_add_caos.py:73: open(APP_FILE, "w", encoding="utf-8").write(novo)
+src\patch_mega_analise_add_fluxo_duplo.py:68: open(APP_FILE, "w", encoding="utf-8").write(novo)
+src\patch_mega_analise_add_meta.py:70: open(APP_FILE, "w", encoding="utf-8").write(novo)
+src\patch_mega_analise_add_seletor_fino.py:57: open(APP_FILE, "w", encoding="utf-8").write(novo)
+src\patch_mega_analise_botao.py:176: with open(APP_FILE, "w", encoding="utf-8") as f:
+src\patch_mega_formula_etapas_extras.py:111: with open(APP_FILE, "w", encoding="utf-8") as f:
+src\persistencia_topologica_tda3.py:475: wb.save(CHUTES_PATH)
+src\reestrutura_vetorial_campo_influencia_11.py:693: wb.save(CHUTES_RESULT)
+src\script_10_validacao_honesta.py:469: df_export.to_excel(out_path, index=False, sheet_name='Acertos')
+src\script_10_validacao_honesta.py:486: wb.save(out_path)
+src\script_10_validacao_honesta.py:558: palpites.merge(historico, on='concurso', how='inner').to_excel(out_1, index=False)
+src\script_10_validacao_honesta.py:576: df_dist.to_excel(out_3, index=False)
+src\script_10_validacao_honesta.py:580: with open(out_4, "w", encoding="utf-8") as f:
+src\sincronizar_excels_ate_ultimo.py:189: d.to_excel(w, sheet_name=nome[:31], index=False)
+src\trocar_dataset25_por_megaformula.py:320: with open(temp_path, "w", encoding="utf-8") as f:
+src\chutes\Machine_Learning_debate_ai.py:418: #             df_final.to_excel(writer, sheet_name=ABA_DATASET, index=False)
+src\chutes\Machine_Learning_debate_ai.py:818: df_final.to_excel(writer, sheet_name=ABA_DATASET, index=False)
+src\chutes\Machine_Learning_gerador_inteligente_jogos.py:917: df.to_excel(caminho, sheet_name=sheet_name, index=False)
+src\chutes\Machine_Learning_gerador_inteligente_jogos.py:926: df.to_excel(caminho, sheet_name=sheet_name, index=False)
+src\chutes\Machine_Learning_gerador_inteligente_jogos.py:938: df.to_excel(writer, sheet_name=sheet_name, index=False)
+src\chutes\Machine_Learning_gerador_inteligente_jogos.py:939: writer.save()
+src\chutes\Machine_Learning_gerador_inteligente_jogos.py:1034: wb.save(caminho)
+src\chutes\Machine_Learning_gerador_inteligente_jogos.py:1038: df_final.to_excel(writer, sheet_name=sheet_name, index=False)
+src\chutes\Machine_Learning_gerar_auto_hipoteses.py:37: with open(ARQUIVO_HIPOTESES_JSON, 'w', encoding='utf-8') as f:
+src\chutes\Machine_Learning_gerar_auto_hipoteses.py:38: json.dump(todas_hipoteses, f, indent=4, ensure_ascii=False)
+src\chutes\Machine_Learning_gerar_hipoteses.py:354: df_top_display.to_excel(ARQUIVO_EXCEL, index=False)
+src\chutes\Machine_Learning_gerar_hipoteses.py:358: with open(ARQUIVO_TXT, "w") as f:
+src\chutes\Machine_Learning_hipoteses_geradas.py:267: plt.savefig(caminho_grafico)
+src\core\CalculosLunaresCompletosSP20h.py:195: df_novo.to_excel(ARQUIVO_DADOS_LUA, index=False)
+src\core\Corrige_doc_python_AI.py:24: with open(path, "w", encoding="utf-8") as f:
+src\core\Corrige_doc_python_AI.py:90: with open(HISTORICO_FILE, "w", encoding="utf-8") as f:
+src\core\Corrige_doc_python_AI.py:91: json.dump(self.historico, f, indent=4)
+src\core\Corrige_doc_python_AI.py:94: with open(report_file, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_0.py:524: df_logs.to_csv(ADJUST_LOG, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_0.py:528: np.savez(MODEL_FILE,
+src\formula_mops\Machine_learning_debug_Mega_formula_0.py:544: df_analise.to_excel(writer, SHEET_A, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_0.py:545: df_numeros.to_excel(writer, SHEET_B, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_0.py:546: df_results.to_excel(writer, "MOPS_Results", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_0.py:547: df_logs.to_excel(writer, "AI_Adjust_Log", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_0.py:567: wb.save(OUT_XLSX)
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:723: #                 self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:734: #             self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:752: #             self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:769: #             self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:784: #                     self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:827: self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:838: self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:856: self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:868: self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:905: self.cache_df.to_excel(self.cache_path, index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:1003: self.df.to_excel(EXCEL_FINAL.replace(".xlsx", "_cache_enriquecido.xlsx"), index=False, engine="openpyxl")
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:1147: #             df_visual.to_excel(writer, sheet_name="Visual", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:1148: #             df_ml.to_excel(writer, sheet_name="ML", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:1157: #         with open(RESUMO_TXT, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:1205: df_visual.to_excel(writer, sheet_name="Visual", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:1206: df_ml.to_excel(writer, sheet_name="ML", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_1Coleta_Valor_lua_signo.py:1216: with open(RESUMO_TXT, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:77: with open(log_path, "w", encoding='utf8') as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:139: df.to_csv(OUT_DIR / "df_full.csv", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:145: df[df_core_cols_filtered].to_csv(OUT_DIR / "df_core.csv", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:265: #     np.save(NPY_PATH, Xs)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:271: #     pickle.dump(scaler, open(SCALER_PATH,"wb"))
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:298: #     dfS.to_csv(DF_STATES_PATH, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:455: #     # np.save(NPY_PATH, Xs)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:456: #     np.save(NPY_PATH, Xs_combined)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:464: #     pickle.dump(scaler, open(SCALER_PATH,"wb"))
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:493: #     dfS.to_csv(DF_STATES_PATH, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:617: np.save(NPY_PATH, Xs_combined)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:621: with open(SCALER_PATH, "wb") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC12.py:626: dfS.to_csv(DF_STATES_PATH, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:147: .to_csv(os.path.join(os.path.dirname(input_csv), "dbscan_varredura.csv"), index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:247: pd.DataFrame(hdbscan_results).to_csv(
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:257: best_df.to_csv(os.path.join(output_dir, "HDBSCAN_melhor.csv"), index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:300: pd.DataFrame(kmeans_results).to_csv(os.path.join(output_dir, "KMeans_varredura.csv"), index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:341: df_signatures.to_csv(output_csv, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:630: with open(PCA_MODEL_FILE, 'wb') as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:651: with open(DBSCAN_MODEL_FILE, 'wb') as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:678: #df_output.to_csv(OUTPUT_CSV, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:969: with open(output_json_path, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:970: json.dump(mapa_indices, f, ensure_ascii=False, indent=4)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:976: with open(alt_path, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:977: json.dump(mapa_indices, f, ensure_ascii=False, indent=4)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:985: df_encoded.to_csv(output_path_final, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:991: df_encoded.to_csv(alt_out, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:1019: df_output.to_csv(OUTPUT_CSV, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:1138: df_full.to_csv(final_path, index=False, sep=";")
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC34.py:1152: with open(REPORT_FILE, 'w', encoding='utf8') as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:100: # out.to_csv("Dados_mega_formulas/ingest_block_01/prediction_preview.csv", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:221: #     with open(OUT / "transition_matrices_test2.pkl", "wb") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:277: #     out.to_csv(out_file)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:403: #         discrepancy.to_csv(OUT / "weights_discrepancy_report.csv")
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:464: #     out.to_csv(out_file)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:487: #         rec_df.to_csv(OUT / "recalculated_clusters.csv", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:623: # df_debug.to_csv(OUT_DEBUG_FILE, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:949: #         merged.to_csv(OUT_DEBUG_MERGE, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:994: # pd.DataFrame([summary]).to_csv(OUT_FINAL_FILE, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:1379: # df_cand.to_csv(OUT_CANDIDATES, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:1384: # df_top6.to_csv(OUT_TOP6, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:1563: #         df_tests.to_csv(OUT_TESTS, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:1604: #             df_tests.to_csv(OUT_GRP, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:1874: #             pd.DataFrame(resultados_temporais).to_csv(OUT_TEMP, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:1972: #                     df_exp.to_csv(OUT_EXP, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:1976: #                     freq.to_csv(OUT_FREQ, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2315: #         pd.DataFrame(details_rows).to_csv(BASE_DIR / "prediction_formula_deterministic_pairs_detailed.csv", index=Fals
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2318: #         pd.DataFrame(summary_rows).to_csv(BASE_DIR / "prediction_formula_deterministic_pairs_summary.csv", index=False
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2321: #         with open(BASE_DIR / "prediction_formula_deterministic_full_log.txt", "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2472: #     df_all.to_excel(out_excel, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2891: #             df_summary.to_excel(writer, sheet_name="summary_by_group", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2893: #             df_details.to_excel(writer, sheet_name="numeric_by_field", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2895: #             df_cat.to_excel(writer, sheet_name="categorical_by_field", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2896: #         df_map.to_excel(writer, sheet_name="groups_mapping", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2917: #                 df_v.to_excel(writer, sheet_name=sname, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2922: #     df_summary.to_csv(out_dir / f"prediction_formula_deterministic_summary_alvo_{target_concurso}.csv", index=False, e
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2923: #     df_details.to_csv(out_dir / f"prediction_formula_deterministic_field_details_alvo_{target_concurso}.csv", index=Fa
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:2924: #     df_cat.to_csv(out_dir / f"prediction_formula_deterministic_categorical_alvo_{target_concurso}.csv", index=False, e
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:3161: #     df_comp.to_excel(out_det, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:3165: #     merged.to_excel(out_rank, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:3439: df.to_excel(excel_file, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:3753: df_hist_full.to_csv(hist_full_path, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:3794: df_hist_full.to_excel(ranking_path, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:3799: df_hist_full.to_csv(csv_ranking, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:3808: df_topk.to_excel(topk_path, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:3846: pd.DataFrame([inferred]).to_csv(inferred_path, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4158: df_candidates.to_csv(cand_file, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4159: top6_df.to_csv(top6_file, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4175: with open(summary_file, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4176: json.dump(summary, f, ensure_ascii=False, indent=2)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4420: df_candidates.to_csv(cand_file, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4421: top6_df.to_csv(top6_file, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4439: df_combos.to_csv(combo_file, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4457: with open(summary_file, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4458: json.dump(summary, f, ensure_ascii=False, indent=2)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4806: df_eval_out.to_csv(validation_out, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4846: with open(summary_out, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC567.py:4847: json.dump(summary, f, ensure_ascii=False, indent=2)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC89.py:251: with open(path, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC89.py:252: json.dump(resumo, f, ensure_ascii=False, indent=2)
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC89.py:772: with open(out_path, "w", encoding="utf-8") as f:
+src\formula_mops\Machine_learning_debug_Mega_formula_2Aux_Detecta_Periodo_BLOC89.py:773: json.dump(result_dict, f, ensure_ascii=False, indent=2)
+src\formula_mops\Machine_learning_debug_Mega_formula_3_Regra13_Palpites.py:776: # Note: sklearn models are not np.save friendly; we will save basic metadata and rely on retraining next run
+src\formula_mops\Machine_learning_debug_Mega_formula_3_Regra13_Palpites.py:777: np.savez(MODEL_FILE, feature_cols=np.array(feature_cols, dtype=object))
+src\formula_mops\Machine_learning_debug_Mega_formula_3_Regra13_Palpites.py:791: df_palpite1.to_excel(OUT_XLSX, sheet_name='Palpites_Periodo', index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_3_Regra13_Palpites.py:793: df_palpite2.to_excel(writer, sheet_name='Palpites_AI', index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_3_Regra13_Palpites.py:807: df_resumo.to_excel(writer, sheet_name='Resumo_Acertos', index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_3_Regra13_Palpites.py:851: wb.save(OUT_XLSX)
+src\formula_mops\Machine_learning_debug_Mega_formula_3_Regra13_Palpites.py:866: df_log.to_csv(LOG_CSV, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:417: # df_logs.to_csv(ADJUST_LOG, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:421: #     np.savez(MODEL_FILE,
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:437: #     df_analise.to_excel(writer, SHEET_A, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:438: #     df_numeros.to_excel(writer, SHEET_B, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:439: #     df_results.to_excel(writer, "MOPS_Results", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:440: #     df_logs.to_excel(writer, "AI_Adjust_Log", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:460: #     wb.save(OUT_XLSX)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:688: df_logs.to_csv(ADJUST_LOG, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:692: np.savez(MODEL_FILE,
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:708: df_analise.to_excel(writer, SHEET_A, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:709: df_numeros.to_excel(writer, SHEET_B, index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:710: df_results.to_excel(writer, "MOPS_Results", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:711: df_logs.to_excel(writer, "AI_Adjust_Log", index=False)
+src\formula_mops\Machine_learning_debug_Mega_formula_ORIGINAL.py:731: wb.save(OUT_XLSX)
+src\indicadores\Machine_Learning_debug_step1.py:377: with pd.ExcelWriter(pal_file, engine='openpyxl') as writer: df_pal.to_excel(writer, sheet_name='PALPITES_1', index=False
+src\indicadores\Machine_Learning_debug_step1.py:378: with pd.ExcelWriter(pal_pesos_file, engine='openpyxl') as writer: df_pesos.to_excel(writer, sheet_name='PALPITES_PESOS_1
+src\indicadores\Machine_Learning_debug_step1.py:379: wb = load_workbook(pal_file); ws = wb['PALPITES_1']; autosize_excel_columns(ws); wb.save(pal_file)
+src\indicadores\Machine_Learning_debug_step1.py:380: wb2 = load_workbook(pal_pesos_file); ws2 = wb2['PALPITES_PESOS_1']; autosize_excel_columns(ws2); wb2.save(pal_pesos_file
+src\indicadores\Machine_Learning_debug_step1.py:403: periodo_file = Path(outdir) / 'Periodo_estatisticos.csv'; periodo_df.to_csv(periodo_file, index=False)
+src\indicadores\Machine_Learning_debug_step1.py:406: with open(sim_json, 'w', encoding='utf-8') as f: json.dump(historico, f, ensure_ascii=False, indent=2)
+src\indicadores\Machine_Learning_debug_step1a.py:1189: df.to_excel("saida/PALPITES/PALPITES_1.xlsx", index=False, sheet_name="PALPITES_1")
+src\indicadores\Machine_Learning_debug_step1a.py:1190: df.to_csv("saida/PALPITES/PALPITES_1.csv", index=False)
+src\indicadores\Machine_Learning_debug_step1a.py:1192: periodo_df.to_csv("saida/Periodo_estatisticos.csv", index=False)
+src\indicadores\Machine_Learning_debug_step2.py:305: def save_palpites_to_excel(file_path: Path, df_palpites: pd.DataFrame, df_master: pd.DataFrame = None):
+src\indicadores\Machine_Learning_debug_step2.py:351: wb.save(file_path)
+src\indicadores\Machine_Learning_debug_step2.py:703: df_periodos.to_csv(periodo_path, index=True)
+src\indicadores\Machine_Learning_debug_step2.py:1270: #         with open(path_json, "w", encoding="utf-8") as f:
+src\indicadores\Machine_Learning_debug_step2.py:1271: #             json.dump(list_of_weights, f, ensure_ascii=False, indent=2)
+src\indicadores\Machine_Learning_debug_step2.py:1369: with open(path_json, "w", encoding="utf-8") as f:
+src\indicadores\Machine_Learning_debug_step2.py:1370: json.dump(lista_saida, f, ensure_ascii=False, indent=2)
+src\indicadores\Machine_Learning_debug_step2.py:1440: json.dump(historico_pesos_dict, f, indent=4)
+src\indicadores\Machine_Learning_debug_step2.py:1827: #     save_palpites_to_excel(path_excel, df_out, df_master=df_master)
+src\indicadores\Machine_Learning_debug_step2.py:1993: save_palpites_to_excel(path_excel, df_out, df_master=df_master)
+src\indicadores\Machine_Learning_debug_step2.py:2022: wb.save(path_excel)
+src\indicadores\mega_indicadores_debugAIAUTO.py:29: with open(MEMORIA_FILE, "wb") as f:
+src\indicadores\mega_indicadores_debugAIAUTO.py:176: with open(arquivo, "wb") as f:
+src\laboratorio\ai_interaction_animation.py:284: df_export.to_csv(export_filename_csv, index=False)
+src\laboratorio\analise_AI.py:83: with open(path, "w", encoding="utf-8") as f:
+src\laboratorio\analise_mega_sena.py:1180: df_final_output.to_excel(writer, sheet_name='Analise_Por_Concurso', index=False)
+src\laboratorio\analise_mega_sena.py:1185: df_summary.to_excel(writer, sheet_name=name, index=False)
+src\laboratorio\analise_mega_sena.py:1194: df_summary.to_excel(writer, sheet_name=name, index=True) # Salva o índice
+src\laboratorio\analise_mega_sena.py:1196: df_summary.to_excel(writer, sheet_name=name, index=False)
+src\laboratorio\analise_mega_sena.py:1201: df_summary.to_excel(writer, sheet_name=name, index=False)
+src\laboratorio\analise_modular.py:129: with open(CACHE_PKL,"wb") as f: pickle.dump(dfU, f)
+src\laboratorio\analise_modular.py:131: with open(CACHE_META,"w",encoding="utf-8") as f: json.dump(meta, f, ensure_ascii=False, indent=2)
+src\laboratorio\analise_padroes.py:62: #     with open(fpath, "w", encoding="utf-8") as f:
+src\laboratorio\analise_padroes.py:63: #         json.dump(padroes, f, ensure_ascii=False, indent=2)
+src\laboratorio\analise_padroes.py:479: with open(fpath,"w",encoding="utf-8") as f:
+src\laboratorio\analise_padroes.py:480: json.dump(padroes,f,ensure_ascii=False,indent=2)
+src\laboratorio\analise_padroes_excel.py:1506: df_resultados.to_excel(writer, sheet_name=sheet_name, startrow=startrow + 2, index=False)
+src\laboratorio\analise_padroes_excel.py:1531: df.to_csv(os.path.join(outdir, f"{slug}.csv"), index=False)
+src\laboratorio\analise_padroes_excel.py:1724: #                     df_resultados.to_excel(writer, sheet_name=sheet_name, index=False)
+src\laboratorio\analise_padroes_excel.py:1970: df_resultados.to_excel(writer, sheet_name=sheet_name, index=False)
+src\laboratorio\analysis_engine.py:404: fig.savefig(chart_image_path)
+src\laboratorio\analysis_engine.py:428: with open(report_filename, 'w', encoding='utf-8') as f:
+src\laboratorio\animation_window.py:905: with open(file_path, 'w') as f:
+src\laboratorio\animation_window.py:906: json.dump(patterns, f, indent=4)
+src\laboratorio\auditor_features.py:169: with open(saida_md, "w", encoding="utf-8") as f:
+src\laboratorio\dna_core.py:191: with open(self.caminho, "w", encoding="utf-8") as f:
+src\laboratorio\dna_core.py:192: json.dump({"versao": 1, "features": feats}, f, indent=2, ensure_ascii=False)
+src\laboratorio\dna_ingestor.py:180: with open(assin_path, "w") as f:
+src\laboratorio\dna_ingestor.py:182: with open(self.mapa_path, "w", encoding="utf-8") as f:
+src\laboratorio\dna_ingestor.py:183: json.dump(mapa, f, indent=1, ensure_ascii=False)
+src\laboratorio\estrategias_rastreio.py:477: df_empty.to_excel(writer, sheet_name=ABA_ESTRATEGIAS, index=False)
+src\laboratorio\estrategias_rastreio.py:524: df_empty.to_excel(writer, sheet_name=ABA_ESTRATEGIAS, index=False)
+src\laboratorio\estrategias_rastreio.py:528: def _save_strategies_to_excel(self):
+src\laboratorio\estrategias_rastreio.py:556: df.to_excel(writer, sheet_name=ABA_ESTRATEGIAS, index=False)
+src\laboratorio\estrategias_rastreio.py:713: self._save_strategies_to_excel()
+src\laboratorio\estrategias_rastreio.py:871: self._save_strategies_to_excel()
+src\laboratorio\estrategias_rastreio.py:983: self._save_strategies_to_excel()
+src\laboratorio\gerar_chute_AI.py:74: wb.save(xlsx_path)
+src\laboratorio\gerar_chute_final.py:944: with open(saida_json, "w", encoding="utf-8") as f:
+src\laboratorio\gerar_chute_final.py:945: json.dump(estrutura, f, indent=2, ensure_ascii=False)
+src\laboratorio\gerar_chute_final.py:968: wb.save(saida)
+src\laboratorio\gerar_chute_final.py:977: wb.save(versionado)
+src\laboratorio\gerar_mandalas_exemplos.py:129: fig.savefig(os.path.join(OUT, nome), facecolor="#07070d",
+src\laboratorio\laboratorio_esoterico.py:140: df_empty.to_excel(excel_file_path, sheet_name=sheet_name, index=False)
+src\laboratorio\laboratorio_esoterico.py:149: #     df_empty.to_excel(writer, sheet_name=sheet_name, index=False)
+src\laboratorio\laboratorio_esoterico.py:159: book.save(excel_file_path)
+src\laboratorio\laboratorio_esoterico.py:367: #             wb.save(excel_path)
+src\laboratorio\laboratorio_esoterico.py:543: wb.save(excel_path)
+src\laboratorio\laboratorio_esoterico.py:656: def _auto_sync_on_save(self, new_row_index=None):
+src\laboratorio\laboratorio_esoterico.py:755: df_mv.to_excel(writer, sheet_name=ABA_MINHAS_VISOES, index=False)
+src\laboratorio\laboratorio_esoterico.py:1247: book.save(excel_file_path)
+src\laboratorio\laboratorio_esoterico.py:1278: book.save(excel_file_path)
+src\laboratorio\laboratorio_esoterico.py:2561: sdf.to_excel(writer, sheet_name=nm, index=False)
+src\laboratorio\laboratorio_esoterico.py:2903: wb.save(tmp_name)
+src\laboratorio\laboratorio_esoterico.py:3185: df.to_excel(excel_file_path, sheet_name=ABA_MINHAS_VISOES, index=False, engine='openpyxl')
+src\laboratorio\laboratorio_esoterico.py:3342: wb.save(tmp_name)
+src\laboratorio\laboratorio_esoterico.py:3814: self._auto_sync_on_save(new_row_index=new_row_idx)
+src\laboratorio\laboratorio_esoterico.py:3837: wb.save(excel_file_path)
+src\laboratorio\laboratorio_esoterico.py:4200: wb_destino.save(caminho_destino)
+src\laboratorio\laboratorio_esoterico.py:4270: df_final.to_excel(writer, sheet_name=ABA_HISTORICO_JOGOS, index=False)
+src\laboratorio\laboratorio_esoterico.py:4359: workbook.save(excel_file_path)
+src\laboratorio\laboratorio_esoterico.py:4375: _wb.save(excel_file_path)
+src\laboratorio\laboratorio_esoterico.py:4795: self._auto_sync_on_save(new_row_index=new_row_index)
+src\laboratorio\laboratorio_esoterico.py:4797: self._auto_sync_on_save()
+src\laboratorio\laboratorio_esoterico.py:4908: sdf.to_excel(writer, sheet_name=nm, index=False)
+src\laboratorio\laboratorio_esoterico.py:4910: df_final.to_excel(writer, sheet_name="HistoricoJogos", index=False)
+src\laboratorio\laboratorio_esoterico.py:5216: df_final.to_excel(writer, sheet_name=nm, index=False)
+src\laboratorio\laboratorio_esoterico.py:5218: sdf.to_excel(writer, sheet_name=nm, index=False)
+src\laboratorio\laboratorio_esoterico.py:5584: wb.save(tmp_name)
+src\laboratorio\laboratorio_esoterico.py:5656: wb.save(excel_path)
+src\laboratorio\laboratorio_esoterico3.py:1442: s_df.to_excel(writer, sheet_name=s_name, index=False)
+src\laboratorio\laboratorio_esoterico3.py:2083: book.save(excel_file_path)
+src\laboratorio\laboratorio_esoterico3.py:2099: df_empty.to_excel(writer, sheet_name=sheet_name, index=False)
+src\laboratorio\laboratorio_evolucao.py:46: with open(self.acervo_path, "w", encoding="utf-8") as f:
+src\laboratorio\laboratorio_evolucao.py:47: json.dump(self.acervo, f, indent=1, ensure_ascii=False)
+src\laboratorio\lab_esoterico_v2.py:113: wb.save(LABX)
+src\laboratorio\lab_esoterico_v2.py:498: pd.DataFrame(linhas_out).to_excel(w, sheet_name="ANALISE_GRUPOS", index=False)
+src\laboratorio\lab_esoterico_v2.py:500: pd.DataFrame(hips).to_excel(w, sheet_name="HIPOTESES", index=False)
+src\laboratorio\mandala_tela.py:647: imageio.mimsave(p, frames, fps=24)
+src\laboratorio\mandala_tela.py:650: imageio.mimsave(p, frames, duration=1 / 24)
+src\laboratorio\mandala_tela.py:663: self._ultima_img.save(d)
+src\laboratorio\mandala_transe.py:1056: quadros[0].save(gif, save_all=True, append_images=quadros[1:],
+src\laboratorio\mega_descobridor_consensos.py:129: with open(self.path, "w", encoding="utf-8") as fp:
+src\laboratorio\mega_descobridor_consensos.py:130: json.dump(self.dados, fp, indent=1, ensure_ascii=False)
+src\laboratorio\normalizar_abas.py:57: d.to_excel(w, sheet_name=aba[:31], index=False)
+src\laboratorio\normalizar_abas.py:146: wb.save(caminho)
+src\laboratorio\pipeline_lab.py:138: with open(p, "w", encoding="utf-8") as f:
+src\laboratorio\pipeline_lab.py:480: with open(self.aprend_path, "w", encoding="utf-8") as fp:
+src\laboratorio\pipeline_lab.py:481: json.dump(registro, fp, indent=1, ensure_ascii=False)
+src\laboratorio\pipeline_lab.py:490: with open(p, "w", encoding="utf-8") as fp:
+src\laboratorio\pipeline_lab.py:491: json.dump(self.rastro.to_dict(), fp, indent=1, ensure_ascii=False)
+src\laboratorio\pipeline_lab.py:501: wb.save(caminho)
+src\laboratorio\pipeline_lab.py:505: with open(jp, "w", encoding="utf-8") as fp:
+src\laboratorio\pipeline_lab.py:506: json.dump({"alvo": alvo, "linhas": {n: l for n, l in ctx["linhas"]},
+src\laboratorio\saida_final.py:274: df.to_excel(w, sheet_name="JOGUE_ISTO", index=False, startrow=3)
+src\laboratorio\saida_final.py:277: .to_excel(w, sheet_name="CONFERENCIA", index=False)
+src\laboratorio\saida_final.py:279: .to_excel(w, sheet_name="DEZENAS", index=False)
+src\laboratorio\saida_final.py:282: .to_excel(w, sheet_name="DE_ONDE_VEIO", index=False)
+src\laboratorio\saida_final.py:333: wb.save(saida)
+src\laboratorio\telas_web.py:88: with open(saida, "w", encoding="utf-8") as f:
+src\laboratorio\tela_estrategias_rastreio.py:227: df.to_excel(ARQUIVO_DADOS_ESTRATEGIAS, index=False)
+src\laboratorio\tela_estrategias_rastreio.py:239: def _save_strategies_to_excel(self):
+src\laboratorio\tela_estrategias_rastreio.py:242: df.to_excel(ARQUIVO_DADOS_ESTRATEGIAS, index=False)
+src\laboratorio\tela_estrategias_rastreio.py:401: self._save_strategies_to_excel()
+src\laboratorio\tela_estrategias_rastreio.py:477: self._save_strategies_to_excel()
+src\laboratorio\vid.py:58: plt.savefig('espiral_olho_furacao.png', dpi=300, bbox_inches='tight', facecolor='black')
+src\laboratorio\visao_tecnicas.py:438: anim.save(destino, writer=PillowWriter(fps=3))
+src\ml\analise\Machine_Learning_analisa_padroes.py:402: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analisa_padroes.py:409: corr_matrix_full.to_csv(caminho_csv)
+src\ml\analise\Machine_Learning_analisa_padroes.py:532: with open(relatorio_freq_atraso_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analisa_padroes.py:553: plt.savefig(os.path.join(output_dir, "top_frequentes.png"))
+src\ml\analise\Machine_Learning_analisa_padroes.py:564: plt.savefig(os.path.join(output_dir, "top_atrasados.png"))
+src\ml\analise\Machine_Learning_analisa_padroes.py:583: plt.savefig(os.path.join(output_dir, f'{feature}_com_SMA.png'))
+src\ml\analise\Machine_Learning_analisa_padroes.py:598: plt.savefig(os.path.join(output_dir, f'{feature}_RSI.png'))
+src\ml\analise\Machine_Learning_analise_causal.py:89: with open(ARQUIVO_RESULTADOS_CAUSALIDADE, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_causal.py:205: significant_results.to_csv(caminho_csv_significativos, index=False)
+src\ml\analise\Machine_Learning_analise_entropia.py:455: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_entropia.py:492: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_entropia.py:533: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_entropia.py:582: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_entropia.py:595: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_entropia.py:617: plt.savefig(caminho_grafico_evolucao_shannon)
+src\ml\analise\Machine_Learning_analise_entropia.py:637: plt.savefig(caminho_grafico_evolucao_tsallis)
+src\ml\analise\Machine_Learning_analise_entropia.py:657: plt.savefig(caminho_grafico_evolucao_renyi)
+src\ml\analise\Machine_Learning_analise_entropia.py:678: plt.savefig(caminho_grafico_evolucao_perm)
+src\ml\analise\Machine_Learning_analise_entropia.py:699: plt.savefig(caminho_grafico_evolucao_samp)
+src\ml\analise\Machine_Learning_analise_entropia.py:720: plt.savefig(caminho_grafico_evolucao_spec)
+src\ml\analise\Machine_Learning_analise_entropia.py:741: plt.savefig(caminho_grafico_evolucao_diff)
+src\ml\analise\Machine_Learning_analise_entropia.py:761: plt.savefig(caminho_grafico_evolucao_lz)
+src\ml\analise\Machine_Learning_analise_entropia.py:790: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:415: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:429: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:443: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:457: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:471: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:485: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:492: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:762: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:776: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:790: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:804: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:818: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:825: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1048: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1062: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1076: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1090: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1097: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1615: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1629: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1643: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1657: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1664: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1762: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_consolidada.py:1770: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_cosmica.py:693: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_avancada_metafisica.py:1444: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:481: plt.savefig(caminho_grafico_reflexivos)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:497: plt.savefig(caminho_grafico_conectividade)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:513: plt.savefig(caminho_grafico_fibonacci)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:529: plt.savefig(caminho_grafico_euclidiana)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:543: plt.savefig(caminho_grafico_simetria)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:557: plt.savefig(caminho_grafico_entropia_diff)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:563: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:732: plt.savefig(caminho_grafico_entropia_linhas)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:746: plt.savefig(caminho_grafico_espiral_dourada)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:760: plt.savefig(caminho_grafico_pi_phi)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:774: plt.savefig(caminho_grafico_concentracao_quadrante)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:780: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1049: plt.savefig(caminho_grafico_repelidos)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1063: plt.savefig(caminho_grafico_gradiente)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1077: plt.savefig(caminho_grafico_agrupamento)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1091: plt.savefig(caminho_grafico_transicoes)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1105: plt.savefig(caminho_grafico_energia_potencial)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1111: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1357: plt.savefig(caminho_grafico_fibonacci_res)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1371: plt.savefig(caminho_grafico_atracao_grav)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1385: plt.savefig(caminho_grafico_distorcao)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1399: plt.savefig(caminho_grafico_espectral_freq)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1413: plt.savefig(caminho_grafico_espectral_amp)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1427: plt.savefig(caminho_grafico_geometria_sagrada)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1434: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1708: plt.savefig(caminho_grafico_entanglement)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1722: plt.savefig(caminho_grafico_harmonic)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1736: plt.savefig(caminho_grafico_lyapunov)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1750: plt.savefig(caminho_grafico_info_content)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1764: plt.savefig(caminho_grafico_lz_paridade)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:1771: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2010: plt.savefig(caminho_grafico_sincronicidade)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2024: plt.savefig(caminho_grafico_morfogenetica)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2038: plt.savefig(caminho_grafico_assimetria)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2052: plt.savefig(caminho_grafico_ondas_estacionarias)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2058: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2270: plt.savefig(caminho_grafico_dimensao_fractal)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2284: plt.savefig(caminho_grafico_flutuacao_quantica)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2298: plt.savefig(caminho_grafico_alinhamento_cosmico)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2312: plt.savefig(caminho_grafico_eco_temporal)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2318: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2451: plt.savefig(caminho_grafico_desvio_dia_semana)
+src\ml\analise\Machine_Learning_analise_estrutural_superGrid.py:2457: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_detectar_periodos.py:83: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_detectar_periodos.py:116: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_detectar_periodos.py:177: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_detectar_periodos.py:240: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_detectar_periodos.py:249: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_feedback_loop_simulado.py:572: df_simulacao_results.to_excel(ARQUIVO_RESULTADOS_SIMULACAO, index=False)
+src\ml\analise\Machine_Learning_tracking_tendencias.py:215: plt.savefig(caminho_grafico_freq)
+src\ml\analise\Machine_Learning_tracking_tendencias.py:240: plt.savefig(caminho_grafico_momentum)
+src\ml\analise\Machine_Learning_tracking_tendencias.py:246: with open(relatorio_txt_path, "w", encoding="utf-8") as f:
+src\ml\analise\Machine_Learning_visualizacao_avancada.py:51: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_visualizacao_avancada.py:78: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_visualizacao_avancada.py:116: plt.savefig(caminho_grafico)
+src\ml\analise\Machine_Learning_visualizacao_avancada.py:143: #         plt.savefig(frame_path)
+src\ml\hipoteses\Machine_Learning_avaliar_hipoteses.py:88: df_avaliacao.to_excel(arquivo_saida, index=False)
+src\ml\hipoteses\Machine_Learning_meta_ensemble_hipoteses.py:107: df_final.to_excel(excel_path, index=False)
+src\ml\hipoteses\Machine_Learning_meta_ensemble_hipoteses.py:111: with open(txt_path, "w") as f:
+src\ml\modelos\Machine_Learning_modelo_analise_upper_bound.py:230: with open(filename, "w", encoding="utf-8") as f:
+src\ml\modelos\Machine_Learning_modelo_analise_upper_bound.py:242: with open(filename, "w", encoding="utf-8") as f:
+src\ml\modelos\Machine_Learning_modelo_analise_upper_bound.py:359: plt.savefig(plot_path)
+src\ml\modelos\Machine_Learning_modelo_padrao.py:70: with open(arquivo_saida, 'w') as f:
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:175: wb.save(self.caminho_destino)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:292: wb_destino.save(caminho_destino)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:452: ex_wb.save(CAMINHO_ARQUIVO_ORIGEM)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:459: wb_initial.save(ARQUIVO_SAIDA)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:489: wb_final.save(ARQUIVO_SAIDA)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:562: wb_manual.save(ARQUIVO_SAIDA)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:677: wb_data.save(ARQUIVO_SAIDA) # Salva o workbook que contém a aba 'MegasenaEpreCal'
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:774: wb_data.save(ARQUIVO_SAIDA)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:871: wb_data.save(ARQUIVO_SAIDA)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:970: #             wb_output.save(ARQUIVO_SAIDA)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1097: wb_output.save(caminho_saida_abs)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1147: df_features_final.to_excel(writer, sheet_name=features_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1154: df_targets.to_excel(writer, sheet_name=targets_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1157: df_sheet_original.to_excel(writer, sheet_name=sheet_name, index=False, header=False)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1166: df_features_final.to_excel(writer, sheet_name=features_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1167: df_targets.to_excel(writer, sheet_name=targets_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1206: df_features_final.to_excel(writer, sheet_name=features_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1213: df_targets.to_excel(writer, sheet_name=targets_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1216: df_sheet_original.to_excel(writer, sheet_name=sheet_name, index=False, header=False)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1225: df_features_final.to_excel(writer, sheet_name=features_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1226: df_targets.to_excel(writer, sheet_name=targets_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1237: df_features_final.to_excel(writer, sheet_name=features_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1238: df_targets.to_excel(writer, sheet_name=targets_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1396: with open(debug_log_path_model, 'w') as f_model:
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1420: with open(debug_log_path_nan, 'w') as f_nan:
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1633: wb.save(caminho_arquivo)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1664: with open(caminho_log, 'w', encoding='utf-8') as f:
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1746: with open(caminho_log, 'w', encoding='utf-8') as f:
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:1935: wb.save(caminho_arquivo_excel)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:2053: wb_destino.save(caminho_destino)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:2117: wb_destino.save(caminho_destino)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:2538: df_megasena_final.to_excel(writer, sheet_name=features_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:2627: df_new_order.to_excel(writer, sheet_name=features_sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:2671: workbook.save(excel_path)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:2712: df_analise.to_excel(writer, sheet_name=sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:2919: wb.save(excel_path_saida)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:3306: # df_final.to_excel(writer, sheet_name=sheet_name, index=False, header=True)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:3333: wb.save(excel_path)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:3462: wb.save(caminho_destino)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:3499: wb.save(caminho_destino)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:3523: wb.save(caminho_destino)
+src\ml\preprocess\Machine_Learning_SuperCalculos.py:5206: df_ai.to_excel(writer, sheet_name='dados_AI_pro', index=False)
+src\ml\preprocess\Machine_Learning_SuperCalculos_Extra.py:1741: df_ai.to_excel(writer, sheet_name='dados_AI_pro', index=False)
+src\ml\relatorios\Machine_Learning_gerar_relatorios.py:219: plt.savefig(caminho_salvar)
+src\ml\relatorios\Machine_Learning_gerar_relatorios.py:283: with open(caminho_relatorio_final, "w", encoding="utf-8") as f:
+src\regras\aprendiz_de_regras_nivel1.py:106: with open(path, "w", encoding="utf-8") as f:
+src\regras\aprendiz_de_regras_nivel1.py:107: json.dump(d, f, ensure_ascii=False, indent=2)
+src\regras\aprendiz_de_regras_nivel1.py:591: def save(self):
+src\regras\aprendiz_de_regras_nivel1.py:802: def cleanup_state_on_save(learner, keep_last=0, min_count_to_keep=100):
+src\regras\aprendiz_de_regras_nivel1.py:881: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1010: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1046: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1125: cleanup_state_on_save(learner, keep_last=5, min_count_to_keep=100)
+src\regras\aprendiz_de_regras_nivel1.py:1129: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1134: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1155: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1166: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1218: df_out_to_save.to_csv(ARQ_REPORT, index=False, encoding="utf-8-sig")
+src\regras\aprendiz_de_regras_nivel1.py:1220: pd.DataFrame([]).to_csv(ARQ_REPORT, index=False, encoding="utf-8-sig")
+src\regras\aprendiz_de_regras_nivel1.py:1221: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1265: with open(out_path, "w", encoding="utf-8") as f:
+src\regras\aprendiz_de_regras_nivel1.py:1266: json.dump(out, f, indent=2, ensure_ascii=False)
+src\regras\aprendiz_de_regras_nivel1.py:1322: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1346: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1377: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1388: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1433: # learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1538: with open(path_txt, "w", encoding="utf-8") as f:
+src\regras\aprendiz_de_regras_nivel1.py:1563: df_comb.to_csv(arq_report, index=False, encoding="utf-8-sig")
+src\regras\aprendiz_de_regras_nivel1.py:1605: learner.save()
+src\regras\aprendiz_de_regras_nivel1.py:1685: learner.save()
+src\regras\bloco_preditic_bloc_1.py:143: #     pd.DataFrame(todas_linhas).to_csv(saida_csv, index=False, encoding="utf-8-sig")
+src\regras\gerar_regras_nivel1.py:56: with open(path, "w", encoding="utf-8") as f:
+src\regras\gerar_regras_nivel1.py:57: json.dump(obj, f, indent=2, ensure_ascii=False)
+src\regras\gerar_regras_nivel1.py:422: df_report.to_excel(ARQ_RELATORIO, index=False)
+src\regras\gerar_regras_nivel1_autoAjuste.py:58: with open(path, "w", encoding="utf-8") as f:
+src\regras\gerar_regras_nivel1_autoAjuste.py:59: json.dump(obj, f, indent=2, ensure_ascii=False)
+src\regras\gerar_regras_nivel1_autoAjuste.py:446: df_report.to_excel(ARQ_RELATORIO, index=False)
+src\regras\gerar_regras_nivel1_autoAjuste.py:602: with open(ARQ_REGRAS_FINAL, "w", encoding="utf-8") as f:
+src\regras\gerar_regras_nivel1_autoAjuste.py:603: json.dump(final_obj, f, indent=2, ensure_ascii=False)
+src\regras\gerar_regras_nivel1_autoAjuste.py:812: with open(ARQ_SAIDA, "w", encoding="utf-8") as f:
+src\regras\gerar_regras_nivel1_autoAjuste.py:813: json.dump(final_obj, f, indent=2, ensure_ascii=False)
+src\regras\gerar_regras_nivel2.py:134: with open(SAIDA_JSON, "w", encoding="utf-8") as f:
+src\regras\gerar_regras_nivel2.py:135: json.dump(output, f, indent=2, ensure_ascii=False)
+src\regras\gerar_regras_nivel2.py:155: pd.DataFrame(linhas).to_csv(SAIDA_CSV, index=False, encoding="utf-8-sig")
+src\regras\gerar_regras_nivel3.py:270: with open(SAIDA_JSON, "w", encoding="utf-8") as f:
+src\regras\gerar_regras_nivel3.py:271: json.dump(output, f, indent=2, ensure_ascii=False)
+src\regras\gerar_regras_nivel3.py:272: df_resumo.to_csv(SAIDA_CSV, index=False, encoding="utf-8-sig")
+src\regras\gerar_regras_nivel3.py:276: df_resumo.to_excel(writer, sheet_name="Resumo", index=False)
+src\regras\gerar_regras_nivel3.py:291: pd.DataFrame(rows).to_excel(writer, sheet_name=sheet, index=False)
+src\regras\Gera_Arquivo_base_pesos_formula_final_para_Criar_regras.py:115: wb.save(caminho_saida)
+src\regras\Gera_Arquivo_base_pesos_formula_final_para_Criar_regras.py:765: wb.save(caminho_saida)
+src\regras\Gera_Arquivo_base_pesos_formula_final_para_Criar_regras.py:901: # wb.save(caminho)
+src\regras\Gera_Arquivo_base_pesos_formula_final_para_Criar_regras.py:1114: wb.save(caminho)
