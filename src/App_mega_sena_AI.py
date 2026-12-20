@@ -923,7 +923,8 @@ class MegaSenaApp:
             "bs4": "beautifulsoup4",
             "numpy": "numpy",
             "openpyxl": "openpyxl", # Necessário para pandas ler/escrever xlsx
-            "tensorflow": "tensorflow",
+            # [OPCIONAL] sem wheel para Python 3.13/3.14 - ausencia NAO e erro
+            "tensorflow (opcional)": "tensorflow",
             "sklearn": "scikit-learn",
             "matplotlib": "matplotlib",
             "seaborn": "seaborn",
@@ -933,12 +934,16 @@ class MegaSenaApp:
 
         all_found = True
         for module_name, display_name in libraries.items():
+            _opcional = "opcional" in display_name
             try:
                 # Usa importlib para verificar se o módulo pode ser importado
                 spec = importlib.util.find_spec(module_name)
                 if spec is None:
-                    logging.warning(f"⚠️ Biblioteca '{display_name}' ({module_name}) não encontrada.")
-                    all_found = False
+                    if _opcional:
+                        logging.info(f"[ok] Biblioteca opcional '{display_name}' ausente (ok neste Python).")
+                    else:
+                        logging.warning(f"Biblioteca '{display_name}' ({module_name}) não encontrada.")
+                        all_found = False
                 else:
                     logging.info(f"✅ Biblioteca '{display_name}' ({module_name}) encontrada.")
             except Exception as e:
@@ -949,7 +954,7 @@ class MegaSenaApp:
             self.update_log("✅ Todas as dependências principais de bibliotecas foram encontradas.")
         else:
             self.update_log("⚠️ Algumas dependências não foram encontradas. A funcionalidade pode ser limitada. Em uma implementação real, seriam instaladas aqui.")
-            messagebox.showwarning("Dependências Ausentes", "Algumas bibliotecas Python essenciais não foram encontradas. A funcionalidade da aplicação pode ser limitada. Por favor, instale-as manualmente se necessário (ex: pip install <nome_da_biblioteca>).")
+            if not getattr(self.root, "_auto_tudo_ativo", False): messagebox.showwarning("Dependências Ausentes", "Algumas bibliotecas Python essenciais não foram encontradas. A funcionalidade da aplicação pode ser limitada. Por favor, instale-as manualmente se necessário (ex: pip install <nome_da_biblioteca>).")
 
 
     def _check_excel_data_integrity(self, file_path):
@@ -1265,6 +1270,10 @@ class MegaSenaApp:
                                    bg="#7A5A1A", fg="white", command=self._run_saude)
         self.btn_saude.grid(row=4, column=1, padx=5, pady=3, sticky="w")
         ToolTip(self.btn_saude, "Verifica cobertura/integridade das saidas (verificar_cobertura.py) e mostra o diagnostico.")
+        self.btn_github = tk.Button(function_buttons_frame, text="SINCRONIZAR GITHUB",
+                                    bg="#24292E", fg="white", command=self._sincronizar_github)
+        self.btn_github.grid(row=4, column=2, padx=5, pady=3, sticky="w")
+        ToolTip(self.btn_github, "Commita e envia o codigo (pasta del) para github.com/douglascorreacavasso/del. Nao envia dados de jogos.")
         ToolTip(self.btn_esoteric_lab, "Abre um laboratório para explorar e gerar palpites baseados em análises esotéricas e místicas (funcionalidade futura).")
 
 
@@ -2008,6 +2017,46 @@ class MegaSenaApp:
                 print(msg)
             except Exception:
                 pass
+
+    def _sincronizar_github(self):
+        """Botao SINCRONIZAR GITHUB - commita e envia o codigo para o repo del."""
+        import threading, subprocess
+        def job():
+            raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            repo = os.path.join(raiz, "del")
+            if not os.path.isdir(os.path.join(repo, ".git")):
+                self.root.after(0, lambda: self.update_log("[ERRO] Pasta do repo nao encontrada: " + repo))
+                return
+            passos = [
+                ["git", "add", "-A"],
+                ["git", "-c", "user.name=douglascorreacavasso",
+                 "-c", "user.email=37070745+douglascorreacavasso@users.noreply.github.com",
+                 "commit", "-m", "Sincronizacao pelo App da Mega"],
+                ["git", "push", "origin", "main"],
+            ]
+            def log(m):
+                self.root.after(0, lambda: self.update_log(m))
+            log("[GITHUB] Sincronizando codigo com github.com/douglascorreacavasso/del ...")
+            tudo_ok = True
+            for cmd in passos:
+                try:
+                    r = subprocess.run(cmd, cwd=repo, capture_output=True, text=True,
+                                       encoding="utf-8", errors="replace")
+                    if r.returncode != 0:
+                        saida = (r.stderr or r.stdout or "").strip()
+                        if "nothing to commit" in saida:
+                            log("[GITHUB] Nada novo para commitar (codigo ja sincronizado).")
+                            continue
+                        log(f"[GITHUB][ERRO] {saida[:400]}")
+                        tudo_ok = False
+                        break
+                except FileNotFoundError:
+                    log("[GITHUB][ERRO] Git nao encontrado na maquina.")
+                    tudo_ok = False
+                    break
+            if tudo_ok:
+                log("[OK] Codigo sincronizado com o GitHub (github.com/douglascorreacavasso/del).")
+        threading.Thread(target=job, daemon=True).start()
 
     def _abrir_resultados(self):
         """Botao ABRIR RESULTADOS - abre a pasta Resultado no Explorer."""
